@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GodZillow Final Logo</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; background: #272523; color: #ece7de;
+         font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  h1 { margin: 0 0 18px; font-size: 22px; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { border-radius: 14px; padding: 24px; display: flex; align-items: center;
+           justify-content: center; gap: 36px; }
+  .dark { background: #1c1c1a; border: 1px solid #5d5b58; }
+  .light { background: #ece7de; color: #272523; }
+  .lockup { height: 300px; width: auto; }
+  .marks { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .mark { width: 160px; height: 160px; }
+  .fav { width: 32px; height: 32px; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .cap { font-size: 12px; color: #a49d91; }
+  .light .cap { color: #5d5b58; }
+</style>
+</head>
+<body>
+<h1>GodZillow - final mark (variation 1, reference palette)</h1>
+<div class="grid">
+  <div class="panel dark">
+    <img class="lockup" src="logo-1-final.svg" alt="Final lockup on dark">
+    <div class="marks"><img class="mark" src="mark-1-final.svg" alt="">
+      <div class="row"><img class="fav" src="mark-1-final.svg" alt=""><span class="cap">32 px - on #1c1c1a</span></div></div>
+  </div>
+  <div class="panel light">
+    <img class="lockup" src="logo-1-final-light.svg" alt="Final lockup on light">
+    <div class="marks"><img class="mark" src="mark-1-final-light.svg" alt="">
+      <div class="row"><img class="fav" src="mark-1-final-light.svg" alt=""><span class="cap">32 px - on #ece7de</span></div></div>
+  </div>
+</div>
+</body>
+</html>

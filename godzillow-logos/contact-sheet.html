@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GodZillow Logo Options</title>
+<style>
+  :root { --light: #f7f8f0; --dark: #1e1f1c; --ink: #2b2a27; --muted: #6b6a62; --line: #dcdccf; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 40px 40px; background: #ecede3; color: var(--ink);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  .row { display: grid; grid-template-columns: 230px 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .label { padding: 18px 4px 0 0; }
+  .num { font-size: 40px; font-weight: 800; line-height: 1; color: #c4644c; }
+  .name { font-size: 18px; font-weight: 700; margin: 6px 0 6px; }
+  .why { margin: 0; color: var(--muted); font-size: 14px; }
+  .panel { border-radius: 14px; padding: 18px 20px; display: flex; align-items: center;
+           gap: 26px; min-height: 250px; border: 1px solid var(--line); }
+  .panel.light { background: var(--light); }
+  .panel.dark { background: var(--dark); border-color: #34352f; }
+  .lockup { height: 214px; width: auto; flex: 0 0 auto; max-width: 340px; object-fit: contain; }
+  .lockup.wide { height: 128px; max-width: 360px; }
+  .marks { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .mark-lg { width: 120px; height: 120px; }
+  .small { display: flex; align-items: center; gap: 10px; }
+  .fav { width: 32px; height: 32px; }
+  .tag { font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+  .dark .tag { color: #a3a397; }
+  .extra { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .extra img { height: 110px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GodZillow - five logo directions</h1>
+  <p>Each option: full lockup, mark at 120 px, and mark at 32 px (favicon size), on light #f7f8f0 and dark #1e1f1c.</p>
+</header>
+
+<section class="row">
+  <div class="label"><div class="num">1</div><div class="name">Flat mascot</div>
+    <p class="why">Full-body side hug with thick friendly outlines - the most character, reads like a children's-book mascot.</p></div>
+  <div class="panel light"><img class="lockup" src="logo-1-flat-mascot.svg" alt="Option 1 lockup on light">
+    <div class="marks"><img class="mark-lg" src="mark-1.svg" alt=""><div class="small"><img class="fav" src="mark-1.svg" alt=""><span class="tag">32 px</span></div></div></div>
+  <div class="panel dark"><img class="lockup" src="logo-1-flat-mascot.svg" alt="Option 1 lockup on dark">
+    <div class="marks"><img class="mark-lg" src="mark-1.svg" alt=""><div class="small"><img class="fav" src="mark-1.svg" alt=""><span class="tag">32 px</span></div></div></div>
+</section>
+
+<section class="row">
+  <div class="label"><div class="num">2</div><div class="name">Badge / emblem</div>
+    <p class="why">The kaiju peeks over the roof and hugs from behind, framed in a round sticker with a ribbon - collectible, merch-ready.</p></div>
+  <div class="panel light"><img class="lockup" src="logo-2-badge.svg" alt="Option 2 lockup on light">
+    <div class="marks"><img class="mark-lg" src="mark-2.svg" alt=""><div class="small"><img class="fav" src="mark-2.svg" alt=""><span class="tag">32 px</span></div></div></div>
+  <div class="panel dark"><img class="lockup" src="logo-2-badge.svg" alt="Option 2 lockup on dark">
+    <div class="marks"><img class="mark-lg" src="mark-2.svg" alt=""><div class="small"><img class="fav" src="mark-2.svg" alt=""><span class="tag">32 px</span></div></div></div>
+</section>
+
+<section class="row">
+  <div class="label"><div class="num">3</div><div class="name">Minimal geometric</div>
+    <p class="why">Circles, triangles and rounded rectangles in a symmetric hug - the cleanest at 32 px and the most "tech startup".</p></div>
+  <div class="panel light"><img class="lockup wide" src="logo-3-geometric.svg" alt="Option 3 lockup on light">
+    <div class="marks"><img class="mark-lg" src="mark-3.svg" alt=""><div class="small"><img class="fav" src="mark-3.svg" alt=""><span class="tag">32 px</span></div></div></div>
+  <div class="panel dark"><img class="lockup wide" src="logo-3-geometric.svg" alt="Option 3 lockup on dark">
+    <div class="marks"><img class="mark-lg" src="mark-3.svg" alt=""><div class="small"><img class="fav" src="mark-3.svg" alt=""><span class="tag">32 px</span></div></div></div>
+</section>
+
+<section class="row">
+  <div class="label"><div class="num">4</div><div class="name">Line-art monoline</div>
+    <p class="why">One stroke weight, outline only, with knock-out gaps where shapes overlap - quiet and elegant; ships with a one-color version.</p></div>
+  <div class="panel light"><img class="lockup" src="logo-4-line-art.svg" alt="Option 4 lockup on light">
+    <div class="marks"><img class="mark-lg" src="mark-4.svg" alt=""><div class="small"><img class="fav" src="mark-4.svg" alt=""><img class="fav" src="mark-4-mono.svg" alt=""><span class="tag">32 px</span></div></div>
+    <div class="extra"><img src="logo-4-line-art-mono.svg" alt="Option 4 one-color lockup"><span class="tag">one color</span></div></div>
+  <div class="panel dark"><img class="lockup" src="logo-4-line-art.svg" alt="Option 4 lockup on dark">
+    <div class="marks"><img class="mark-lg" src="mark-4.svg" alt=""><div class="small"><img class="fav" src="mark-4.svg" alt=""><img class="fav" src="mark-4-mono.svg" alt=""><span class="tag">32 px</span></div></div>
+    <div class="extra"><img src="logo-4-line-art-mono.svg" alt="Option 4 one-color lockup on dark"><span class="tag">one color</span></div></div>
+</section>
+
+<section class="row">
+  <div class="label"><div class="num">5</div><div class="name">Retro sticker</div>
+    <p class="why">A grinning kaiju with a spiky tail clutching its house against a sunburst, with chunky drop-shadow type - 1960s monster-movie poster energy.</p></div>
+  <div class="panel light"><img class="lockup" src="logo-5-retro-sticker.svg" alt="Option 5 lockup on light">
+    <div class="marks"><img class="mark-lg" src="mark-5.svg" alt=""><div class="small"><img class="fav" src="mark-5.svg" alt=""><span class="tag">32 px</span></div></div></div>
+  <div class="panel dark"><img class="lockup" src="logo-5-retro-sticker.svg" alt="Option 5 lockup on dark">
+    <div class="marks"><img class="mark-lg" src="mark-5.svg" alt=""><div class="small"><img class="fav" src="mark-5.svg" alt=""><span class="tag">32 px</span></div></div></div>
+</section>
+</body>
+</html>
