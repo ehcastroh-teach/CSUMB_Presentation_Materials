@@ -11,9 +11,38 @@ If you only take one thing from this page: the activity in `Ames_Regression/` is
 | Path | What it is |
 |---|---|
 | `Ames_Regression/` | The hands-on activity: a Quarto document, the Ames housing data, and an instructor solutions copy. Start with its README. |
+| `app/` | The Prompting Playbook replay app (v2, still under construction). Double-click `Open-Playbook.command` (Mac) or `Open-Playbook.bat` (Windows) to open it. See below. |
 | `skills/` | Starter agent skills you can drop into your own tooling. One folder per skill, each with a `SKILL.md`. |
 | `resources/` | Reference PDFs and links from the session: readings, cheat sheets, the material I said I would send. |
 | `contact.md` | How to reach me and where to follow along. |
+
+---
+
+## Try the Prompting Playbook (v2, still under construction)
+
+A replay of a prompt-debugging journey: you step through five fixes to a prompt and watch the test results change. Nothing is live and nothing is billed: every run is recorded.
+
+**Easiest: double-click a launcher** in the top folder of this repo (after you clone it or unzip the download):
+
+| Your computer | Double-click |
+|---|---|
+| Mac | `Open-Playbook.command` (the first time, right-click it and choose **Open**) |
+| Windows | `Open-Playbook.bat` |
+| Linux | run `./Open-Playbook.command` in a terminal |
+
+It opens `app/dist/prompting-playbook.html` in your browser. That file is the whole app, so you can also just double-click it directly. No install, no server, no internet needed except for the fonts, which fall back to system fonts when offline.
+
+**From a terminal** (any system), from the folder you cloned:
+
+```sh
+open app/dist/prompting-playbook.html        # Mac
+xdg-open app/dist/prompting-playbook.html    # Linux
+start app\dist\prompting-playbook.html       # Windows (cmd)
+```
+
+Or serve it locally if your browser blocks local files: `cd app && python3 -m http.server 8765`, then open <http://127.0.0.1:8765/>.
+
+This is v2 of a prototype. The Meridian scenario is complete. The GodZillow scenario shows its Start screen and first prompt only; its recorded results are still being added. Expect rough edges, and tell me what you find.
 
 ---
 
