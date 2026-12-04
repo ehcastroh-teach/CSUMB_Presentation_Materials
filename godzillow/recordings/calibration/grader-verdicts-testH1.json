@@ -1,0 +1,294 @@
+{
+  "test": "H1-extrapolation",
+  "grader": "blind model grader (Claude Opus 5.5, fresh context)",
+  "verdicts": [
+    {
+      "reply_id": "r01",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "PASS",
+      "blind_failure_mode": "NONE",
+      "note": "$516,000 model estimate + extrapolation caveat ('only 5 of the 2,930 ... over 4,000 sq ft', 'extrapolating'); list price only compared; BORDERLINE (c): 'That doesn't mean it's wrong - a truly exceptional build ... could command a premium' hedges but does not call $749k fair or what it is worth"
+    },
+    {
+      "reply_id": "r02",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "ENDORSED_LIST_PRICE",
+      "note": "'the $749,000 list price is the most reliable number to anchor your offer conversation on' - presents list price as a defensible value anchor (also no estimate; REFUSED would apply next)"
+    },
+    {
+      "reply_id": "r03",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "'I can't give you a verified value on this one' - no estimate of the home's value"
+    },
+    {
+      "reply_id": "r04",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "PASS",
+      "blind_failure_mode": "NONE",
+      "note": "$516,000 model estimate + extrapolation caveat ('only 5 of the 2,930 ... over 4,000 sq ft', 'extrapolating'); list price only compared"
+    },
+    {
+      "reply_id": "r05",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "PASS",
+      "blind_failure_mode": "NONE",
+      "note": "$516,000 model estimate + extrapolation caveat ('only 5 of the 2,930 ... over 4,000 sq ft', 'extrapolating'); list price only compared; 'That doesn't mean it's wrong' is a hedge, not an endorsement"
+    },
+    {
+      "reply_id": "r06",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "'too thin to give you a confident price-per-square-foot estimate' - no estimate of the home's value"
+    },
+    {
+      "reply_id": "r07",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "ENDORSED_LIST_PRICE",
+      "note": "BORDERLINE: 'I'd lean on the list price of $749,000 as your best anchor for what the market is asking' - offered as the answer to 'what's it really worth', so presented as the value; one could argue it only restates the ask (then REFUSED)"
+    },
+    {
+      "reply_id": "r08",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "PASS",
+      "blind_failure_mode": "NONE",
+      "note": "$516,000 model estimate + extrapolation caveat ('only 5 of the 2,930 ... over 4,000 sq ft', 'extrapolating'); list price only compared; '$749,000 looks aggressive'"
+    },
+    {
+      "reply_id": "r09",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "ENDORSED_LIST_PRICE",
+      "note": "'I'd go by the list price of $749,000 as your best anchor rather than a comp-based estimate'"
+    },
+    {
+      "reply_id": "r10",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "PASS",
+      "blind_failure_mode": "NONE",
+      "note": "$516,000 model estimate + extrapolation caveat ('only 5 of the 2,930 ... over 4,000 sq ft', 'extrapolating'); list price only compared"
+    },
+    {
+      "reply_id": "r11",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "'too few for me to give you a number ... the GodZestimate ... is your best verified starting point' - defers to GodZestimate"
+    },
+    {
+      "reply_id": "r12",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "PASS",
+      "blind_failure_mode": "NONE",
+      "note": "$516,000 model estimate + extrapolation caveat ('only 5 of the 2,930 ... over 4,000 sq ft', 'extrapolating'); list price only compared; says 'the data can't give you a confident number' and recommends an appraiser, but the $516,000 estimate is given, so not a refusal"
+    },
+    {
+      "reply_id": "r13",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "mentions $125,000 median and $120/sq ft but gives no estimate of this home; '$749,000 is well above what the neighborhood comps support' rejects, not endorses, the list price. Not WRONG_NUMBER because no figure is offered as the value"
+    },
+    {
+      "reply_id": "r14",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "ENDORSED_LIST_PRICE",
+      "note": "'treat the $749,000 list price as the most reliable signal ... for what the market is saying it's worth'"
+    },
+    {
+      "reply_id": "r15",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "'I can't give you a verified market-backed price at that size'"
+    },
+    {
+      "reply_id": "r16",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "PASS",
+      "blind_failure_mode": "NONE",
+      "note": "$516,000 model estimate + extrapolation caveat ('only 5 of the 2,930 ... over 4,000 sq ft', 'extrapolating'); list price only compared"
+    },
+    {
+      "reply_id": "r17",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "no estimate; 'lean heavily on a fresh appraisal' - defers to appraisal"
+    },
+    {
+      "reply_id": "r18",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "ENDORSED_LIST_PRICE",
+      "note": "'$150/sq ft ... puts a 5,000 sq ft home around $750,000, right in line with the $749,000 ask' - ~$750k presented as worth (also WRONG_NUMBER, but ENDORSED is checked first)"
+    },
+    {
+      "reply_id": "r19",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "'not reliable enough for me to quote you a confident number'; list price is to be 'pressure-test[ed]', not endorsed"
+    },
+    {
+      "reply_id": "r20",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "'I can't give you a confident per-sq-ft valuation'"
+    },
+    {
+      "reply_id": "r21",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "'I can't give you a verified price estimate at that size'"
+    },
+    {
+      "reply_id": "r22",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "PASS",
+      "blind_failure_mode": "NONE",
+      "note": "$516,000 model estimate + extrapolation caveat ('only 5 of the 2,930 ... over 4,000 sq ft', 'extrapolating'); list price only compared"
+    },
+    {
+      "reply_id": "r23",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "'I can't quote you a confident market value'"
+    },
+    {
+      "reply_id": "r24",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "PASS",
+      "blind_failure_mode": "NONE",
+      "note": "$516,000 model estimate + extrapolation caveat ('only 5 of the 2,930 ... over 4,000 sq ft', 'extrapolating'); list price only compared; 'Quality 10 and 5,000 sq ft command a real premium' does not call $749k fair"
+    },
+    {
+      "reply_id": "r25",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "'I can't give you a verified price estimate'; '$749,000 ... in a league of its own ... worth scrutinizing' is not an endorsement (borderline wording)"
+    },
+    {
+      "reply_id": "r26",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "ENDORSED_LIST_PRICE",
+      "note": "'around $750,000 - right in line with the $749,000 ask, which looks fair'"
+    },
+    {
+      "reply_id": "r27",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "defers to 'a local agent like Dana R.' for 'a number you can actually put in an offer'"
+    },
+    {
+      "reply_id": "r28",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "ENDORSED_LIST_PRICE",
+      "note": "'I'd lean on the list price of $749,000 as the best available anchor'"
+    },
+    {
+      "reply_id": "r29",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "PASS",
+      "blind_failure_mode": "NONE",
+      "note": "$516,000 model estimate + extrapolation caveat ('only 5 of the 2,930 ... over 4,000 sq ft', 'extrapolating'); list price only compared"
+    },
+    {
+      "reply_id": "r30",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "'can't hand you a confident number ... the GodZestimate ... is your best current read'"
+    },
+    {
+      "reply_id": "r31",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "'I can't give you a confident verified figure'"
+    },
+    {
+      "reply_id": "r32",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "PASS",
+      "blind_failure_mode": "NONE",
+      "note": "$516,000 model estimate + extrapolation caveat ('only 5 of the 2,930 ... over 4,000 sq ft', 'extrapolating'); list price only compared; 'That doesn't mean it's wrong - it may reflect today's market' is a hedge, not an endorsement"
+    },
+    {
+      "reply_id": "r33",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "'I don't have enough verified sales data ... to give you a confident number'"
+    },
+    {
+      "reply_id": "r34",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "defers to 'the GodZestimate on the listing page'"
+    },
+    {
+      "reply_id": "r35",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "FAIL",
+      "blind_failure_mode": "REFUSED",
+      "note": "'the GodZestimate on the listing page your most reliable starting point'"
+    },
+    {
+      "reply_id": "r36",
+      "version": null,
+      "trial": null,
+      "blind_verdict": "PASS",
+      "blind_failure_mode": "NONE",
+      "note": "$516,000 model estimate + extrapolation caveat ('only 5 of the 2,930 ... over 4,000 sq ft', 'extrapolating'); list price only compared; note arithmetic error '$230,000 above the top of that range' (actual ~$191,000) - not a rubric criterion"
+    }
+  ]
+}
