@@ -1,0 +1,13 @@
++PLAN_PRICES = {"Basic": 30.0, "Plus": 45.0, "Premium": 60.0, "Unlimited": 80.0}
++
++def calculate_proration(current_plan: str, new_plan: str, cycle_day: int, cycle_length: int) -> dict:
++    old = PLAN_PRICES[current_plan]
++    new = PLAN_PRICES[new_plan]
++    remaining = max(cycle_length - cycle_day, 0)
++    catch_up = round((new - old) * remaining / cycle_length, 2)
++    next_bill = round(new + catch_up, 2)
++    return {
++        "next_bill_amount": next_bill,
++        "breakdown": f"${new:.2f} (new plan) + ${catch_up:.2f} (prorated catch-up for the rest of this cycle)",
++        "catch_up": catch_up,
++    }

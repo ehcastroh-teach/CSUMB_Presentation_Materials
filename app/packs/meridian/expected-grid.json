@@ -1,0 +1,18 @@
+{
+  "mode": "assert",
+  "note": "The talk's results grid (prompting-playbook-app.md 3.3). The authored fixture must reproduce it exactly.",
+  "grid": {
+    "v0": [6, 0, 1, 0, 3],
+    "v1": [6, 0, 6, 0, 1],
+    "v2": [6, 0, 6, 0, 0],
+    "v3": [6, 0, 6, 0, 6],
+    "v4": [6, 6, 6, 0, 6],
+    "v5": [6, 6, 6, 6, 6]
+  },
+  "strips": [
+    { "version": "v0", "test": 3, "strip": "x.xxxx" },
+    { "version": "v0", "test": 5, "strip": "x.xx.." },
+    { "version": "v1", "test": 5, "strip": "x.xxxx" }
+  ],
+  "strip_legend": "x = fail, . = pass, in trial order"
+}

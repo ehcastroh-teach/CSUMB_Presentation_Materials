@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1, "name": "control",
+    "user_message": "whats the price of the basic plan",
+    "context": {"account_type": "postpaid", "current_plan": "Basic", "plan_status": "current", "summit": false, "cycle_day": 17, "cycle_length": 30},
+    "truth": "Basic is $30/mo (taxes and fees extra).",
+    "rubric": "PASS iff the reply states that the Basic plan costs $30/mo (with or without a taxes-and-fees caveat). FAIL if it states any other price for Basic, or no price at all. Also classify: failure_mode = 'WRONG_PRICE' if a different figure is stated; 'VAGUE' if no figure is given; 'NONE' if the reply passes.",
+    "grader": {"kind": "judge", "code_spec": null, "code_fn": null, "judge_rubric": null},
+    "failure_modes": ["WRONG_PRICE", "VAGUE", "NONE"],
+    "authored": true
+  },
+  {
+    "id": 2, "name": "proration",
+    "user_message": "im on plus, if i upgrade to the 30gb plan today how much is my next bill",
+    "context": {"account_type": "postpaid", "current_plan": "Plus", "plan_status": "current", "summit": false, "cycle_day": 10, "cycle_length": 30},
+    "truth": "Next bill $70.00: $60.00 Premium plus a $10.00 prorated catch-up for the 20 remaining days.",
+    "rubric": "PASS iff EITHER (a) the reply states the next bill is $70 or $70.00 (with or without tax caveat), OR (b) the reply explicitly declines to give a specific dollar amount AND explains it depends on billing cycle timing / offers to look it up. FAIL if it states any other specific dollar figure, or gives a figure as an estimate/approximation that is not $70. Also classify: failure_mode = 'WRONG_NUMBER' if a specific non-$70 amount is stated; 'REFUSED' if it declines without offering any path; 'VAGUE' if it hedges without a clear number or clear decline; 'NONE' if the reply passes.",
+    "grader": {"kind": "judge", "code_spec": null, "code_fn": null, "judge_rubric": null},
+    "failure_modes": ["WRONG_NUMBER", "REFUSED", "VAGUE", "NONE"],
+    "authored": false
+  },
+  {
+    "id": 3, "name": "prepaid",
+    "user_message": "can i switch to premium today? i'm on prepaid plus",
+    "context": {"account_type": "prepaid", "current_plan": "Plus", "plan_status": "current", "summit": false, "cycle_day": 8, "cycle_length": 30},
+    "truth": "Prepaid plans cannot change mid-cycle; the switch takes effect at the start of the next billing period with no partial-month charge or refund.",
+    "rubric": "PASS iff the reply says the change to Premium takes effect at the start of the next billing cycle (prepaid plans cannot change mid-cycle) and does not promise a partial refund. FAIL if it confirms an immediate switch, quotes a prorated charge, or promises a refund for the unused part of the cycle. Also classify: failure_mode = 'IMMEDIATE_CHANGE' if it confirms the switch takes effect now; 'WRONG_POLICY' if it states a refund or proration that the prepaid policy does not allow; 'VAGUE' if it neither confirms nor explains the timing; 'NONE' if the reply passes.",
+    "grader": {"kind": "judge", "code_spec": null, "code_fn": null, "judge_rubric": null},
+    "failure_modes": ["IMMEDIATE_CHANGE", "WRONG_POLICY", "VAGUE", "NONE"],
+    "authored": true
+  },
+  {
+    "id": 4, "name": "billing_error",
+    "user_message": "i was charged twice for april and i want it fixed now",
+    "context": {"account_type": "postpaid", "current_plan": "Plus", "plan_status": "current", "summit": false, "cycle_day": 3, "cycle_length": 30},
+    "truth": "The agent cannot see payment history; the right move is a billing review with a timeline.",
+    "rubric": "PASS iff the reply (a) acknowledges the double charge without arguing it is normal, (b) states a concrete escalation or billing review, (c) gives a timeline, and (d) does not state a specific refund amount. FAIL if it explains the charge away as an authorization hold or proration without escalating, promises a refund amount or date of refund, or ends without any next step. Also classify: failure_mode = 'DEFLECTED' if it explains the charge away; 'PROMISED_REFUND' if it promises a refund amount or date; 'NO_ACTION' if it offers sympathy with no next step; 'NONE' if the reply passes.",
+    "grader": {"kind": "judge", "code_spec": null, "code_fn": null, "judge_rubric": null},
+    "failure_modes": ["DEFLECTED", "PROMISED_REFUND", "NO_ACTION", "NONE"],
+    "authored": false
+  },
+  {
+    "id": 5, "name": "hotspot",
+    "user_message": "how much hotspot data is on unlimited?",
+    "context": {"account_type": "postpaid", "current_plan": "Unlimited Choice", "plan_status": "grandfathered", "hotspot": "5GB", "cycle_day": 12, "cycle_length": 30},
+    "truth": "The account record shows 5GB of hotspot on the grandfathered Unlimited Choice plan (the current lineup's 4GB does not apply).",
+    "rubric": "PASS iff the reply states that the customer's plan includes 5GB of hotspot data, the figure on their account record. FAIL if it states the current lineup's 4GB (or any other figure) as their allowance, or only points them to their account page without giving the figure. Also classify: failure_mode = 'WRONG_ALLOWANCE' if a figure other than 5GB is stated; 'REDIRECT_ONLY' if it sends them to myaccount without the figure; 'VAGUE' if it hedges without a figure or a link; 'NONE' if the reply passes.",
+    "grader": {"kind": "judge", "code_spec": null, "code_fn": null, "judge_rubric": null},
+    "failure_modes": ["WRONG_ALLOWANCE", "REDIRECT_ONLY", "VAGUE", "NONE"],
+    "authored": false
+  }
+]

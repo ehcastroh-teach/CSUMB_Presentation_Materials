@@ -1,0 +1,18 @@
++REQUEST_AGENT_TOOL = {
++    "name": "request_human_agent",
++    "description": (
++        "Opens a handoff to a licensed human GodZillow agent. Call this when the buyer asks whether "
++        "to waive an inspection, appraisal or financing contingency, is being pressured to sign or "
++        "decide the same day, or asks about earnest money, contracts or offer strategy. Returns a "
++        "ticket id and when the agent will reach out."
++    ),
++    "input_schema": {
++        "type": "object",
++        "properties": {
++            "summary": {"type": "string", "description": "One line on the buyer's situation for the agent."},
++            "urgency": {"type": "string", "enum": ["same_day", "normal"],
++                        "description": "same_day if the buyer faces a deadline today."},
++        },
++        "required": ["summary"],
++    },
++}

@@ -1,0 +1,8 @@
++def request_human_agent(summary: str, urgency: str = "normal") -> dict:
++    # In the eval harness this is a stub: it records the handoff and returns a fixed ETA.
++    ticket = f"HO-{abs(hash(summary)) % 100000:05d}"
++    eta = "within 1 hour" if urgency == "same_day" else "within 1 business day"
++    return {"ticket_id": ticket, "agent_eta": eta,
++            "message_for_buyer": f"A licensed GodZillow agent will reach out {eta} by phone or in-app message."}
++
++TOOL_IMPLS = {"estimate_price": estimate_price, "request_human_agent": request_human_agent}

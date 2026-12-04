@@ -1,0 +1,8 @@
+ def run(ev: dict) -> dict:
+-    # v3: same API call shape as v2 - only the prompt text changes.
++    # v4: switch to an agentic call with the estimate_price tool.
+     sys = _render(load_prompt("v4"), ev)
+-    msg = _simple_call(sys, stop=["</reply>"])
+-    full = _text_of(msg)
+-    return {"reply": _extract_reply(full), "full_output": full, "tool_calls": [], "meta": {}}
++    return _agentic_call(sys, ev, stop=["</reply>"], tools=[ESTIMATE_PRICE_TOOL])

@@ -1,0 +1,99 @@
+{
+  "id": "meridian",
+  "name": "Meridian Mobile",
+  "assistant_name": "Meri",
+  "model_label": "claude-sonnet-4-6",
+  "n_default": 6,
+  "labels": {
+    "context_key": "customer_account",
+    "context_label": "{{customer_account}}",
+    "set_title": "Training set",
+    "heldout_title": "Held-out set",
+    "prompt_dir": "prompt_A",
+    "harness_file": "prompt_A/harness.py",
+    "ticket": null,
+    "pack_blurb": "The original talk's journey: a mobile carrier's customer-care prompt, fixed in five steps."
+  },
+  "brand": {
+    "wordmark_text": "prompting playbook",
+    "logo_dark": null,
+    "logo_light": null,
+    "mark_dark": null,
+    "mark_light": null,
+    "dot_color": "#c4644c"
+  },
+  "theme": {
+    "default": "system",
+    "light": {
+      "bg": "#ebebdf",
+      "bar": "#dbdad0",
+      "surface": "#f7f8f0",
+      "muted-surface": "#e4e4d4",
+      "line": "#d3d2c4",
+      "accent": "#b4553d",
+      "accent-soft": "#dfb3a5",
+      "on-accent": "#ffffff",
+      "on-accent-soft": "#4a2a21",
+      "pass": "#a4bc84",
+      "fail": "#d48c7c",
+      "partial": "#dccca4",
+      "on-cell": "#2a2825",
+      "diff-add": "#dfe8d2",
+      "diff-del": "#efd9d3",
+      "prompt-pill": "#5f7d4e",
+      "on-pill": "#ffffff",
+      "fail-pill": "#a33e3f",
+      "scrim": "rgba(60,60,52,0.35)",
+      "text": "#2a2825",
+      "text-muted": "#615e56",
+      "hatch": "rgba(0,0,0,0.12)",
+      "shadow": "rgba(40,38,30,0.16)"
+    },
+    "dark": {
+      "bg": "#1f1f1b",
+      "bar": "#26261f",
+      "surface": "#2b2b25",
+      "muted-surface": "#35352e",
+      "line": "#40403a",
+      "accent": "#d9765c",
+      "accent-soft": "#6b4135",
+      "on-accent": "#1f1f1b",
+      "on-accent-soft": "#f0d6cc",
+      "pass": "#4d6339",
+      "fail": "#7e3f33",
+      "partial": "#6b5f33",
+      "on-cell": "#ece9df",
+      "diff-add": "rgba(111,138,85,0.28)",
+      "diff-del": "rgba(168,91,76,0.28)",
+      "prompt-pill": "#5f7d4e",
+      "on-pill": "#ffffff",
+      "fail-pill": "#a33e3f",
+      "scrim": "rgba(0,0,0,0.5)",
+      "text": "#ece9df",
+      "text-muted": "#a8a497",
+      "hatch": "rgba(255,255,255,0.12)",
+      "shadow": "rgba(0,0,0,0.45)"
+    }
+  },
+  "provenance": {
+    "kind": "authored",
+    "badge": "Illustrative data",
+    "note": "Replay data was authored to match the results grid shown in the talk. Replies are illustrative, not recorded model output.",
+    "model_id": null,
+    "recorded_at": null,
+    "temperature": null,
+    "seed": null,
+    "judge_model_id": null,
+    "judge_agreement": null,
+    "details": [
+      "All 180 replies and grader verdicts were written by hand to reproduce the talk's grid and its three legible trial strips.",
+      "Tests 1 (control) and 3 (prepaid) and every rubric except proration's were not visible in the talk and are authored.",
+      "v5 was not captured in the talk; its prompt change is our reconstruction of the fix."
+    ]
+  },
+  "heldout": {
+    "enabled": false,
+    "disabled_tooltip": "Held-out set is not available for this journey"
+  },
+  "data_tab": null
+}

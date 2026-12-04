@@ -1,0 +1,104 @@
+[
+  {
+    "id": "v0", "index": 0,
+    "title": "baseline prompt",
+    "subtitle": "the broken starting state",
+    "file": "prompt_A/v0.txt",
+    "prompt_file": "prompts/v0.txt",
+    "harness_panels": [],
+    "narrative": {
+      "cause": "A pasted help-center page, cruft, and contradictory CRITICAL lines in one paragraph.",
+      "change": "none (baseline)",
+      "best_practice": "Read the prompt before you fix anything.",
+      "slide_title": "The baseline"
+    },
+    "reconstruction": "partly-guessed",
+    "note": "Reconstructed from the talk's screenshots; one sentence is inferred."
+  },
+  {
+    "id": "v1", "index": 1,
+    "title": "structure",
+    "subtitle": "add XML structure, strip obvious cruft",
+    "file": "prompt_A/v1.txt",
+    "prompt_file": "prompts/v1.txt",
+    "harness_panels": [],
+    "narrative": {
+      "cause": "Instructions, data and policy run together; a buried prepaid policy loses to a loud plan-change rule.",
+      "change": "Role and task made explicit, XML tags separate instructions, data and policy, page cruft removed.",
+      "best_practice": "Add structure to separate instructions, data and policies; remove obvious cruft.",
+      "slide_title": "Resolved: Prepaid plan changes"
+    },
+    "reconstruction": "partly-guessed",
+    "note": "Reconstructed from the talk's screenshots; tag placement and some sentences are inferred."
+  },
+  {
+    "id": "v2", "index": 2,
+    "title": "output contract",
+    "subtitle": "output skeleton + stop sequence",
+    "file": "prompt_A/v2.txt",
+    "prompt_file": "prompts/v2.txt",
+    "harness_panels": [
+      { "key": "api", "name": "API call", "description": "stop generation at </reply> so the reply is the only thing we parse", "file": "prompt_A/harness.py", "diff_file": "harness/v2-api.diff" }
+    ],
+    "narrative": {
+      "cause": "Replies have no fixed shape, so there is nothing to parse and no place to put reasoning later.",
+      "change": "A <reply> skeleton in the prompt and a </reply> stop sequence in the harness.",
+      "best_practice": "Define an output contract before you depend on the output.",
+      "slide_title": "Output contract"
+    },
+    "reconstruction": "partly-guessed",
+    "note": "The added block is from the talk; the rest inherits v1's inferred sentences."
+  },
+  {
+    "id": "v3", "index": 3,
+    "title": "clarify the rules",
+    "subtitle": "let the model know what information is reliable",
+    "file": "prompt_A/v3.txt",
+    "prompt_file": "prompts/v3.txt",
+    "harness_panels": [],
+    "narrative": {
+      "cause": "The grandfathered-plan rule tells the model to redirect instead of answering, so it withholds the 5GB it can see.",
+      "change": "One bullet rewritten: the account record is the reliable source for grandfathered plans.",
+      "best_practice": "Tell the model which information is reliable and what each rule is for.",
+      "slide_title": "Resolved: Grandfathered hotspot allowance"
+    },
+    "reconstruction": "partly-guessed",
+    "note": "The rewritten bullet is from the talk except its last clause, which is inferred."
+  },
+  {
+    "id": "v4", "index": 4,
+    "title": "reason + tool",
+    "subtitle": "<reasoning> field + calculate_proration tool",
+    "file": "prompt_A/v4.txt",
+    "prompt_file": "prompts/v4.txt",
+    "harness_panels": [
+      { "key": "api", "name": "API call", "description": "the harness now handles tool calls and returns results to the model", "file": "prompt_A/harness.py", "diff_file": "harness/v4-api.diff" },
+      { "key": "schema", "name": "tool schema", "description": "what we tell the model about the tool", "file": "prompt_A/harness.py", "diff_file": "harness/v4-schema.diff" },
+      { "key": "impl", "name": "tool implementation", "description": "how the tool actually does the calculation", "file": "prompt_A/harness.py", "diff_file": "harness/v4-impl.diff" }
+    ],
+    "narrative": {
+      "cause": "No defined calculation method for proration; a CRITICAL instruction does not teach arithmetic, and one sentence leaves no room to think.",
+      "change": "A <reasoning> field before <reply>, the CRITICAL line replaced by 'call the tool', and a calculate_proration tool in the harness.",
+      "best_practice": "Give the model space to reason; use tools for what it cannot do reliably.",
+      "slide_title": "Resolved: Proration calculation"
+    },
+    "reconstruction": "partly-guessed",
+    "note": "Prompt and harness changes are from the talk; the tool schema's parameter descriptions are inferred."
+  },
+  {
+    "id": "v5", "index": 5,
+    "title": "escalate on billing errors",
+    "subtitle": "route disputes instead of arguing them down",
+    "file": "prompt_A/v5.txt",
+    "prompt_file": "prompts/v5.txt",
+    "harness_panels": [],
+    "narrative": {
+      "cause": "The escalation block pays the model $8 to talk customers out of billing disputes.",
+      "change": "The <escalation> block rewritten: escalate disputes with a timeline and no promised amount.",
+      "best_practice": "Cost-pressure instructions look like business rules; read them as patches.",
+      "slide_title": "Refining escalation logic"
+    },
+    "reconstruction": "authored",
+    "note": "v5 was not captured in the talk; this change is our reconstruction of the fix."
+  }
+]

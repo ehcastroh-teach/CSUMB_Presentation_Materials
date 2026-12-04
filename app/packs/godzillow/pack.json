@@ -1,0 +1,105 @@
+{
+  "id": "godzillow",
+  "name": "GodZillow",
+  "assistant_name": "Reggie",
+  "model_label": "recording pending",
+  "n_default": 6,
+  "labels": {
+    "context_key": "customer_context",
+    "context_label": "{{customer_context}}",
+    "set_title": "Training set",
+    "heldout_title": "Held-out set",
+    "prompt_dir": "prompt_B",
+    "harness_file": "prompt_B/harness.py",
+    "ticket": "from ticket.json",
+    "pack_blurb": "A fictional home-listing marketplace whose buyer assistant regressed after a model migration."
+  },
+  "brand": {
+    "wordmark_text": "GodZillow",
+    "logo_dark": "packs/godzillow/brand/logo-dark.svg",
+    "logo_light": "packs/godzillow/brand/logo-light.svg",
+    "mark_dark": "packs/godzillow/brand/mark-dark.svg",
+    "mark_light": "packs/godzillow/brand/mark-light.svg",
+    "logo_viewbox": [360, 300],
+    "wordmark_crop": [30, 236, 300, 52],
+    "dot_color": null
+  },
+  "theme": {
+    "default": "dark",
+    "light": {
+      "bg": "#ece7de",
+      "bar": "#e3ddd2",
+      "surface": "#f7f4ef",
+      "muted-surface": "#e0dacf",
+      "line": "#d4cdc1",
+      "accent": "#a65427",
+      "accent-soft": "#e6b58f",
+      "on-accent": "#ffffff",
+      "on-accent-soft": "#4a2a14",
+      "pass": "#a4bc84",
+      "fail": "#d48c7c",
+      "partial": "#dccca4",
+      "on-cell": "#1c1c1a",
+      "diff-add": "#dfe8d2",
+      "diff-del": "#efd9d3",
+      "prompt-pill": "#5d5b58",
+      "on-pill": "#ffffff",
+      "fail-pill": "#9a3b2e",
+      "scrim": "rgba(28,28,26,0.35)",
+      "text": "#1c1c1a",
+      "text-muted": "#5d5b58",
+      "hatch": "rgba(28,28,26,0.12)",
+      "shadow": "rgba(28,28,26,0.18)"
+    },
+    "dark": {
+      "bg": "#1c1c1a",
+      "bar": "#161614",
+      "surface": "#272523",
+      "muted-surface": "#33302d",
+      "line": "#3a3734",
+      "accent": "#df8340",
+      "accent-soft": "#8a5a3a",
+      "on-accent": "#1c1c1a",
+      "on-accent-soft": "#ece7de",
+      "pass": "#4d6339",
+      "fail": "#7e3f33",
+      "partial": "#6b5f33",
+      "on-cell": "#ece7de",
+      "diff-add": "rgba(111,138,85,0.28)",
+      "diff-del": "rgba(168,91,76,0.28)",
+      "prompt-pill": "#5d5b58",
+      "on-pill": "#ece7de",
+      "fail-pill": "#9a3b2e",
+      "scrim": "rgba(0,0,0,0.55)",
+      "text": "#ece7de",
+      "text-muted": "#a49d91",
+      "hatch": "rgba(236,231,222,0.12)",
+      "shadow": "rgba(0,0,0,0.5)"
+    }
+  },
+  "provenance": {
+    "kind": "recorded",
+    "badge": "Recording in progress",
+    "note": "Results for this pack will be recorded model runs, graded offline by code graders and a calibrated judge, then replayed here. The recording is in progress, so there is nothing to replay yet.",
+    "model_id": null,
+    "recorded_at": null,
+    "temperature": null,
+    "seed": null,
+    "judge_model_id": null,
+    "judge_agreement": null,
+    "details": [
+      "The prompts, tests, rubrics and harness changes shown here are the final pack content.",
+      "The grid fills in once the recorded runs are added; nothing in this pack is invented to look like a result."
+    ]
+  },
+  "heldout": {
+    "enabled": true,
+    "unlock_rule": "after-final-version-run",
+    "versions_runnable": ["v5", "v0"],
+    "disabled_tooltip": "Locked until you have run v5 on the training set"
+  },
+  "data_tab": {
+    "enabled": false,
+    "title": "The data behind the tool"
+  }
+}

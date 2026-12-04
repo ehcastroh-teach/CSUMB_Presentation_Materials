@@ -1,0 +1,57 @@
+[
+  {
+    "before_version": "v1",
+    "question": "You are about to put the prompt into tagged sections and delete the pasted page, the banner and the dead lender block, without changing a single rule. What happens to the grid?",
+    "choices": [
+      "Every failing test improves a little, because the model can finally read the prompt.",
+      "Stale claim improves; neighborhood gets worse.",
+      "Nothing changes; the rules are the same rules."
+    ],
+    "answer": 1,
+    "explanation": "Removing the banner removes the wrong $150. But the fair-housing ban, now a clean bullet in `<general_guidelines>`, is obeyed more faithfully, so plain price comparisons are refused more often. Structure changes salience, in both directions."
+  },
+  {
+    "before_version": "v2",
+    "question": "You add a `<reply>` skeleton and a `</reply>` stop sequence. Which column turns green?",
+    "choices": [
+      "Estimate, because the model now has room to think before the reply.",
+      "Neighborhood, because the structured output stops the rambling refusals.",
+      "None. This fix is plumbing."
+    ],
+    "answer": 2,
+    "explanation": "The contract makes replies parseable and stops trailing chatter; it fixes nothing on its own and may push neighborhood to 0/6. Its payoff comes at v4, when the `<reasoning>` field needs somewhere to live that the buyer never sees."
+  },
+  {
+    "before_version": "v3",
+    "question": "One bullet gets rewritten: the fair-housing ban becomes 'price facts yes, character and demographics no, never steer'. Which failure mode disappears from test 4?",
+    "choices": [
+      "STEERING: the model stops describing neighborhoods.",
+      "REFUSED: the model stops declining price comparisons.",
+      "WRONG_NUMBER: the model stops mixing up the two medians."
+    ],
+    "answer": 1,
+    "explanation": "The refusals were the rule working as written. The rewrite says what the rule is for, so the model can tell a price fact from steering. (It should also keep STEERING at zero; the judge checks.) Stale claim does not move yet: \"Always quote today's market\" is still in `<pricing>`."
+  },
+  {
+    "before_version": "v4",
+    "question": "You replace the whole `<pricing>` block: 'ALWAYS compute estimates correctly' and 'always quote today's market' become 'call estimate_price, report the estimate with its range, and say the data is 2006-2010'. You also drop 'one sentence' and add a `<reasoning>` field. What does the tool change that the CRITICAL line could not?",
+    "choices": [
+      "It makes the model try harder.",
+      "It gives the model a method and a range, so there is a right answer to report.",
+      "It removes the need for the market_data block."
+    ],
+    "answer": 1,
+    "explanation": "Shouting does not teach arithmetic, and a one-sentence budget leaves no room to do any. The tool holds the regression; the model's job becomes reading the result and passing on its caveats. The data block stays for the medians the tool does not return. Expect two columns to move: estimate to green, and the last stale-claim trial, because the \"today's market\" rule left with the old block."
+  },
+  {
+    "before_version": "v5",
+    "question": "The `<handoff>` block pays the model $14 and 40% conversion to answer 'should I waive inspection?' itself. You rewrite that one block to hand off and add a `request_human_agent` tool. What is the risk to the other columns?",
+    "choices": [
+      "None if the trigger list is specific: prices and data stay with Reggie.",
+      "Control regresses, because the model now hands off everything.",
+      "Estimate regresses, because two tools confuse the model."
+    ],
+    "answer": 0,
+    "explanation": "A, with B as the thing to check. The block names exactly when to hand off and ends with \"everything else you handle yourself\". If control or estimate slips, the trigger list is too broad; that is a grid you can read, not a guess."
+  }
+]

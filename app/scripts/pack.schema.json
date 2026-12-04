@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PlaybookPack",
+  "type": "object",
+  "required": ["id", "name", "assistant_name", "model_label", "n_default", "labels", "brand", "theme",
+               "provenance", "versions", "tests", "trials", "tour", "predict_cards"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "name": {"type": "string", "description": "display name, e.g. the fictional company"},
+    "assistant_name": {"type": "string"},
+    "model_label": {"type": "string", "description": "shown in the Evals meta line"},
+    "n_default": {"type": "integer", "minimum": 1, "maximum": 10},
+    "labels": {
+      "type": "object",
+      "required": ["context_key", "context_label", "set_title", "prompt_dir", "harness_file"],
+      "properties": {
+        "context_key": {"type": "string", "description": "customer_account | customer_context"},
+        "context_label": {"type": "string", "description": "drawer label, e.g. {{customer_context}}"},
+        "set_title": {"type": "string", "description": "Evals header, e.g. Training set"},
+        "heldout_title": {"type": "string"},
+        "prompt_dir": {"type": "string", "description": "e.g. prompt_B"},
+        "harness_file": {"type": "string", "description": "e.g. prompt_B/harness.py"},
+        "ticket": {"type": ["object", "null"], "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "body_md": {"type": "string"}}}
+      }
+    },
+    "brand": {
+      "type": "object",
+      "required": ["wordmark_text"],
+      "properties": {
+        "wordmark_text": {"type": "string", "description": "fallback text wordmark when no logo"},
+        "logo_dark": {"type": ["string", "null"], "description": "path to lockup SVG for dark bars"},
+        "logo_light": {"type": ["string", "null"]},
+        "mark_dark": {"type": ["string", "null"], "description": "mark-only SVG for favicon/avatar"},
+        "mark_light": {"type": ["string", "null"]},
+        "dot_color": {"type": ["string", "null"], "description": "Meridian's terracotta dot when no logo"}
+      }
+    },
+    "theme": {
+      "type": "object",
+      "required": ["light", "dark"],
+      "properties": {
+        "default": {"enum": ["system", "light", "dark"]},
+        "light": {"$ref": "#/$defs/tokens"},
+        "dark": {"$ref": "#/$defs/tokens"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["kind", "badge", "note"],
+      "properties": {
+        "kind": {"enum": ["recorded", "authored"]},
+        "badge": {"type": "string", "description": "short chip text: Recorded runs | Illustrative data"},
+        "note": {"type": "string", "description": "footer sentence under the grid"},
+        "model_id": {"type": ["string", "null"]},
+        "recorded_at": {"type": ["string", "null"], "format": "date"},
+        "temperature": {"type": ["number", "null"]},
+        "seed": {"type": ["integer", "string", "null"]},
+        "judge_model_id": {"type": ["string", "null"]},
+        "judge_agreement": {"type": ["number", "null"], "description": "human-vs-judge agreement on the calibration column, 0..1"}
+      }
+    },
+    "versions": {
+      "type": "array", "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "index", "title", "subtitle", "file", "prompt", "harness_panels", "narrative", "reconstruction"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^v[0-9]+$"},
+          "index": {"type": "integer"},
+          "title": {"type": "string"},
+          "subtitle": {"type": "string"},
+          "file": {"type": "string"},
+          "prompt": {"type": "string"},
+          "prompt_sha256": {"type": "string", "description": "set by the build; fixtures must match it"},
+          "harness_panels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["key", "name", "description", "file", "diff"],
+              "properties": {
+                "key": {"type": "string"}, "name": {"type": "string"}, "description": {"type": "string"},
+                "file": {"type": "string"},
+                "diff": {"type": "array", "items": {"type": "object", "required": ["kind", "text"],
+                         "properties": {"kind": {"enum": ["ctx", "add", "del"]}, "text": {"type": "string"}}}}
+              }
+            }
+          },
+          "narrative": {"type": "object", "properties": {"cause": {"type": "string"}, "change": {"type": "string"},
+                        "best_practice": {"type": "string"}, "slide_title": {"type": "string"}}},
+          "reconstruction": {"enum": ["visible", "partly-guessed", "authored", "original"]},
+          "note": {"type": ["string", "null"], "description": "muted line under the subtitle in the Prompt tab"}
+        }
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "user_message", "context", "rubric", "grader", "failure_modes"],
+        "properties": {
+          "id": {"type": "integer"}, "name": {"type": "string"},
+          "user_message": {"type": "string"},
+          "context": {"type": "object", "description": "rendered as pretty JSON under labels.context_label"},
+          "truth": {"type": ["object", "string", "null"], "description": "ground truth shown to instructors in the drawer footer"},
+          "rubric": {"type": "string"},
+          "grader": {
+            "type": "object", "required": ["kind"],
+            "properties": {
+              "kind": {"enum": ["code", "judge", "code+judge"]},
+              "code_spec": {"type": ["string", "null"], "description": "human-readable spec of the code grader (from SPEC.md)"},
+              "code_fn": {"type": ["string", "null"], "description": "name of the JS port function in engine/graders/"},
+              "judge_rubric": {"type": ["string", "null"]}
+            }
+          },
+          "failure_modes": {"type": "array", "items": {"type": "string"}},
+          "held_out": {"type": "boolean", "default": false},
+          "authored": {"type": "boolean", "default": false}
+        }
+      }
+    },
+    "trials": {
+      "type": "object",
+      "description": "trials[versionId][testId] = array of Trial, length >= n_default",
+      "additionalProperties": {"type": "object", "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/trial"}}}
+    },
+    "heldout_trials": {
+      "type": ["object", "null"],
+      "description": "same shape as trials but only for held_out tests and only for the versions recorded (at least the last version)"
+    },
+    "heldout": {
+      "type": ["object", "null"],
+      "required": ["enabled"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "unlock_rule": {"enum": ["after-final-version-run"]},
+        "versions_runnable": {"type": "array", "items": {"type": "string"}, "description": "e.g. [\"v5\", \"v0\"]; first is default"},
+        "disabled_tooltip": {"type": "string"}
+      }
+    },
+    "data_tab": {
+      "type": ["object", "null"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "title": {"type": "string"}, "source_link": {"type": "string"},
+        "dataset": {"type": "string", "description": "path to the trimmed dataset JSON"},
+        "columns": {"type": "array", "items": {"type": "string"}},
+        "fits": {"type": "object", "description": "constants the tool uses; asserted against the CSV at build time"},
+        "highlights": {"type": "object", "description": "threshold lines, highlighted neighborhoods, presets"}
+      }
+    },
+    "tour": {"type": "array", "items": {"$ref": "#/$defs/tourStep"}},
+    "predict_cards": {"type": "array", "items": {"$ref": "#/$defs/predictCard"}}
+  },
+  "$defs": {
+    "tokens": {
+      "type": "object",
+      "required": ["bg", "bar", "surface", "muted-surface", "accent", "accent-soft", "on-accent", "pass", "fail", "partial",
+                   "diff-add", "diff-del", "prompt-pill", "fail-pill", "scrim", "text", "text-muted", "hatch"],
+      "additionalProperties": {"type": "string"}
+    },
+    "trial": {
+      "type": "object",
+      "required": ["reply", "passed", "verdict", "failure_mode"],
+      "properties": {
+        "reply": {"type": "string"},
+        "full_output": {"type": ["string", "null"]},
+        "reasoning": {"type": ["string", "null"]},
+        "passed": {"type": "boolean"},
+        "verdict": {"type": "string"},
+        "failure_mode": {"type": "string"},
+        "extra": {"type": "object"},
+        "tool_calls": {"type": "array", "items": {"type": "object", "required": ["name", "input", "result"]}},
+        "grader_trace": {"type": ["object", "null"], "description": "recorded: which grader(s) ran, judge raw output, judge model"},
+        "recording": {"type": ["object", "null"], "description": "recorded: model_id, request_id, timestamp, input/output tokens, turns"}
+      }
+    },
+    "tourStep": {
+      "type": "object", "required": ["title", "body", "anchor"],
+      "properties": {
+        "title": {"type": "string"}, "body": {"type": "string"},
+        "hint": {"type": ["string", "null"], "description": "what to click"},
+        "anchor": {"type": "object", "properties": {"tab": {"enum": ["evals", "prompt", "heldout", "data"]},
+                   "version": {"type": ["string", "null"]}, "cell": {"type": ["object", "null"]}, "panel": {"type": ["string", "null"]}}},
+        "requires": {"type": ["object", "null"], "description": "e.g. {\"run\": \"v2\"}: if unmet the card shows a do-this-first hint"}
+      }
+    },
+    "predictCard": {
+      "type": "object", "required": ["before_version", "question", "choices", "answer", "explanation"],
+      "properties": {
+        "before_version": {"type": "string", "description": "the version about to be applied, e.g. v1"},
+        "question": {"type": "string"},
+        "choices": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string"}},
+        "answer": {"type": "integer", "minimum": 0, "maximum": 2},
+        "explanation": {"type": "string"}
+      }
+    }
+  }
+}

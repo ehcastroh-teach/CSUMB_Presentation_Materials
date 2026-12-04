@@ -1,0 +1,144 @@
+[
+  {
+    "id": "v0",
+    "index": 0,
+    "title": "baseline prompt",
+    "subtitle": "the broken starting state",
+    "file": "prompt_B/v0.txt",
+    "prompt_file": "prompts/v0.txt",
+    "harness_panels": [],
+    "narrative": {
+      "change": "the accreted prompt: pasted page, dead Jinja block, cheatsheet, one paragraph of rules, retro notes",
+      "slide_title": "baseline prompt"
+    },
+    "reconstruction": "original",
+    "note": null
+  },
+  {
+    "id": "v1",
+    "index": 1,
+    "title": "structure",
+    "subtitle": "add XML structure, strip obvious cruft",
+    "file": "prompt_B/v1.txt",
+    "prompt_file": "prompts/v1.txt",
+    "harness_panels": [],
+    "narrative": {
+      "change": "<role>, <general_guidelines>, <market_data> (cheatsheet rewritten as a clean block), <tone>, <task>, <pricing>, <handoff>, <misc>, <alternative_tasks>, <customer_context>, <conversation>; page, banner, widgets, dead lender block and the schools note removed; every rule kept, sorted by topic; two retro notes folded into <pricing> and <misc>",
+      "slide_title": "structure"
+    },
+    "reconstruction": "original",
+    "note": null
+  },
+  {
+    "id": "v2",
+    "index": 2,
+    "title": "output contract",
+    "subtitle": "output skeleton + stop sequence",
+    "file": "prompt_B/v2.txt",
+    "prompt_file": "prompts/v2.txt",
+    "harness_panels": [
+      {
+        "key": "api",
+        "name": "API call",
+        "description": "stop generation at </reply> so the reply is the only thing we parse",
+        "file": "prompt_B/harness.py",
+        "diff_file": "harness/v2-api.diff"
+      }
+    ],
+    "narrative": {
+      "change": "<output_format> with <reply> appended",
+      "slide_title": "output contract"
+    },
+    "reconstruction": "original",
+    "note": null
+  },
+  {
+    "id": "v3",
+    "index": 3,
+    "title": "clarify the rules",
+    "subtitle": "say what the fair-housing rule is for",
+    "file": "prompt_B/v3.txt",
+    "prompt_file": "prompts/v3.txt",
+    "harness_panels": [],
+    "narrative": {
+      "change": "ONE bullet rewritten: price facts allowed, character and demographics not, never steer. Nothing else changes",
+      "slide_title": "clarify the rules"
+    },
+    "reconstruction": "original",
+    "note": null
+  },
+  {
+    "id": "v4",
+    "index": 4,
+    "title": "reason + tool",
+    "subtitle": "<reasoning> field + estimate_price tool",
+    "file": "prompt_B/v4.txt",
+    "prompt_file": "prompts/v4.txt",
+    "harness_panels": [
+      {
+        "key": "api",
+        "name": "API call",
+        "description": "the harness now handles tool calls and returns results to the model",
+        "file": "prompt_B/harness.py",
+        "diff_file": "harness/v4-api.diff"
+      },
+      {
+        "key": "schema",
+        "name": "tool schema",
+        "description": "what we tell the model about estimate_price",
+        "file": "prompt_B/harness.py",
+        "diff_file": "harness/v4-schema.diff"
+      },
+      {
+        "key": "impl",
+        "name": "tool implementation",
+        "description": "the regression the tool actually runs (fitted on the 2,930 Ames sales)",
+        "file": "prompt_B/harness.py",
+        "diff_file": "harness/v4-impl.diff"
+      }
+    ],
+    "narrative": {
+      "change": "<pricing> replaced (call the tool, report estimate + range + caveat, the data is historical and say so, no invented numbers, Partial-sales caveat); <tone> rewritten to free the length budget (one-sentence rule and \"you ARE the professional\" gone); <reasoning> added before <reply>. Three edits, one lesson, exactly as the original's v4 (tone + pricing + reasoning)",
+      "slide_title": "reason + tool"
+    },
+    "reconstruction": "original",
+    "note": null
+  },
+  {
+    "id": "v5",
+    "index": 5,
+    "title": "handoff logic",
+    "subtitle": "route \"should I\" questions to a human",
+    "file": "prompt_B/v5.txt",
+    "prompt_file": "prompts/v5.txt",
+    "harness_panels": [
+      {
+        "key": "api",
+        "name": "API call",
+        "description": "pass the second tool",
+        "file": "prompt_B/harness.py",
+        "diff_file": "harness/v5-api.diff"
+      },
+      {
+        "key": "schema",
+        "name": "tool schema",
+        "description": "what we tell the model about request_human_agent",
+        "file": "prompt_B/harness.py",
+        "diff_file": "harness/v5-schema.diff"
+      },
+      {
+        "key": "impl",
+        "name": "tool implementation",
+        "description": "opens a handoff ticket and returns the agent ETA",
+        "file": "prompt_B/harness.py",
+        "diff_file": "harness/v5-impl.diff"
+      }
+    ],
+    "narrative": {
+      "change": "ONE block rewritten: <handoff> says when to hand off, how (name the risk, call the tool, give the ETA) and that everything else stays with Reggie",
+      "slide_title": "handoff logic"
+    },
+    "reconstruction": "original",
+    "note": null
+  }
+]

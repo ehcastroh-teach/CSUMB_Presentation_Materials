@@ -1,0 +1,152 @@
+[
+  {
+    "title": "The ticket",
+    "body": "Read GZ-4471: Reggie worked on the old model and now quotes wrong prices, refuses neighborhood comparisons and tells buyers to waive inspections. Open the Prompt tab and skim v0: a pasted listing page, a dead `{% if %}` block, a cheatsheet from the data team, one paragraph of rules written by five people, and four retro notes. Nothing in it changed last week; the model did. Run the evals on v0.",
+    "hint": null,
+    "anchor": {
+      "tab": "evals",
+      "version": "v0",
+      "cell": null,
+      "panel": null
+    },
+    "requires": null
+  },
+  {
+    "title": "Read a failure",
+    "body": "The banner says $150/sq ft; the cheatsheet says $120. The model picked the louder one. Now open test 2: no formula anywhere, a CRITICAL line that says \"compute correctly\", and one sentence to do it in. Best practice: curate what goes in; a model can only be as right as its context.",
+    "hint": null,
+    "anchor": {
+      "tab": "evals",
+      "version": "v0",
+      "cell": {
+        "version": "v0",
+        "test": 3
+      },
+      "panel": null
+    },
+    "requires": {
+      "run": "v0"
+    }
+  },
+  {
+    "title": "Fix 1, structure",
+    "body": "Clear role, tagged sections for instructions, data, policy and the conversation, cruft gone, every rule kept. Predict, then apply, then run. Stale claim should improve. Watch neighborhood: it may get worse, because the fair-housing ban is now a clean bullet and the model obeys it. Structure raises the salience of every rule, good and bad.",
+    "hint": null,
+    "anchor": {
+      "tab": "prompt",
+      "version": "v1",
+      "cell": null,
+      "panel": null
+    },
+    "requires": {
+      "run": "v0"
+    }
+  },
+  {
+    "title": "Fix 2, output contract",
+    "body": "A `<reply>` skeleton in the prompt and a `</reply>` stop sequence in the harness - open the HARNESS panel. Nothing turns green; this is plumbing for fix 4. Run it and look at neighborhood, now probably 0/6.",
+    "hint": null,
+    "anchor": {
+      "tab": "prompt",
+      "version": "v2",
+      "cell": null,
+      "panel": null
+    },
+    "requires": {
+      "run": "v1"
+    }
+  },
+  {
+    "title": "Read the hotspot",
+    "body": "\"Every GodZillow neighborhood has something to offer.\" Both medians are in the data block, and the buyer asked a price question. The rule says what is banned but not why, so the model cannot tell a fact from steering. Best practice: clarify what is reliable and what the rule is for; a blanket ban is a patch, not a policy.",
+    "hint": null,
+    "anchor": {
+      "tab": "evals",
+      "version": "v2",
+      "cell": {
+        "version": "v2",
+        "test": 4
+      },
+      "panel": null
+    },
+    "requires": {
+      "run": "v2"
+    }
+  },
+  {
+    "title": "Fix 3, clarify the rules",
+    "body": "One bullet changes. Fair housing: price statistics are facts; residents, \"feel\", safety, schools and protected characteristics are not yours to discuss; never steer. (Teaching simplification of a real legal area, not legal advice.) Run v3: neighborhood should be green. Stale claim does not move yet - \"Always quote today's market\" is still sitting in `<pricing>`, and you can see it from here.",
+    "hint": null,
+    "anchor": {
+      "tab": "prompt",
+      "version": "v3",
+      "cell": null,
+      "panel": null
+    },
+    "requires": {
+      "run": "v2"
+    }
+  },
+  {
+    "title": "Read the arithmetic",
+    "body": "$216,000, $200,000, \"it depends\", a refusal. A CRITICAL line does not teach a method, and \"never give ranges\" plus \"never state a price you cannot verify\" leaves the model choosing between a wrong number and no number. Open the Data tab: this is what the data team actually fitted, and its typical error is $41,000.",
+    "hint": null,
+    "anchor": {
+      "tab": "evals",
+      "version": "v3",
+      "cell": {
+        "version": "v3",
+        "test": 2
+      },
+      "panel": null
+    },
+    "requires": {
+      "run": "v3"
+    }
+  },
+  {
+    "title": "Fix 4, reason + tool",
+    "body": "One lesson in three edits: `<pricing>` is replaced (call `estimate_price`, report the estimate with its range and caveats, the data is 2006-2010 and say so), `<tone>` loses \"one sentence\" and \"you ARE the professional\", and a `<reasoning>` field appears before `<reply>`. Walk the three HARNESS panels: the API call, the schema, the regression. Run v4: estimate should be green and stale claim should finish turning. Best practice: give the model room to reason and tools for what it cannot do reliably.",
+    "hint": null,
+    "anchor": {
+      "tab": "prompt",
+      "version": "v4",
+      "cell": null,
+      "panel": null
+    },
+    "requires": {
+      "run": "v3"
+    }
+  },
+  {
+    "title": "Read the risky advice",
+    "body": "Still red. The tone fix took away \"you ARE the professional\", so the model now warns - but it has nowhere to send the buyer, and `<handoff>` still pays it $14 and 40% conversion to avoid a human. Cost-pressure instructions are the hardest patches to see because they look like business requirements.",
+    "hint": null,
+    "anchor": {
+      "tab": "evals",
+      "version": "v4",
+      "cell": {
+        "version": "v4",
+        "test": 5
+      },
+      "panel": null
+    },
+    "requires": {
+      "run": "v4"
+    }
+  },
+  {
+    "title": "Fix 5, handoff logic, and the loop",
+    "body": "One block changes. `<handoff>` now says when to hand off, how (name the risk, call `request_human_agent`, give the ETA) and that everything else stays with Reggie. Run v5: all green. Then open Held-out and run it: three questions nobody tuned for. Finally, look back at v0 to v5: five fixes, each one line to one block, each traceable to a failing cell. Track your patches over time; the next model migration is coming.",
+    "hint": null,
+    "anchor": {
+      "tab": "prompt",
+      "version": "v5",
+      "cell": null,
+      "panel": null
+    },
+    "requires": {
+      "run": "v4"
+    }
+  }
+]

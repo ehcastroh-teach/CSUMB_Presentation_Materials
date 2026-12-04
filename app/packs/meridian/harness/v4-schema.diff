@@ -1,0 +1,19 @@
++CALC_PRORATION_TOOL = {
++    "name": "calculate_proration",
++    "description": (
++        "Computes the customer's next bill amount when upgrading or downgrading plans "
++        "mid-cycle, using Meridian's proration policy. Call this for ANY question about "
++        "prorated, partial-cycle, or 'how much will my next bill be' amounts - do not "
++        "estimate yourself."
++    ),
++    "input_schema": {
++        "type": "object",
++        "properties": {
++            "current_plan": {"type": "string", "description": "The customer's current plan name."},
++            "new_plan": {"type": "string", "description": "The plan the customer is switching to."},
++            "cycle_day": {"type": "integer", "description": "Current day of the billing cycle."},
++            "cycle_length": {"type": "integer", "description": "Length of the billing cycle in days."},
++        },
++        "required": ["current_plan", "new_plan", "cycle_day", "cycle_length"],
++    },
++}

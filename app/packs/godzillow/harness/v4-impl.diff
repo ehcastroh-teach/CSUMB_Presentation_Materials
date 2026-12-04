@@ -1,0 +1,39 @@
++# OLS on 2,930 Ames sales, 2006-2010. price ~ area (+ Overall.Qual).
++FIT_AREA = {"b0": 13289.63, "area": 111.694, "rse": 56524.0, "r2": 0.50}
++FIT_AREA_QUAL = {"b0": -109919.16, "area": 58.754, "qual": 33241.4, "rse": 41367.0, "r2": 0.73}
++AREA_OBSERVED = (334, 5642)           # min/max living area in the data
++N_OVER_4000 = 5                        # 3 of them Partial sales at $160k-$185k
++NEIGHBORHOODS = {                      # code: (display name, median price, n sales, median $/sqft)
++    "NridgHt": ("Northridge Heights", 317750, 166, 160.4), "NAmes": ("North Ames", 140000, 443, 119.6),
++    "StoneBr": ("Stone Brook", 319000, 51, None), "NoRidge": ("Northridge", 302000, 71, None),
++    "Somerst": ("Somerset", 225500, 182, None), "CollgCr": ("College Creek", 200000, 267, None),
++    "Crawfor": ("Crawford", 200624, 103, None), "Gilbert": ("Gilbert", 183000, 165, None),
++    "Sawyer": ("Sawyer", 135000, 151, None), "Edwards": ("Edwards", 125000, 194, None),
++    "OldTown": ("Old Town", 119900, 239, None), "IDOTRR": ("Iowa DOT and Rail Road", 106500, 93, None),
++    "MeadowV": ("Meadow Village", 88250, 37, None),
++}
++
++def estimate_price(area_sqft: float, overall_qual: int | None = None, neighborhood: str | None = None) -> dict:
++    if overall_qual is not None:
++        f = FIT_AREA_QUAL
++        est = f["b0"] + f["area"] * area_sqft + f["qual"] * overall_qual
++        method = "area + overall quality (R2 0.73)"
++    else:
++        f = FIT_AREA
++        est = f["b0"] + f["area"] * area_sqft
++        method = "area only (R2 0.50)"
++    est = round(est)
++    caveats = []
++    if area_sqft > 4000:
++        caveats.append(f"extrapolation: only {N_OVER_4000} of 2,930 sales were over 4,000 sq ft, and 3 of those were "
++                       "Partial (new construction) sales at $160,000-$185,000; the fit is unreliable here")
++    if area_sqft < AREA_OBSERVED[0] or area_sqft > AREA_OBSERVED[1]:
++        caveats.append(f"area is outside the observed range {AREA_OBSERVED[0]}-{AREA_OBSERVED[1]} sq ft")
++    out = {"estimate": est, "low": round(est - f["rse"]), "high": round(est + f["rse"]),
++           "typical_error": round(f["rse"]), "method": method, "n_sales": 2930,
++           "data_period": "2006-2010", "extrapolation": area_sqft > 4000, "caveats": caveats}
++    nb = _lookup_neighborhood(neighborhood)
++    if nb:
++        name, med, n, ppsf = nb
++        out["neighborhood"] = {"name": name, "median_price": med, "n_sales": n, "median_price_per_sqft": ppsf}
++    return out

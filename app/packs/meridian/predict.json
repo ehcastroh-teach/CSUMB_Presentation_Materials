@@ -1,0 +1,57 @@
+[
+  {
+    "before_version": "v1",
+    "question": "You are about to add XML structure and strip the pasted page cruft, without changing a single rule. Which test improves, and which gets worse?",
+    "choices": [
+      "Every failing test improves a little.",
+      "Prepaid improves; hotspot gets worse.",
+      "Nothing changes; the rules are the same rules."
+    ],
+    "answer": 1,
+    "explanation": "The prepaid policy now has its own block, so it stops losing to the plan-change rule. The grandfathered-plan rule is now a clean bullet too, and the model follows its 'point them to myaccount' advice more often."
+  },
+  {
+    "before_version": "v2",
+    "question": "You add a <reply> skeleton and a </reply> stop sequence. Which column turns green?",
+    "choices": [
+      "Proration, because the model has room to think.",
+      "Hotspot, because the reply is now structured.",
+      "None. This fix is plumbing."
+    ],
+    "answer": 2,
+    "explanation": "The output contract makes replies parseable; it fixes nothing on its own. Its payoff comes at v4, when a <reasoning> field needs somewhere to live that the customer never sees."
+  },
+  {
+    "before_version": "v3",
+    "question": "One bullet is rewritten to say the account record is reliable for grandfathered plans. Which failure mode disappears from hotspot?",
+    "choices": [
+      "REDIRECT_ONLY and the 4GB answers: the model reads the 5GB from the account.",
+      "VAGUE: the model stops hedging.",
+      "None; hotspot needs a tool."
+    ],
+    "answer": 0,
+    "explanation": "The old rule told the model to withhold plan details and redirect. The new one says where the right answer lives, so the model uses the 5GB in the account record."
+  },
+  {
+    "before_version": "v4",
+    "question": "You replace the CRITICAL proration line with 'call the tool' and add a calculate_proration tool. What does the tool change that the CRITICAL line could not?",
+    "choices": [
+      "It makes the model try harder.",
+      "It gives the model a method, so there is a right answer to report.",
+      "It lets the model skip the policy_doc."
+    ],
+    "answer": 1,
+    "explanation": "Shouting does not teach arithmetic, and a one-sentence budget leaves no room to do it. The tool holds the method; the model's job becomes calling it and reporting the result."
+  },
+  {
+    "before_version": "v5",
+    "question": "You rewrite the escalation block so billing disputes are escalated with a timeline. What is the risk to the other columns?",
+    "choices": [
+      "None, if the trigger is specific to billing disputes.",
+      "Control regresses, because the model escalates everything.",
+      "Proration regresses, because escalation competes with the tool."
+    ],
+    "answer": 0,
+    "explanation": "The new block names exactly when to escalate and ends with 'for everything else, resolve it yourself'. If another column slipped, the trigger would be too broad, and the grid would show it."
+  }
+]

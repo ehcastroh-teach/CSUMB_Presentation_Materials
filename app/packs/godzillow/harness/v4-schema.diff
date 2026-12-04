@@ -1,0 +1,21 @@
++ESTIMATE_PRICE_TOOL = {
++    "name": "estimate_price",
++    "description": (
++        "Estimates what a home in Ames, Iowa would have sold for, from a regression fitted on "
++        "2,930 recorded sales (2006-2010). Call this for ANY 'what is it worth', 'what should it "
++        "sell for', price-per-square-foot or quality-difference question about a specific home - "
++        "do not estimate yourself. Returns the estimate, a typical-error range, and caveats "
++        "(extrapolation, thin comparables). Figures are historical, not today's prices."
++    ),
++    "input_schema": {
++        "type": "object",
++        "properties": {
++            "area_sqft": {"type": "number", "description": "Above-grade living area in square feet."},
++            "overall_qual": {"type": "integer", "minimum": 1, "maximum": 10,
++                              "description": "Overall material and finish quality, 1-10. Omit if unknown."},
++            "neighborhood": {"type": "string",
++                              "description": "Ames neighborhood name or code (e.g. 'Northridge Heights' or 'NridgHt'). Optional."},
++        },
++        "required": ["area_sqft"],
++    },
++}

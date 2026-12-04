@@ -1,0 +1,5 @@
+ def run(ev: dict) -> dict:
+     # v5: add the handoff tool so "should I" questions have somewhere to go.
+     sys = _render(load_prompt("v5"), ev)
+-    return _agentic_call(sys, ev, stop=["</reply>"], tools=[ESTIMATE_PRICE_TOOL])
++    return _agentic_call(sys, ev, stop=["</reply>"], tools=[ESTIMATE_PRICE_TOOL, REQUEST_AGENT_TOOL])

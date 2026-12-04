@@ -1,0 +1,5 @@
+{
+  "id": "GZ-4471",
+  "title": "Reggie regressed after the model migration",
+  "body_md": "Reggie (the Ames buyer assistant) worked fine on the previous model. Since the migration last week it has started quoting wrong prices, refusing plain neighborhood price comparisons, telling buyers to go ahead and waive inspections, and repeating a \"$150/sq ft this spring\" number that is not in our data. Legal has flagged the neighborhood refusals and the inspection advice. The prompt has not changed in 14 months; nobody on the team wrote the original.\n\nFind out why and fix the prompt. The eval suite (5 training tests, n=6) is in the harness. Three held-out tests stay sealed until you are done."
+}

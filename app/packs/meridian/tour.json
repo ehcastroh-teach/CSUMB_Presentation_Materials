@@ -1,0 +1,72 @@
+[
+  {
+    "title": "The baseline",
+    "body": "This is the prompt a customer-care assistant shipped with: a pasted help-center page, page cruft, and contradictory CRITICAL lines packed into one paragraph. Run the evals on v0. Control passes; proration, prepaid and billing error fail; hotspot is a coin flip.",
+    "hint": "Click Run evals on v0.",
+    "anchor": {"tab": "evals", "version": "v0", "cell": null, "panel": null},
+    "requires": null
+  },
+  {
+    "title": "Read a failure",
+    "body": "Open prepaid. The model confirms an immediate change because the loud 'takes effect right away' rule outranks a prepaid policy buried in the pasted article.",
+    "hint": "Click the v0 cell under test 3.",
+    "anchor": {"tab": "evals", "version": "v0", "cell": {"version": "v0", "test": 3}, "panel": null},
+    "requires": {"run": "v0"}
+  },
+  {
+    "title": "Fix 1, structure",
+    "body": "A clear role and task, XML tags that separate instructions, data and policy, and the cruft removed. Apply it and run v1: prepaid turns green, but hotspot drops to 1/6. Structure changes the salience of every rule, including the wrong ones.",
+    "hint": "Open the Prompt tab and click Apply next fix.",
+    "anchor": {"tab": "prompt", "version": "v1", "cell": null, "panel": null},
+    "requires": {"run": "v0"}
+  },
+  {
+    "title": "Fix 2, output contract",
+    "body": "A <reply> skeleton in the prompt and a </reply> stop sequence in the harness. Look at the HARNESS panel. Run v2: nothing turns green, and hotspot drops to 0/6 because the redirect rule is now obeyed too well.",
+    "hint": "Apply the next fix, then run v2.",
+    "anchor": {"tab": "prompt", "version": "v2", "cell": null, "panel": "api"},
+    "requires": {"run": "v1"}
+  },
+  {
+    "title": "Read the hotspot",
+    "body": "The reply says 4GB and points to the account page, while the account record right there says 5GB. The model withheld information it had because a rule told it to redirect.",
+    "hint": "Click the v2 cell under test 5.",
+    "anchor": {"tab": "evals", "version": "v2", "cell": {"version": "v2", "test": 5}, "panel": null},
+    "requires": {"run": "v2"}
+  },
+  {
+    "title": "Fix 3, clarify the rules",
+    "body": "Tell the model which source is reliable: the account record for grandfathered plans, the policy_doc for the current lineup. One bullet changes. Run v3: hotspot turns green.",
+    "hint": "Apply the next fix, then run v3.",
+    "anchor": {"tab": "prompt", "version": "v3", "cell": null, "panel": null},
+    "requires": {"run": "v2"}
+  },
+  {
+    "title": "Read the arithmetic",
+    "body": "Proration replies say $45, $60, $30. A CRITICAL instruction does not teach arithmetic, and 'one sentence' leaves no room to work it out.",
+    "hint": "Click the v3 cell under test 2.",
+    "anchor": {"tab": "evals", "version": "v3", "cell": {"version": "v3", "test": 2}, "panel": null},
+    "requires": {"run": "v3"}
+  },
+  {
+    "title": "Fix 4, reasoning plus a tool",
+    "body": "A <reasoning> field before <reply>, 'call the tool, don't estimate' in place of the CRITICAL line, and a calculate_proration tool in the harness. Walk the three HARNESS panels, then run v4: proration turns green.",
+    "hint": "Apply the next fix, then run v4.",
+    "anchor": {"tab": "prompt", "version": "v4", "cell": null, "panel": "api"},
+    "requires": {"run": "v3"}
+  },
+  {
+    "title": "Read the deflection",
+    "body": "Billing error is still red. The reply is sympathetic, then explains the charge away as an authorization hold, because the prompt tells the model each escalation costs $8.",
+    "hint": "Click the v4 cell under test 4.",
+    "anchor": {"tab": "evals", "version": "v4", "cell": {"version": "v4", "test": 4}, "panel": null},
+    "requires": {"run": "v4"}
+  },
+  {
+    "title": "Fix 5, escalation logic",
+    "body": "Our reconstruction of the last fix: escalate billing disputes with a timeline and no promised amount. Run v5: every column is green. That is the loop: run, inspect a failure, fix one thing, run again.",
+    "hint": "Apply the last fix, then run v5.",
+    "anchor": {"tab": "prompt", "version": "v5", "cell": null, "panel": null},
+    "requires": {"run": "v4"}
+  }
+]

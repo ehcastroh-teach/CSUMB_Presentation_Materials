@@ -1,0 +1,6 @@
+ def run(ev: dict) -> dict:
+     sys = _render(load_prompt("v2"), ev)
+-    msg = _simple_call(sys)
++    msg = _simple_call(sys, stop=["</reply>"])
+     full = _text_of(msg)
+     return {"reply": _extract_reply(full), "full_output": full, "tool_calls": [], "meta": {}}
