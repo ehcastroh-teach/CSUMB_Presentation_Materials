@@ -41,27 +41,54 @@ The two focal variables:
 
 ## Setup
 
-You need two things installed: R (4.0 or later) and either RStudio or the Quarto CLI. RStudio ships its own Quarto, so if you install RStudio you are done.
+This activity assumes you are working in **Visual Studio Code**. RStudio also works and is covered as an alternative below.
+
+You need these installed:
+
+- R (4.0 or later)
+- The [Quarto CLI](https://quarto.org/docs/get-started/). Install it separately; VS Code does not bundle it. (RStudio does bundle it, so RStudio users can skip this.)
+- [VS Code](https://code.visualstudio.com/)
+- Two VS Code extensions, listed in step 3
 
 **1. Get the project.** This folder is part of the session repository, so if you cloned or unzipped that, you already have it: everything below runs from `Ames_Regression/`. Work there, not from the repository root.
 
 **2. Install the R packages** (once per machine):
 
 ```r
-install.packages(c("tidyverse", "knitr", "rmarkdown"))
+install.packages(c("tidyverse", "knitr", "rmarkdown", "languageserver"))
 ```
 
-Any recent version of these three works; the document uses no package-specific edge cases. If a prompt asks whether to compile packages from source, say no - the binaries from CRAN are fine.
+Any recent version works; the document uses no package-specific edge cases. `languageserver` is optional but gives you completions and diagnostics for R in VS Code. If a prompt asks whether to compile packages from source, say no - the binaries from CRAN are fine.
 
-**3. Open `Ames_Regression.Rproj`.** This sets the working directory to the project root, which is what makes `read_csv("data/ames.csv")` work.
+**3. Install the VS Code extensions** (once per machine). Install only these two, and check the publisher before you click Install:
 
-**4. Render.** In RStudio, press **Render**. From a terminal:
+| Extension | ID | Publisher | Why |
+|---|---|---|---|
+| Quarto | `quarto.quarto` | Posit | Renders `.qmd` files and runs chunks interactively |
+| R | `REditorSupport.r` | REditorSupport | Lets VS Code talk to your R installation |
+
+From the Extensions panel (`Ctrl+Shift+X`, or `Cmd+Shift+X` on macOS), search for each ID and confirm the publisher name matches the table. Or from a terminal:
+
+```bash
+code --install-extension quarto.quarto
+code --install-extension REditorSupport.r
+```
+
+Both extensions are open source. VS Code will ask whether you trust the folder's authors when you open it; rendering runs the R code in the file, so choose **Trust** only for a folder you got from this repository.
+
+**4. Open the folder in VS Code.** Use **File > Open Folder** and choose `Ames_Regression/` itself, not the repository root. VS Code has no equivalent of `Ames_Regression.Rproj`, so the folder you open is what sets the working directory and makes `read_csv("data/ames.csv")` work.
+
+**5. Render.** Open `regression-activity-ames.qmd` and press the **Preview** button at the top right of the editor, or `Ctrl+Shift+K` (`Cmd+Shift+K` on macOS). To run one chunk at a time, use the **Run Cell** link above each chunk, or `Ctrl+Shift+Enter` inside it. From a terminal:
 
 ```bash
 quarto render regression-activity-ames.qmd
 ```
 
-Expect the render to fail on the first blank chunk in the student worksheet. That is the activity, not a setup problem: the model chunk is empty and the diagnostic plots contain `__`, which R cannot parse. Work chunk by chunk in RStudio, or fill in the blanks and render again.
+Expect the render to fail on the first blank chunk in the student worksheet. That is the activity, not a setup problem: the model chunk is empty and the diagnostic plots contain `__`, which R cannot parse. Work chunk by chunk, or fill in the blanks and render again.
+
+### If you use RStudio instead
+
+Skip the extensions and the Quarto CLI install. Open `Ames_Regression.Rproj`, which sets the working directory to the project root, then press **Render**.
 
 ---
 

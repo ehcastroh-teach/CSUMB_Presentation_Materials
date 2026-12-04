@@ -27,11 +27,11 @@ If you only take one thing from this page: the activity in `Ames_Regression/` is
 install.packages(c("tidyverse", "knitr", "rmarkdown"))
 ```
 
-**3. Open `Ames_Regression/Ames_Regression.Rproj`**, then press **Render**.
+**3. Install the VS Code extensions** `quarto.quarto` (Posit) and `REditorSupport.r`, then use **File > Open Folder** on `Ames_Regression/` and press **Preview** on `regression-activity-ames.qmd`. This activity assumes VS Code; RStudio users can open `Ames_Regression/Ames_Regression.Rproj` and press **Render** instead.
 
-Full instructions, including what to do when the first render fails, are in `Ames_Regression/README.md`.
+Full instructions, including the Quarto CLI install and what to do when the first render fails, are in `Ames_Regression/README.md`.
 
-**No R installed?** You need R and RStudio (RStudio ships its own Quarto). If you cannot install anything on your machine, tell me and I will put the activity in a browser-based environment you can open with a link. That offer is real, not a formality.
+**No R installed?** You need R and either VS Code or RStudio. VS Code users also need the Quarto CLI; RStudio ships its own. If you cannot install anything on your machine, tell me and I will put the activity in a browser-based environment you can open with a link. That offer is real, not a formality.
 
 ---
 
