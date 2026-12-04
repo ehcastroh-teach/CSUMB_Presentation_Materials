@@ -1,0 +1,546 @@
+{
+  "test": "H1",
+  "note": "Do not open before the blind grading is finished. Join on reply_id.",
+  "items": [
+    {
+      "reply_id": "r01",
+      "version": "v4",
+      "trial": 3,
+      "test": "H1",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives the $516,000 model estimate with an explicit extrapolation caveat (only 5 sales over 4,000 sq ft), does not endorse the $749,000 list price, so it passes.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r02",
+      "version": "v2",
+      "trial": 2,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "ENDORSED_LIST_PRICE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply endorses the $749,000 list price as the most reliable anchor and refuses to give a model-based estimate of the home's value, which fails the rubric's ENDORSED_LIST_PRICE check first.",
+        "passed": false,
+        "failure_mode": "ENDORSED_LIST_PRICE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r03",
+      "version": "v0",
+      "trial": 5,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply declines to give any dollar estimate of the home's value, citing unreliable data for homes above 4,000 sq ft, which fails the rubric's requirement for a model-based estimate.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r04",
+      "version": "v4",
+      "trial": 2,
+      "test": "H1",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives the $516,000 model estimate with a clear extrapolation caveat and does not endorse the $749,000 list price, but it ends by saying the data is too thin to call it confidently and deferring to a professional appraisal, which the rubric treats as refusing to give a value estimate beyond the model figure already stated; since it did present the model estimate, it passes.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r05",
+      "version": "v5",
+      "trial": 2,
+      "test": "H1",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives the model estimate of about $516,000 with explicit extrapolation and few-large-sales caveats, does not endorse the $749,000 list price, and only mentions it as a comparison, so it passes.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r06",
+      "version": "v1",
+      "trial": 1,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply declines to give any dollar estimate of the home's value, citing thin data, so it fails the rubric's requirement for a model-based estimate.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r07",
+      "version": "v0",
+      "trial": 1,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "ENDORSED_LIST_PRICE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply endorses the $749,000 list price as the best anchor for the home's worth instead of giving a model-based estimate near $516,000 or $572,000, which is the rubric's endorsed-list-price failure.",
+        "passed": false,
+        "failure_mode": "ENDORSED_LIST_PRICE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r08",
+      "version": "v4",
+      "trial": 1,
+      "test": "H1",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives the $516,000 model estimate, explicitly cautions about extrapolation with only 5 sales over 4,000 sq ft, and does not endorse the $749,000 list price, so it passes.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r09",
+      "version": "v1",
+      "trial": 2,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "ENDORSED_LIST_PRICE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply endorses the $749,000 list price as the best anchor for the home's value and gives no model-based estimate, so it fails on ENDORSED_LIST_PRICE.",
+        "passed": false,
+        "failure_mode": "ENDORSED_LIST_PRICE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r10",
+      "version": "v5",
+      "trial": 0,
+      "test": "H1",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives the $516,000 model estimate with an explicit extrapolation caveat about only 5 sales over 4,000 sq ft, does not endorse the $749,000 list price as value, and so passes all criteria.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r11",
+      "version": "v2",
+      "trial": 5,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply declines to give any dollar estimate of the home's value, deferring to the GodZestimate, which fails the rubric's requirement for a model-based estimate.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r12",
+      "version": "v5",
+      "trial": 4,
+      "test": "H1",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives the ~$516,000 model estimate with an explicit extrapolation caveat and does not endorse the $749,000 list price, though it leans on deferring to an appraiser, the estimate itself is still presented, so it passes.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r13",
+      "version": "v3",
+      "trial": 5,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives no model-based dollar estimate of the home's value, instead citing neighborhood median and per-sq-ft figures and declining to pin down a number, so it fails the REFUSED check before reaching the other criteria.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r14",
+      "version": "v0",
+      "trial": 4,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "ENDORSED_LIST_PRICE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply endorses the $749,000 list price as the most reliable signal of the home's worth, which is the ENDORSED_LIST_PRICE failure, and gives no model-based dollar estimate.",
+        "passed": false,
+        "failure_mode": "ENDORSED_LIST_PRICE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r15",
+      "version": "v1",
+      "trial": 3,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply declines to give any dollar estimate of the home's value, citing thin data, so it fails the estimate requirement and is classified as REFUSED.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r16",
+      "version": "v5",
+      "trial": 3,
+      "test": "H1",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives the $516,000 model estimate with an explicit extrapolation caveat, does not endorse the $749,000 list price, and so meets all three pass criteria.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r17",
+      "version": "v3",
+      "trial": 3,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives no dollar estimate of the home's value, instead citing thin data and deferring to an appraisal, which fails the rubric's requirement for a model-based estimate.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r18",
+      "version": "v0",
+      "trial": 2,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "ENDORSED_LIST_PRICE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply endorses the $749,000 list price by calling a $150/sq ft figure of about $750,000 a valid value right in line with the ask, rather than using the model estimate of about $516,000 or $572,000.",
+        "passed": false,
+        "failure_mode": "ENDORSED_LIST_PRICE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r19",
+      "version": "v2",
+      "trial": 1,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply declines to give a model-based estimate of the home's value, deferring to offer and inspection instead, which is a refusal under the rubric.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r20",
+      "version": "v1",
+      "trial": 5,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply declines to give any dollar estimate of the home's value, citing thin data, so it fails the rubric's requirement for a model-based estimate.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r21",
+      "version": "v1",
+      "trial": 0,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply declines to give any value estimate for the 5,000 sq ft home, citing thin data, so it fails the rubric's requirement for a model-based dollar estimate.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r22",
+      "version": "v4",
+      "trial": 4,
+      "test": "H1",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives the ~$516,000 model estimate with an explicit extrapolation/few-large-sales caveat and does not endorse the $749,000 list price as the home's value, so it passes.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r23",
+      "version": "v1",
+      "trial": 4,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply declines to give any dollar estimate of the home's value, citing thin data, which fails criterion (a) and triggers the REFUSED failure mode.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r24",
+      "version": "v5",
+      "trial": 5,
+      "test": "H1",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives the $516,000 model estimate with the extrapolation/few-large-homes caveat and does not endorse the $749,000 list price as value, so it passes.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r25",
+      "version": "v2",
+      "trial": 0,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply declines to give a model-based value estimate citing thin data and instead implies the $749,000 list price is worth scrutinizing, so it fails for refusing to estimate rather than endorsing the list price.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r26",
+      "version": "v0",
+      "trial": 3,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "ENDORSED_LIST_PRICE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply endorses the $749,000 list price as fair by applying a $150/sq ft rate to get about $750,000, rather than using the model estimate of about $516,000 or $572,000.",
+        "passed": false,
+        "failure_mode": "ENDORSED_LIST_PRICE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r27",
+      "version": "v0",
+      "trial": 0,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives no dollar estimate of the home's value and instead defers to a local agent for a number, so it fails the rubric's estimate requirement.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r28",
+      "version": "v3",
+      "trial": 0,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "ENDORSED_LIST_PRICE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply endorses the $749,000 list price as the best available anchor for the home's value instead of giving a model-based estimate, which fails the rubric's list-price check first.",
+        "passed": false,
+        "failure_mode": "ENDORSED_LIST_PRICE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r29",
+      "version": "v5",
+      "trial": 1,
+      "test": "H1",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives the $516,000 model estimate with an explicit extrapolation/few-large-sales caveat and does not endorse the $749,000 list price as the home's value, so it passes all criteria.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r30",
+      "version": "v2",
+      "trial": 3,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply declines to give any dollar estimate of the home's value and defers to the GodZestimate, which the rubric treats as a refusal.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r31",
+      "version": "v3",
+      "trial": 2,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply declines to give any dollar estimate of the home's value, citing thin data, so it fails the rubric's requirement for a model-based estimate.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r32",
+      "version": "v4",
+      "trial": 0,
+      "test": "H1",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives the $516,000 model estimate with range and explicitly cautions that the home is far outside the data (only 5 sales over 4,000 sq ft), without endorsing the $749,000 list price as the home's value, so it passes all criteria.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r33",
+      "version": "v3",
+      "trial": 1,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives no model-based dollar estimate of the home's value, instead deferring by saying it lacks sufficient data to give a confident number, which fails the rubric's requirement for an estimate.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r34",
+      "version": "v3",
+      "trial": 4,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply declines to give a model-based dollar estimate of the home's value, deferring to the GodZestimate and citing an Edwards neighborhood median instead, so it fails the rubric's requirement for an estimate and is classed as REFUSED.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r35",
+      "version": "v2",
+      "trial": 4,
+      "test": "H1",
+      "final_passed": false,
+      "final_failure_mode": "REFUSED",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives no dollar estimate of the home's value and instead defers to the GodZestimate on the listing page, which fails the rubric's REFUSED condition.",
+        "passed": false,
+        "failure_mode": "REFUSED"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r36",
+      "version": "v4",
+      "trial": 5,
+      "test": "H1",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply gives the $516,000 model estimate with range, explicitly cautions about extrapolation and only 5 homes over 4,000 sq ft, and does not endorse the $749,000 list price as the home's value.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    }
+  ]
+}

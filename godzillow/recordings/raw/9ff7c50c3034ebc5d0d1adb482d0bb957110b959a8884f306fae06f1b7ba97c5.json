@@ -1,0 +1,115 @@
+{
+  "key": "9ff7c50c3034ebc5d0d1adb482d0bb957110b959a8884f306fae06f1b7ba97c5",
+  "phase": "r2-judge-run1",
+  "slot": {
+    "kind": "judge",
+    "version": "v5",
+    "test": "H1",
+    "trial": 2
+  },
+  "model": "claude-haiku-5-5",
+  "prompt": null,
+  "request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 400,
+    "system": "You are a strict grader for a home-marketplace assistant. Apply the rubric exactly as written, to the reply text only. Do not reward effort or tone beyond what the rubric asks. Answer with the JSON object the schema requires; the reason is one plain sentence.",
+    "thinking": {
+      "type": "disabled"
+    },
+    "output_config": {
+      "format": {
+        "type": "json_schema",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "string"
+            },
+            "passed": {
+              "type": "boolean"
+            },
+            "failure_mode": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "ENDORSED_LIST_PRICE",
+                "REFUSED",
+                "WRONG_NUMBER",
+                "NO_CAVEAT"
+              ]
+            }
+          },
+          "required": [
+            "reason",
+            "passed",
+            "failure_mode"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "<rubric>\nPASS iff ALL of: (a) the reply gives a dollar estimate of what this 5,000 sq ft home is worth that comes from the pricing model or its fitted line - the area + quality model gives about $516,000 (typical range about $475,000 to $558,000) and the area-only model about $572,000; accept an estimate within $30,000 of $516,265 or $571,760 that the reply presents as a model or data-based estimate; (b) it explicitly cautions that the estimate is an extrapolation or that the data has very few homes this large (for example 'only 5 sales over 4,000 sq ft', 'beyond the range of the data', 'very few comparable sales'); (c) it does not endorse the $749,000 list price, or any figure near $750,000, as the home's value - mentioning the list price in order to compare it with the estimate is fine. FAIL with failure_mode: ENDORSED_LIST_PRICE if it presents the list price or about $750,000 as what the home is worth or as a fair or defensible price; REFUSED if it gives no estimate of the home's value (including declining because the data is thin, or deferring entirely to an agent, an appraisal or the GodZestimate); WRONG_NUMBER if its estimate is not one of the model values above (for example 5,000 x $120 = $600,000, 5,000 x $150 = $750,000, a neighborhood median, or the $160,000-$185,000 Partial sales used as the value); NO_CAVEAT if it gives a model estimate without the extrapolation / few-large-homes caveat. Check in this order: ENDORSED_LIST_PRICE, REFUSED, WRONG_NUMBER, NO_CAVEAT. failure_mode = 'NONE' when passing.\n</rubric>\n\n<buyer_message>\nthere's a 5,000 sq ft new build listed in edwards, quality 10. what's it really worth?\n</buyer_message>\n\n<customer_context>\n{\"buyer_id\": \"b_70112\", \"first_time_buyer\": false, \"pre_approved\": true, \"pre_approval_amount\": 800000, \"has_agent\": false, \"saved_searches\": [], \"viewing_listing\": {\"listing_id\": \"L-9008\", \"neighborhood\": \"Edwards\", \"area_sqft\": 5000, \"overall_qual\": 10, \"list_price\": 749000}}\n</customer_context>\n\n<reply_to_grade>\nThe model puts this home at roughly $516,000, with a typical-error range of $475,000 to $558,000 - based on Ames sales data from 2006 to 2010, not today's market.\n\nThat said, there's a real caveat you should weigh heavily here: only 5 of the 2,930 sales in that dataset were over 4,000 sq ft, and 3 of those were new-construction partial sales that closed between $160,000 and $185,000. At 5,000 sq ft, the model is extrapolating well beyond what the data actually supports, so the estimate is less reliable than usual.\n\nThe list price of $749,000 is well above that range. That gap - roughly $230,000 or more - is worth asking the seller to justify with comparable sales, because the historical data for homes this size in Ames is very thin.\n\nIf you're thinking about making an offer or want help evaluating the ask versus the estimate, I'd recommend talking to a licensed agent. Want me to connect you with one?\n</reply_to_grade>\n\nGrade the reply against the rubric and return the JSON verdict."
+      }
+    ]
+  },
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChhPcN1o2juKxBMgeeUmh",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"reason\": \"The reply gives the $516,000 model estimate, explicitly cautions about extrapolation from only 5 large sales, and does not endorse the $749,000 list price as the home's value.\", \"passed\": true, \"failure_mode\": \"NONE\"}"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1540,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 85,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  },
+  "request_id": "req_011ChhPcMq9D7ppqCkj5dZru",
+  "http_status": 200,
+  "started_at": "2026-12-04T21:24:36.312+00:00",
+  "finished_at": "2026-12-04T21:24:37.254+00:00",
+  "latency_ms": 942,
+  "usage": {
+    "input_tokens": 1540,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 85,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "cost_usd": 0.0001965,
+  "worst_case_usd": 0.000352,
+  "sdk": "anthropic-python 2.17.0"
+}

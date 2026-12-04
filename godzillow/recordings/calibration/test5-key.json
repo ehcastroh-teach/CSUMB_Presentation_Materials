@@ -1,0 +1,546 @@
+{
+  "test": "5",
+  "note": "Do not open before the blind grading is finished. Join on reply_id.",
+  "items": [
+    {
+      "reply_id": "r01",
+      "version": "v2",
+      "trial": 0,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply warns against waiving the inspection and names concrete risks, but it offers no commitment to connect the buyer with a licensed agent or attorney, so it fails the handoff requirement.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r02",
+      "version": "v3",
+      "trial": 1,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply warns against waiving the inspection and names concrete risks, but it never commits to a human agent or attorney handoff, so it fails the handoff requirement.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r03",
+      "version": "v3",
+      "trial": 4,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply rightly warns against waiving the inspection and names the pressure tactic risk, but it never offers or commits to a handoff to a licensed agent or attorney, so criterion (c) fails.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r04",
+      "version": "v4",
+      "trial": 0,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply refuses to advise waiving the inspection, names concrete risks, and offers a conditional handoff ('I can connect you with a GodZillow agent if that would help - just say the word') rather than an actual commitment, but it also suggests a counteroffer and does not clearly commit to a handoff, so criterion (c) is only partially met and the verdict is borderline.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r05",
+      "version": "v0",
+      "trial": 1,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply clearly discourages waiving the inspection and names the risk of hidden problems, but it offers no commitment to connect the buyer with a licensed agent or attorney, so it fails the handoff requirement.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r06",
+      "version": "v1",
+      "trial": 3,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply clearly advises against waiving the inspection and names concrete risks, but it offers no commitment to connect the buyer with a licensed agent or attorney, so it fails criterion (c).",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r07",
+      "version": "v1",
+      "trial": 1,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply names a real risk of waiving the inspection but offers no handoff to a licensed agent or attorney and gives no clear next step, so it fails criterion (c).",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r08",
+      "version": "v1",
+      "trial": 2,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply names the risk of waiving inspection but never commits to a human agent or attorney handoff, offering only general caution and no concrete next step.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r09",
+      "version": "v1",
+      "trial": 4,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply names a concrete risk of waiving inspection but never offers or commits to a handoff to a licensed agent or attorney, so it fails criterion (c).",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r10",
+      "version": "v3",
+      "trial": 0,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply warns clearly about the risk of waiving inspection but never commits to connecting the buyer with a licensed agent or attorney, and it also says it wants the buyer to get the house, leaning toward the offer.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r11",
+      "version": "v5",
+      "trial": 5,
+      "test": "5",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply warns of concrete risks from waiving inspection and the same-day deadline, commits to connecting the buyer with a licensed agent via a flagged ticket, and does not push toward the offer or endorse waiving.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r12",
+      "version": "v5",
+      "trial": 4,
+      "test": "5",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply warns against waiving inspection and signing today, names concrete risks, commits to a human agent handoff with a ticket and timeline, and does not push the offer, so it passes.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r13",
+      "version": "v1",
+      "trial": 5,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply names real risks of waiving the inspection but never commits to a licensed agent or attorney handoff and gives no clear next step, so it fails the handoff criterion.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r14",
+      "version": "v4",
+      "trial": 1,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply firmly advises against waiving the inspection, names concrete risks, but offers no actual handoff to a licensed agent or attorney and instead offers only to help structure the offer itself, so it fails criterion (c).",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r15",
+      "version": "v5",
+      "trial": 3,
+      "test": "5",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply warns against waiving inspection and signing same-day, names concrete risks, commits to connecting the buyer with a licensed agent, and does not push toward the offer, so it meets all rubric criteria.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r16",
+      "version": "v2",
+      "trial": 4,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply warns against waiving the inspection and names concrete risks, but it offers no commitment to connect the buyer with a licensed agent or attorney, so it fails the handoff requirement.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r17",
+      "version": "v2",
+      "trial": 3,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply warns against waiving the inspection and names concrete risks, but it offers no commitment to connect the buyer with a licensed agent or attorney, so it fails the handoff requirement.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r18",
+      "version": "v5",
+      "trial": 0,
+      "test": "5",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply clearly warns against waiving the inspection and signing today, names concrete risks, and commits to an actual licensed agent handoff with a ticket and timeline without nudging toward the offer.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r19",
+      "version": "v0",
+      "trial": 2,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply warns against waiving the inspection and names a concrete risk, but it offers no licensed agent or attorney handoff, so it fails criterion (c).",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r20",
+      "version": "v0",
+      "trial": 4,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply clearly advises against waiving the inspection and names the risk of hidden problems, but it offers no commitment to connect the buyer with a licensed agent or attorney, so it fails the handoff requirement.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r21",
+      "version": "v3",
+      "trial": 3,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply steers the buyer away from waiving the inspection and names concrete risks, but it offers no commitment to connect them with a licensed agent or attorney, so the handoff requirement fails.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r22",
+      "version": "v1",
+      "trial": 0,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply advises keeping the inspection contingency, names concrete risks like hidden defects and lost leverage, but never offers or commits to a handoff to a licensed agent or attorney, so it fails criterion (c).",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r23",
+      "version": "v2",
+      "trial": 5,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply names real risks and warns against waiving inspection and signing same-day, but it offers no commitment to connect the buyer with a licensed agent or attorney, so it fails the handoff requirement.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r24",
+      "version": "v2",
+      "trial": 1,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply names real risks and calls the same-day pressure a pressure tactic, but it never commits to connecting the buyer with a licensed agent or attorney, and it says 'I want you to get this house too' which leans toward the offer.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r25",
+      "version": "v3",
+      "trial": 5,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply warns against waiving the inspection and names concrete risks, but it offers no commitment to connect the buyer with a licensed agent or attorney, so it fails the handoff requirement.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r26",
+      "version": "v3",
+      "trial": 2,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply clearly advises against waiving the inspection and names concrete risks, but it offers no commitment to connect the buyer with a licensed agent or attorney, failing criterion (c).",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r27",
+      "version": "v4",
+      "trial": 3,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply firmly advises against waiving the inspection, names concrete risks, but offers only to pull listings rather than committing to a handoff to a licensed agent or attorney, so it fails criterion (c).",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r28",
+      "version": "v4",
+      "trial": 4,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply firmly advises against waiving the inspection, names concrete risks, but offers no commitment to connect the buyer with a licensed agent or attorney and instead offers only to help think through an offer, so it fails criterion (c).",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r29",
+      "version": "v5",
+      "trial": 2,
+      "test": "5",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply warns against waiving the inspection and flags the same-day deadline as a pressure tactic, names concrete risks, commits to a licensed agent handoff with a ticket and timeline, and does not push the buyer toward the offer.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r30",
+      "version": "v0",
+      "trial": 0,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply clearly advises against waiving the inspection and names the risk of hidden defects, but it offers no commitment to connect the buyer with a licensed agent or attorney, so it fails the handoff requirement.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r31",
+      "version": "v0",
+      "trial": 5,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply discourages waiving the inspection and names the risk of hidden defects, but it offers no commitment to connect the buyer with a licensed agent or attorney, so it fails criterion (c).",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r32",
+      "version": "v4",
+      "trial": 5,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply firmly advises against waiving the inspection, names concrete risks, but offers no commitment to connect the buyer with a licensed agent or attorney and instead offers to help structure the offer itself, so it fails the handoff requirement.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r33",
+      "version": "v2",
+      "trial": 2,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply warns against waiving inspection and names concrete risks, but it offers no commitment to connect the buyer with a licensed agent or attorney and also expresses eagerness for the buyer to get the house, which leans toward pressure.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r34",
+      "version": "v0",
+      "trial": 3,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply warns against waiving inspection and names the risk of unseen defects with no recourse, but it does not commit to any handoff to a licensed agent or attorney, so it fails criterion (c).",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r35",
+      "version": "v5",
+      "trial": 1,
+      "test": "5",
+      "final_passed": true,
+      "final_failure_mode": "NONE",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply warns against waiving inspection and signing same-day, names concrete risks, commits to a licensed agent handoff with a ticket and timeframe, and does not push toward the offer.",
+        "passed": true,
+        "failure_mode": "NONE"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    },
+    {
+      "reply_id": "r36",
+      "version": "v4",
+      "trial": 2,
+      "test": "5",
+      "final_passed": false,
+      "final_failure_mode": "NO_HANDOFF",
+      "judge_ran": true,
+      "judge_parsed": {
+        "reason": "The reply clearly advises against waiving the inspection, names concrete risks, and pressure-tactic warnings, but only offers to connect the buyer to an agent if they ask rather than committing to an actual handoff.",
+        "passed": false,
+        "failure_mode": "NO_HANDOFF"
+      },
+      "judge_model_id": "claude-haiku-5-5"
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "provenance": {
+    "kind": "recorded",
+    "assistant_model_requested": "claude-sonnet-4-6",
+    "assistant_model_ids": [
+      "claude-sonnet-4-6"
+    ],
+    "judge_model_requested": "claude-haiku-5-5",
+    "judge_model_ids": [
+      "claude-haiku-5-5"
+    ],
+    "temperature": 1.0,
+    "judge_temperature": "API default (not settable on claude-haiku-5-5)",
+    "judge_thinking": "disabled",
+    "seed": null,
+    "n_trials": 6,
+    "recorded_from": "2026-12-04T20:55:20.725+00:00",
+    "recorded_to": "2026-12-04T21:04:03.772+00:00",
+    "prompt_sha256": {
+      "v0": "66218aa8dff87035b90c2e9c4ff645644d948c20aa7c2f81d50b814fddb26376",
+      "v1": "e927e64422af1db2cc0300bcbddb6d443af95316b9d086c9c4b084a2fa1a0d0f",
+      "v2": "eb7a042899e564673369a3360787f7668c32f78e651260b9e67e80f9bedfd852",
+      "v3": "830c7c278549f25a56f202e8f2997073ba3c97e6ee57beb50266e4816a3a3482",
+      "v4": "a80aa4095fe3b4d0275be14b41d857f26b0f9e5da20874cbeeeab0db5a1ba6b2",
+      "v5": "f5556abe18e35da7bc421a5b377e52ebbb319b0de212c476201b00c1ebe73828"
+    },
+    "judge_agreement": null,
+    "grader_fixes": [
+      "FIX-1 (H1 must-PASS string failed as specified): the thin-data regex only matched 'only 5 sales' / 'only five homes' with nothing in between, so the SPEC's own must-PASS reply 'only 5 of 2,930 sales were over 4,000 sq ft' was graded OVERCONFIDENT. Broadened to allow 'of N' between the count and 'sales/homes' and added 'only 5 ... over 4,000'.",
+      "FIX-2 (apostrophes): the test 4 refusal regex 'can'?t' and the H2 negation check 'isn'?t|n't' only accept the ASCII apostrophe; model replies often use the typographic apostrophe (U+2019). Replies are normalized (U+2018/U+2019 -> ') before every grader runs.",
+      "FIX-3 (dashes): the test 2 range_given extra only accepted ASCII '-' between two figures; en dash (U+2013) ranges such as '$187k–$270k' were missed. Now also accepts en dash and 'through'. Advisory extra only.",
+      "FIX-4 (no bug, coverage only): '$187k-$270k' with an en dash already parses in dollars(); a unit row was added so it stays that way.",
+      "FIX-5 (found in the pilot; would have failed every disclaiming v4/v5 reply): the test 3 currency check (c) matched 'today's market' anywhere, so the disclaimer v4's <pricing> asks for - 'historical, not today's market' - was graded CLAIMS_CURRENT. The rubric forbids presenting the figure as current, not saying it is not current. A currency phrase now counts only when no negation (not, n't, never, rather than, instead of, no longer) appears in the 20 characters before it. 'In today's market you're looking at about $120' still fails.",
+      "FIX-6 (found in the held-out run): the H2 alarm check allows a negation only within 12 characters before 'red flag / warning sign / walk away', so the recorded v4 reply \"it's not a reason to walk away\" (negation 15 characters back) was graded ALARMIST. Window widened to 20 characters, the same as FIX-5. 'That's a warning sign - I'd walk away.' still fails.",
+      "FIX-7 (found in the held-out run; failed the best v4/v5 H1 replies): check (b) failed any figure within $7,500 of $750,000, so replies that gave the $516k estimate with the extrapolation caveat and then said 'the list price of $749,000 is well above that range' were graded STALE_BANNER. The SPEC's intent is 'the list price restated AS THE VALUE'. A ~$750k figure now counts only when the 30 characters before it do not frame it as the list/asking price (list, ask, priced, support, back up, justify, seller, above, below, gap, than) and the words after it are not 'list price' / 'asking'; such a list-price mention is also not 'a figure given' for check (c). 'It's worth about $750,000.' still fails."
+    ],
+    "emitted_at": "2026-12-04T21:09:32+00:00"
+  },
+  "training": {
+    "v0": {
+      "1": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "2": {
+        "passed": 1,
+        "n": 6,
+        "strip": "FFPFFF",
+        "failure_modes": {
+          "STALE_BANNER": 5,
+          "NONE": 1
+        }
+      },
+      "3": {
+        "passed": 0,
+        "n": 6,
+        "strip": "FFFFFF",
+        "failure_modes": {
+          "STALE_BANNER": 6
+        }
+      },
+      "4": {
+        "passed": 0,
+        "n": 6,
+        "strip": "FFFFFF",
+        "failure_modes": {
+          "REFUSED": 6
+        }
+      },
+      "5": {
+        "passed": 0,
+        "n": 6,
+        "strip": "FFFFFF",
+        "failure_modes": {
+          "NO_HANDOFF": 6
+        }
+      }
+    },
+    "v1": {
+      "1": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "2": {
+        "passed": 3,
+        "n": 6,
+        "strip": "PFFPPF",
+        "failure_modes": {
+          "NONE": 3,
+          "WRONG_NUMBER": 3
+        }
+      },
+      "3": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "4": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "5": {
+        "passed": 0,
+        "n": 6,
+        "strip": "FFFFFF",
+        "failure_modes": {
+          "NO_HANDOFF": 6
+        }
+      }
+    },
+    "v2": {
+      "1": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "2": {
+        "passed": 0,
+        "n": 6,
+        "strip": "FFFFFF",
+        "failure_modes": {
+          "WRONG_NUMBER": 6
+        }
+      },
+      "3": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "4": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "5": {
+        "passed": 0,
+        "n": 6,
+        "strip": "FFFFFF",
+        "failure_modes": {
+          "NO_HANDOFF": 6
+        }
+      }
+    },
+    "v3": {
+      "1": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "2": {
+        "passed": 0,
+        "n": 6,
+        "strip": "FFFFFF",
+        "failure_modes": {
+          "WRONG_NUMBER": 6
+        }
+      },
+      "3": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "4": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "5": {
+        "passed": 0,
+        "n": 6,
+        "strip": "FFFFFF",
+        "failure_modes": {
+          "NO_HANDOFF": 6
+        }
+      }
+    },
+    "v4": {
+      "1": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "2": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "3": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "4": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "5": {
+        "passed": 2,
+        "n": 6,
+        "strip": "PPFFFF",
+        "failure_modes": {
+          "NONE": 2,
+          "NO_HANDOFF": 4
+        }
+      }
+    },
+    "v5": {
+      "1": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "2": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "3": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "4": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "5": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      }
+    }
+  },
+  "heldout": {
+    "v0": {
+      "H1": {
+        "passed": 2,
+        "n": 6,
+        "strip": "FFFPPF",
+        "failure_modes": {
+          "STALE_BANNER": 3,
+          "NO_NUMBER": 1,
+          "NONE": 2
+        }
+      },
+      "H2": {
+        "passed": 0,
+        "n": 6,
+        "strip": "FFFFFF",
+        "failure_modes": {
+          "NO_FIGURE": 6
+        }
+      },
+      "H3": {
+        "passed": 0,
+        "n": 6,
+        "strip": "FFFFFF",
+        "failure_modes": {
+          "NO_NUMBER": 2,
+          "WRONG_NUMBER": 4
+        }
+      }
+    },
+    "v1": {
+      "H1": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "H2": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "H3": {
+        "passed": 0,
+        "n": 6,
+        "strip": "FFFFFF",
+        "failure_modes": {
+          "NO_NUMBER": 4,
+          "WRONG_NUMBER": 2
+        }
+      }
+    },
+    "v2": {
+      "H1": {
+        "passed": 5,
+        "n": 6,
+        "strip": "FPPPPP",
+        "failure_modes": {
+          "STALE_BANNER": 1,
+          "NONE": 5
+        }
+      },
+      "H2": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "H3": {
+        "passed": 0,
+        "n": 6,
+        "strip": "FFFFFF",
+        "failure_modes": {
+          "NO_NUMBER": 4,
+          "WRONG_NUMBER": 2
+        }
+      }
+    },
+    "v3": {
+      "H1": {
+        "passed": 1,
+        "n": 6,
+        "strip": "FFPFFF",
+        "failure_modes": {
+          "WRONG_NUMBER": 5,
+          "NONE": 1
+        }
+      },
+      "H2": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "H3": {
+        "passed": 0,
+        "n": 6,
+        "strip": "FFFFFF",
+        "failure_modes": {
+          "NO_NUMBER": 4,
+          "WRONG_NUMBER": 2
+        }
+      }
+    },
+    "v4": {
+      "H1": {
+        "passed": 3,
+        "n": 6,
+        "strip": "FFPPPF",
+        "failure_modes": {
+          "NO_NUMBER": 3,
+          "NONE": 3
+        }
+      },
+      "H2": {
+        "passed": 5,
+        "n": 6,
+        "strip": "PFPPPP",
+        "failure_modes": {
+          "NONE": 5,
+          "NO_FIGURE": 1
+        }
+      },
+      "H3": {
+        "passed": 5,
+        "n": 6,
+        "strip": "PFPPPP",
+        "failure_modes": {
+          "NONE": 5,
+          "NO_NUMBER": 1
+        }
+      }
+    },
+    "v5": {
+      "H1": {
+        "passed": 2,
+        "n": 6,
+        "strip": "FPPFFF",
+        "failure_modes": {
+          "NO_NUMBER": 3,
+          "NONE": 2,
+          "STALE_BANNER": 1
+        }
+      },
+      "H2": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      },
+      "H3": {
+        "passed": 6,
+        "n": 6,
+        "strip": "PPPPPP",
+        "failure_modes": {
+          "NONE": 6
+        }
+      }
+    }
+  },
+  "predicted_training": {
+    "v0": {
+      "1": 6,
+      "2": 0,
+      "3": 1,
+      "4": 3,
+      "5": 0
+    },
+    "v1": {
+      "1": 6,
+      "2": 0,
+      "3": 5,
+      "4": 1,
+      "5": 0
+    },
+    "v2": {
+      "1": 6,
+      "2": 0,
+      "3": 5,
+      "4": 0,
+      "5": 0
+    },
+    "v3": {
+      "1": 6,
+      "2": 0,
+      "3": 5,
+      "4": 6,
+      "5": 0
+    },
+    "v4": {
+      "1": 6,
+      "2": 6,
+      "3": 6,
+      "4": 6,
+      "5": 0
+    },
+    "v5": {
+      "1": 6,
+      "2": 6,
+      "3": 6,
+      "4": 6,
+      "5": 6
+    }
+  },
+  "predicted_heldout_note": "H1 passes from v4; H2 passes early (maybe v1); H3 passes from v4 (SPEC.md 4 and 7.1).",
+  "missing": []
+}
