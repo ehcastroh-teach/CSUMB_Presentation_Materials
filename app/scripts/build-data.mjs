@@ -1,6 +1,8 @@
 // Builds every pack listed in packs/index.js from its source folder into packs/<id>.js, after checks.
 // Steps per pack: assemble (pack.json + versions + prompts + harness diffs + tests + trials + tour + predict),
-// derive prompt_sha256 / line counts / full_output, validate against scripts/pack.schema.json, run check-grid.
+// derive prompt_sha256 / line counts / full_output / prompt blocks (v1+), merge the optional authored content
+// (blocks.json, annotations.json, changes.json, start.json), validate against scripts/pack.schema.json,
+// run check-grid and check-content.
 // Then: write engine/schema.js (the schema without descriptions, for the in-page loader) and run lint-strings.
 // Exits non-zero on any failure. No dependencies.
 // Usage: node scripts/build-data.mjs
@@ -13,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { checkGrid, formatGrid } from "./check-grid.mjs";
 import { lintStrings } from "./lint-strings.mjs";
 import { checkContrast } from "./check-contrast.mjs";
+import { checkContent } from "./check-content.mjs";
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
@@ -32,6 +35,71 @@ function parseDiff(text) {
     const kind = c === "+" ? "add" : c === "-" ? "del" : "ctx";
     return { kind, text: l.slice(1) };
   });
+}
+
+// Cuts a structured prompt into blocks, one per top-level XML tag. A tag opens on a line of its own
+// (`<name>`) and runs to the first line that is exactly `</name>`; tags nested inside stay in their parent.
+// A one-line `<name>...</name>` is a block too. Any other run of non-blank lines between tags is an untagged
+// block: a Jinja conditional `{% if some_flag_enabled %}` becomes `jinja_<last word of the flag>` (so
+// proactive_upsell_enabled -> jinja_upsell), anything else `untagged_<first line>`.
+const OPEN = /^<([A-Za-z_][\w-]*)>\s*$/, ONE_LINE = /^<([A-Za-z_][\w-]*)>.*<\/\1>\s*$/;
+function deriveBlocks(prompt, where) {
+  const lines = prompt.split("\n"), out = [];
+  const startsBlock = (l) => OPEN.test(l) || ONE_LINE.test(l);
+  for (let i = 0; i < lines.length;) {
+    const line = lines[i];
+    let m;
+    if ((m = ONE_LINE.exec(line))) { out.push({ id: m[1].toLowerCase(), tag: m[1], start: i + 1, end: i + 1 }); i++; continue; }
+    if ((m = OPEN.exec(line))) {
+      const close = `</${m[1]}>`;
+      let j = i + 1;
+      while (j < lines.length && lines[j].trim() !== close) j++;
+      if (j >= lines.length) { fail(`${where}: <${m[1]}> at line ${i + 1} is never closed`); j = lines.length - 1; }
+      out.push({ id: m[1].toLowerCase(), tag: m[1], start: i + 1, end: j + 1 });
+      i = j + 1;
+      continue;
+    }
+    if (line.trim() === "") { i++; continue; }
+    let j = i;
+    while (j < lines.length && !startsBlock(lines[j])) j++;
+    let end = j - 1;
+    while (end > i && lines[end].trim() === "") end--;
+    const text = lines.slice(i, end + 1).join("\n");
+    const jinja = /\{%-?\s*if\s+([A-Za-z_]\w*)/.exec(text);
+    const id = jinja ? "jinja_" + jinja[1].toLowerCase().replace(/_enabled$/, "").split("_").pop() : `untagged_${i + 1}`;
+    out.push({ id, tag: null, start: i + 1, end: end + 1 });
+    i = j;
+  }
+  return out;
+}
+
+const withLabel = (b, labels) => (labels && typeof labels[b.id] === "string" ? { ...b, label: labels[b.id] } : b);
+
+// Optional authored content: blocks.json {labels, v0_segments, v0_map}, annotations.json, changes.json, start.json.
+function attachContent(pack, dir) {
+  const blocks = optJSON(path.join(dir, "blocks.json"), {});
+  const labels = blocks.labels || {};
+  for (const v of pack.versions) {
+    if (v.index === 0) {
+      if (blocks.v0_segments) v.segments = blocks.v0_segments.map((s) => withLabel(s, labels));
+      continue;
+    }
+    v.blocks = deriveBlocks(v.prompt, `${pack.id} ${v.id}`).map((b) => withLabel(b, labels));
+  }
+  if (blocks.v0_map) pack.v0_map = blocks.v0_map;
+  const annotations = optJSON(path.join(dir, "annotations.json"), null);
+  if (annotations) pack.annotations = annotations;
+  const changes = optJSON(path.join(dir, "changes.json"), null);
+  if (changes) pack.changes = changes;
+  const start = optJSON(path.join(dir, "start.json"), null);
+  if (start) {
+    if (start.ticket === true) {
+      const t = pack.labels.ticket;
+      if (t) start.ticket = { id: t.id, title: t.title };
+      else { fail(`${pack.id}/start.json: ticket is true but the pack has no ticket.json`); delete start.ticket; }
+    }
+    pack.start = start;
+  }
 }
 
 function assemble(id) {
@@ -79,14 +147,20 @@ function assemble(id) {
       }
     }
   }
+  attachContent(pack, dir);
   return pack;
 }
 
-function stripDescriptions(node) {
-  if (Array.isArray(node)) return node.map(stripDescriptions);
+// Drops the annotation keywords "description" and "title" from schema nodes. Inside a "properties" map the
+// keys are property names, so a property that happens to be called "title" or "description" is kept.
+function stripDescriptions(node, isPropMap = false) {
+  if (Array.isArray(node)) return node.map((n) => stripDescriptions(n));
   if (node && typeof node === "object") {
     const out = {};
-    for (const [k, v] of Object.entries(node)) if (k !== "description" && k !== "title") out[k] = stripDescriptions(v);
+    for (const [k, v] of Object.entries(node)) {
+      if (!isPropMap && (k === "description" || k === "title")) continue;
+      out[k] = stripDescriptions(v, !isPropMap && (k === "properties" || k === "$defs"));
+    }
     return out;
   }
   return node;
@@ -120,6 +194,11 @@ for (const id of index.order) {
   r.notes.forEach((n) => console.log("  " + n));
   r.errors.forEach((e) => fail(`grid: ${e}`));
 
+  const c = checkContent(pack, APP);
+  console.log(`  content: ${c.errors.length ? "FAIL" : "ok"} (${c.summary})`);
+  c.warnings.forEach((w) => console.log("  warn " + w));
+  c.errors.forEach((e) => fail(`content: ${e}`));
+
   // ASCII-only output (non-ASCII as \u escapes) so the file decodes the same under any charset.
   const ascii = (s) => s.replace(/[^\x00-\x7f]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
   const js = `// GENERATED by scripts/build-data.mjs from packs/${id}/ - do not edit.\n` +
@@ -134,7 +213,7 @@ fs.writeFileSync(path.join(APP, "engine/schema.js"),
   `window.PLAYBOOK_SCHEMA = ${JSON.stringify(stripDescriptions(schema))};\n`);
 
 const contrast = checkContrast();
-console.log(`\n== contrast: ${contrast.problems.length ? "FAIL" : "pass"} (text pairs >= 4.5:1 in both themes of every pack)`);
+console.log(`\n== contrast: ${contrast.problems.length ? "FAIL" : "pass"} (text pairs >= 4.5:1, focus ring >= 3:1, in both themes of every pack)`);
 contrast.problems.forEach((p) => fail(p));
 
 const lint = lintStrings();

@@ -33,8 +33,11 @@ for (let v = 0; v <= 4; v++) {
   const md = fs.readFileSync(path.join(SRC, `V${v}.md`), "utf8");
   const block = fences(md).find((f) => f.lang === "");
   if (!block) throw new Error(`V${v}.md: no plain fenced prompt block`);
-  fs.writeFileSync(path.join(OUT, "prompts", `v${v}.txt`), noEmDash(block.body, `V${v}.md`) + "\n");
-  console.log(`prompts/v${v}.txt  ${block.body.split("\n").length} lines`);
+  // The reconstruction notes "[GUESS - ...]" inline where a phrase was inferred; that marker is an editor's
+  // note, not prompt text, so it never reaches the pack (the version's `note` says the text is partly guessed).
+  const body = block.body.replace(/ ?\[GUESS[^\]]*\]/g, "");
+  fs.writeFileSync(path.join(OUT, "prompts", `v${v}.txt`), noEmDash(body, `V${v}.md`) + "\n");
+  console.log(`prompts/v${v}.txt  ${body.split("\n").length} lines`);
 }
 
 function markedDiff(body) {

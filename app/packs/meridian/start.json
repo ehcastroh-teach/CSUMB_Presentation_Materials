@@ -1,0 +1,14 @@
+{
+  "headline": "Debug a customer-care prompt, one fix at a time.",
+  "why": "Meri is the care agent for Meridian Mobile, a phone carrier. Its prompt gets prices wrong and breaks policy. You will retrace the talk's journey, from v0 to v5.",
+  "how_steps": [
+    "Read the prompt in the Prompt tab.",
+    "Run the evals to see which tests pass and which fail.",
+    "Open a failing cell to see what went wrong.",
+    "Apply the next fix to the prompt.",
+    "Compare the new version with the one before it.",
+    "Repeat. Five fixes take you from v0 to v5."
+  ],
+  "cta_label": "Read the prompt",
+  "note": "This is a replay. The results are illustrative data written to match the talk, and nothing here calls a live model."
+}

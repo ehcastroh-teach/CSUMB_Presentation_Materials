@@ -1,6 +1,10 @@
 # Prompting Playbook (replay app)
 
-Stage 1 of IMPLEMENTATION_PLAN.md (milestones M0 to M5). A generic engine (`engine/`) plus content packs
+**v2, still under construction.** Just want to use it? Open `dist/prompting-playbook.html` in a browser (or use
+the launchers in the repo root). The rest of this file is for maintainers.
+
+Milestones M0 to M5 of IMPLEMENTATION_PLAN.md plus the Start tab, gated journey, prompt blocks, compare popup and
+predict cards (Meridian only so far). A generic engine (`engine/`) plus content packs
 (`packs/<id>/`). No dependencies; Node 18+ for the scripts.
 
 ## Build and check

@@ -11,6 +11,16 @@
     });
   };
 
+  // Replaces an element's markup only when it changed. Render runs on every trial of a run (about every
+  // 200 ms); rewriting identical markup would swap a button out between mousedown and mouseup, so the
+  // click would never land.
+  PB.setHtml = function (el, html) {
+    if (!el || el.__pbHtml === html) return false;
+    el.innerHTML = html;
+    el.__pbHtml = html;
+    return true;
+  };
+
   var validated = {};
 
   function all() {

@@ -32,7 +32,7 @@
         "logo_light": {"type": ["string", "null"]},
         "mark_dark": {"type": ["string", "null"], "description": "mark-only SVG for favicon/avatar"},
         "mark_light": {"type": ["string", "null"]},
-        "dot_color": {"type": ["string", "null"], "description": "Meridian's terracotta dot when no logo"}
+        "dot_color": {"type": ["string", "null"], "description": "brand dot colour (and favicon) when no logo"}
       }
     },
     "theme": {
@@ -88,7 +88,11 @@
           "narrative": {"type": "object", "properties": {"cause": {"type": "string"}, "change": {"type": "string"},
                         "best_practice": {"type": "string"}, "slide_title": {"type": "string"}}},
           "reconstruction": {"enum": ["visible", "partly-guessed", "authored", "original"]},
-          "note": {"type": ["string", "null"], "description": "muted line under the subtitle in the Prompt tab"}
+          "note": {"type": ["string", "null"], "description": "muted line under the subtitle in the Prompt tab"},
+          "blocks": {"type": "array", "items": {"$ref": "#/$defs/block"},
+                     "description": "set by the build for every version after v0: one block per top-level XML tag (nested tags stay in their parent) and one per untagged run of lines"},
+          "segments": {"type": "array", "items": {"$ref": "#/$defs/block"},
+                       "description": "v0 only, authored in blocks.json: the unstructured baseline cut into named line ranges"}
         }
       }
     },
@@ -149,12 +153,82 @@
       }
     },
     "tour": {"type": "array", "items": {"$ref": "#/$defs/tourStep"}},
-    "predict_cards": {"type": "array", "items": {"$ref": "#/$defs/predictCard"}}
+    "predict_cards": {"type": "array", "items": {"$ref": "#/$defs/predictCard"}},
+    "start": {
+      "type": "object",
+      "description": "the Start tab (from start.json); absent = the engine's generic welcome",
+      "required": ["headline", "why", "how_steps", "cta_label"],
+      "additionalProperties": false,
+      "properties": {
+        "headline": {"type": "string", "minLength": 1, "maxLength": 140},
+        "why": {"type": "string", "minLength": 1, "maxLength": 220, "description": "the situation: who you are and what broke"},
+        "how_steps": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"type": "string", "minLength": 1, "maxLength": 140}},
+        "cta_label": {"type": "string", "minLength": 1, "maxLength": 40, "description": "primary button; opens the Prompt tab"},
+        "note": {"type": "string", "maxLength": 140, "description": "small print under the steps, e.g. replay only"},
+        "logo": {
+          "type": "object", "required": ["light", "dark"], "additionalProperties": false,
+          "description": "artwork for the welcome card, one file per theme",
+          "properties": {"light": {"type": "string"}, "dark": {"type": "string"}, "alt": {"type": "string"}}
+        },
+        "ticket": {
+          "type": "object", "required": ["id", "title"],
+          "description": "start.json may say true; the build fills it from labels.ticket",
+          "properties": {"id": {"type": "string"}, "title": {"type": "string"}}
+        }
+      }
+    },
+    "v0_map": {
+      "type": "object",
+      "description": "v0 segment id -> the v1 block ids its text moved into (empty array = removed as cruft)",
+      "additionalProperties": {"type": "array", "items": {"type": "string"}}
+    },
+    "annotations": {
+      "type": "array",
+      "description": "why a block makes a test fail in a version, shown after that version is run",
+      "items": {
+        "type": "object", "required": ["version", "block", "test", "reason"], "additionalProperties": false,
+        "properties": {
+          "version": {"type": "string", "pattern": "^v[0-9]+$"},
+          "block": {"type": "string"},
+          "test": {"type": "integer"},
+          "reason": {"type": "string", "minLength": 1, "maxLength": 140}
+        }
+      }
+    },
+    "changes": {
+      "type": "array",
+      "description": "one or more per adjacent version step (every step needs at least one): what was wrong, what is new, which tests it fixes",
+      "items": {
+        "type": "object", "required": ["from", "to", "wrong", "new", "fixes", "best_practice"], "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_]*$", "description": "unique across the pack"},
+          "from": {"type": "string", "pattern": "^v[0-9]+$"},
+          "to": {"type": "string", "pattern": "^v[0-9]+$"},
+          "removed": {"type": "array", "items": {"type": "string"}, "description": "blocks (or v0 segments) of `from` this change rewrites or drops"},
+          "added": {"type": "array", "items": {"type": "string"}, "description": "blocks of `to` this change writes"},
+          "blocks": {"type": "array", "items": {"type": "string"}, "description": "older form of `added`: blocks of `to` this step changes"},
+          "wrong": {"type": "string", "minLength": 1, "maxLength": 220},
+          "new": {"type": "string", "minLength": 1, "maxLength": 220},
+          "fixes": {"type": "array", "items": {"type": "integer"}, "description": "training test ids that go from failing to passing"},
+          "best_practice": {"type": "string", "minLength": 1, "maxLength": 220}
+        }
+      }
+    }
   },
   "$defs": {
+    "block": {
+      "type": "object", "required": ["id", "start", "end"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "tag": {"type": ["string", "null"], "description": "the XML tag name, null for an untagged run"},
+        "start": {"type": "integer", "minimum": 1, "description": "first line, 1-based"},
+        "end": {"type": "integer", "minimum": 1, "description": "last line, inclusive"},
+        "label": {"type": "string", "maxLength": 60, "description": "short human name from blocks.json"}
+      }
+    },
     "tokens": {
       "type": "object",
-      "required": ["bg", "bar", "surface", "muted-surface", "accent", "accent-soft", "on-accent", "pass", "fail", "partial",
+      "required": ["bg", "bar", "surface", "muted-surface", "accent", "accent-ink", "accent-soft", "on-accent", "on-accent-soft", "focus", "pass", "fail", "partial",
                    "diff-add", "diff-del", "prompt-pill", "fail-pill", "scrim", "text", "text-muted", "hatch"],
       "additionalProperties": {"type": "string"}
     },

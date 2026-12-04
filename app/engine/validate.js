@@ -1,6 +1,6 @@
 /* Tiny JSON Schema subset validator (draft 2020-12 keywords used by the pack schema).
    Supports: type (incl. arrays and "integer"), required, properties, additionalProperties (schema or false),
-   items, enum, const, pattern, minimum, maximum, minItems, maxItems, local $ref (#/$defs/...).
+   items, enum, const, pattern, minLength, maxLength, minimum, maximum, minItems, maxItems, local $ref (#/$defs/...).
    Works in the browser (window.PBValidate) and in Node (module.exports). No dependencies. */
 (function (root) {
   "use strict";
@@ -45,6 +45,8 @@
       if (t === "string" && s.pattern && !new RegExp(s.pattern).test(v)) {
         errors.push(path + ": " + JSON.stringify(v) + " does not match " + s.pattern);
       }
+      if (t === "string" && typeof s.maxLength === "number" && v.length > s.maxLength) errors.push(path + ": longer than " + s.maxLength + " characters (" + v.length + ")");
+      if (t === "string" && typeof s.minLength === "number" && v.length < s.minLength) errors.push(path + ": shorter than " + s.minLength + " characters");
       if ((t === "number" || t === "integer")) {
         if (typeof s.minimum === "number" && v < s.minimum) errors.push(path + ": below minimum " + s.minimum);
         if (typeof s.maximum === "number" && v > s.maximum) errors.push(path + ": above maximum " + s.maximum);

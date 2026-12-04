@@ -1,0 +1,20 @@
+{
+  "headline": "Reggie broke after a model migration. Your job is to fix the prompt.",
+  "why": "You work at GodZillow. Since last week's model migration, Reggie, our home-buyer assistant, quotes wrong prices and gives risky advice. Nobody has touched its prompt in 14 months.",
+  "how_steps": [
+    "Read the prompt in the Prompt tab.",
+    "Run the evals to see which tests pass and which fail.",
+    "Open a failing cell to see what went wrong.",
+    "Apply the next fix to the prompt.",
+    "Compare the new version with the one before it.",
+    "Repeat. Five fixes take you from v0 to v5."
+  ],
+  "cta_label": "Read the prompt",
+  "note": "This is a replay. Results come from recorded runs, and nothing here calls a live model.",
+  "logo": {
+    "light": "packs/godzillow/brand/logo-light.svg",
+    "dark": "packs/godzillow/brand/logo-dark.svg",
+    "alt": "GodZillow"
+  },
+  "ticket": true
+}

@@ -1,0 +1,16 @@
+{
+  "labels": {
+    "role": "Role",
+    "general_guidelines": "General guidelines",
+    "market_data": "Market data",
+    "tone": "Tone",
+    "task": "Task",
+    "pricing": "Pricing",
+    "handoff": "Handoff to a human",
+    "misc": "Miscellaneous",
+    "alternative_tasks": "Other tasks",
+    "customer_context": "Customer context",
+    "conversation": "Conversation",
+    "output_format": "Output format"
+  }
+}
