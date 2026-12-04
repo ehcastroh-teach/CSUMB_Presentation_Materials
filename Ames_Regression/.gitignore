@@ -1,0 +1,12 @@
+# RStudio project state
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Quarto intermediate files
+.quarto/
+*_files/
+
+# OS noise
+.DS_Store

@@ -1,0 +1,16 @@
+# Instructor notes and work in progress. Never published.
+notes/
+
+# Quarto and R build state
+.quarto/
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*_files/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
