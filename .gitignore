@@ -14,3 +14,8 @@ notes/
 Thumbs.db
 .idea/
 .vscode/
+
+# Python and browser-test scratch
+__pycache__/
+*.pyc
+.playwright-mcp/
