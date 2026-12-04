@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+title: "Anyone Can Generate It. Can You Judge It? Session materials for CSU Monterey Bay"
+type: software
+authors:
+  - family-names: "Castro Hernandez"
+    given-names: "Elias"
+    website: "https://ehcastroh.me"
+repository-code: "https://github.com/ehcastroh-teach/CSUMB_Presentation_Materials"
+date-released: "2026-12-07"

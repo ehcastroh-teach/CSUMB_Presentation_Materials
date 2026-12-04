@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The agent harness, layer by layer</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  color-scheme: light;
+  --paper: light-dark(#F5F2EC, #161513);
+  --ink: light-dark(#1C1A17, #EDE8DF);
+  --muted: light-dark(#5E5850, #A59E92);
+  --accent: light-dark(#A8561A, #E0843E);
+  --rule: light-dark(#8E8982, #68635B);
+  --tint1: light-dark(#E6E2D8, #22201D);
+  --tint2: light-dark(#CBC7BA, #34312C);
+  --serif: 'Source Serif 4', Georgia, serif;
+  --slab: 'Zilla Slab', Georgia, serif;
+  --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:20px;line-height:1.45}
+main{max-width:1280px;margin:0 auto;padding:32px 32px 48px}
+.eyebrow{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:18px;color:var(--accent);margin:0}
+h1{font-family:var(--slab);font-weight:700;font-size:44px;line-height:1.1;margin:6px 0 8px}
+.lede{color:var(--muted);margin:0 0 24px;max-width:60ch}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.label{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:17px;color:var(--muted);margin:0 0 6px}
+
+/* the stack */
+.frame{border:2px dashed var(--rule);border-radius:18px;padding:36px 20px 20px;position:relative}
+.frame>.label{position:absolute;top:8px;left:20px;margin:0}
+.layer{display:block;width:100%;text-align:center;font:inherit;font-family:var(--slab);font-weight:600;font-size:24px;color:var(--ink);background:var(--tint1);border:2px solid var(--ink);border-radius:10px;padding:14px 12px;margin:0 0 12px;cursor:pointer;position:relative;transition:background .15s,border-color .15s}
+.layer:hover{background:var(--tint2)}
+.layer:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.layer[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.layer.trace{border-color:var(--accent);box-shadow:inset 8px 0 0 var(--accent)}
+.layer.trace[aria-pressed="true"]{border-color:var(--accent)}
+.toolsrow{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:0 0 12px}
+.toolsrow .group{font-family:var(--slab);font-weight:700;font-size:24px;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px 8px;border-radius:8px;text-align:left}
+.toolsrow .group[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.toolsrow .group.trace{box-shadow:inset 6px 0 0 var(--accent);padding-left:16px}
+.toolsrow .group:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.three .layer{margin:0;font-size:22px;padding:14px 6px}
+.env{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.env .layer{margin:0;background:transparent;border:2px dashed var(--ink)}
+.env .layer:hover{background:var(--tint1)}
+.env .layer[aria-pressed="true"]{background:var(--ink);border-style:solid}
+.env .layer.trace{border-color:var(--accent)}
+
+/* the panel */
+.panel{border-top:4px solid var(--accent);padding-top:14px;min-height:520px}
+.panel h2{font-family:var(--slab);font-weight:700;font-size:36px;line-height:1.15;margin:0 0 10px}
+.panel .what{font-size:24px;margin:0 0 18px}
+.block{margin:0 0 16px}
+.block p{margin:0}
+.ask{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;background:var(--tint1)}
+.ask p{font-weight:600}
+.hint{color:var(--muted);font-size:18px;margin:12px 0 0}
+.hint kbd{font-family:var(--cond);font-size:17px;border:1px solid var(--rule);border-radius:5px;padding:0 6px;background:var(--tint1);color:var(--ink)}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.btn{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:19px;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:8px;padding:8px 18px;cursor:pointer}
+.btn:hover{background:var(--tint1)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn[disabled]{opacity:.4;cursor:default}
+.step{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-weight:600;color:var(--accent);font-size:20px;margin:0 0 8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;border-bottom:3px solid var(--ink)}
+.tab{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:22px;color:var(--ink);background:transparent;border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 22px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tab:hover{background:var(--tint1)}
+.tab[aria-selected="true"]:hover{background:var(--ink)}
+.tab:focus-visible,.codebox:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.small{font-size:17px;color:var(--muted);margin:0 0 14px}
+.cinfo{border-top:4px solid var(--accent);padding-top:10px;margin:0 0 14px}
+.cinfo .who{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:19px;color:var(--accent);margin:0 0 6px}
+.cinfo h2{font-family:var(--slab);font-weight:700;font-size:28px;line-height:1.15;margin:0 0 6px}
+.cinfo p{margin:0 0 8px}
+.cinfo .what{font-size:20px}
+.cinfo .size{font-family:var(--cond);text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:17px;color:var(--muted)}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:900px){.panes{grid-template-columns:1fr}}
+.codebox{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:20px;line-height:1.5;background:var(--tint1);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;max-height:max(300px,48vh);overflow:auto}
+.ln{display:block;white-space:pre-wrap;word-break:break-word;border-left:5px solid transparent;padding-left:8px;min-height:1.5em}
+.ln.new{border-left-color:var(--accent);background:var(--tint2)}
+/* harness diagram */
+.stage.overview{display:flex;flex-direction:column}
+.stage.overview .diawrap{order:1;width:100%;max-width:900px;margin:0 auto}
+.stage.overview .panel{order:2;margin-top:18px;min-height:0}
+.stage.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.stage.detail .panel{order:1;min-height:420px}
+.stage.detail .diawrap{order:2;position:sticky;top:12px}
+@media (max-width:900px){.stage.detail{grid-template-columns:1fr}.stage.detail .diawrap{position:static;order:0}}
+#dia{display:block;width:100%;height:auto;max-height:calc(100vh - 330px);min-height:300px}
+.stage.detail #dia{max-height:none;min-height:0}
+#dia text{font-family:var(--serif)}
+#dia .t{font-family:var(--cond);font-weight:600;letter-spacing:.06em;font-size:24px;fill:var(--ink);text-anchor:middle;text-transform:uppercase}
+#dia .sub{font-size:20px;fill:var(--muted);text-anchor:middle}
+#dia .flabel{font-family:var(--cond);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:22px;fill:var(--muted)}
+#dia .alabel{font-family:var(--cond);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:20px;fill:var(--muted)}
+#dia .aframe{fill:none;stroke:var(--rule);stroke-width:2;stroke-dasharray:10 7}
+#dia .you rect{fill:none;stroke:var(--ink);stroke-width:2}
+#dia .arrow{fill:none;stroke:var(--ink);stroke-width:2.5}
+#dia .arrowfill{fill:var(--ink)}
+#dia .part{cursor:pointer;outline:none;transition:opacity .2s}
+#dia .part>rect{fill:var(--tint1);stroke:var(--ink);stroke-width:2}
+#dia .part.container>rect{fill:transparent;stroke-dasharray:10 7}
+#dia .part.model>rect{fill:var(--ink)}
+#dia .part.model .t{fill:var(--paper)}
+#dia .part.model .sub{fill:var(--paper);opacity:.85}
+#dia .part:hover>rect{fill:var(--tint2)}
+#dia .part.model:hover>rect{fill:var(--ink)}
+#dia .part.container:hover>rect{fill:transparent}
+#dia .part.on>rect{stroke:var(--accent);stroke-width:7}
+#dia .part.on.container>rect{stroke-dasharray:none}
+#dia .part:focus-visible>rect{stroke:var(--accent);stroke-width:5}
+#dia.dimmed .part:not(.on)>rect,#dia.dimmed .part:not(.on)>text{opacity:.6}
+#dia.mini .sub,#dia.mini .alabel{display:none}
+#dia.mini .part .t{transform:translateY(12px)}
+#dia.mini .part.container>.flabel{transform:none}
+#dia.mini .part[data-id="tools"] .t{transform:none}
+#dia.mini .t{font-size:28px;letter-spacing:.03em}
+#dia .pt{font-family:var(--cond);font-weight:600;letter-spacing:.05em;font-size:22px;fill:var(--ink);text-anchor:middle;text-transform:uppercase}
+#dia.mini .pt{font-size:26px}
+#dia.mini .flabel{font-size:26px}
+.legend{text-align:center;margin:8px 0 0}
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0 0 6px}
+@media (max-width:900px){.points{grid-template-columns:1fr}}
+.points .block{margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (min-width:1600px){main{max-width:1640px;padding-top:20px}body{font-size:24px}.label,.small,.hint,.eyebrow,.size,.cinfo .size,.kv dt{font-size:24px}.btn,.toggle{font-size:22px}.chip{font-size:20px}.codebox,pre,.code,.tree div{font-size:21px}.lede{font-size:22px;margin-bottom:12px}h1{font-size:40px}#dia .t{font-size:28px}#dia .sub{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Agent</p>
+  <h1>The harness, layer by layer</h1>
+  <p class="lede">An agent is a model plus a harness: everything around the model that lets it act, safely. Same harness as the slide, opened up. Click a part, press Next, or follow one request.</p>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button class="tab" role="tab" id="tab-layers" aria-selected="true" data-tab="layers" type="button">1 · The layers</button>
+    <button class="tab" role="tab" id="tab-context" aria-selected="false" data-tab="context" type="button">2 · The context</button>
+  </div>
+
+  <div id="v-layers">
+    <div class="controls" role="group" aria-label="Walk the harness">
+      <button class="btn" id="backBtn" type="button">Back</button>
+      <button class="btn primary" id="nextBtn" type="button">Next</button>
+      <button class="btn" id="traceBtn" type="button">Follow one request</button>
+      <button class="btn" id="ovBtn" type="button">Overview</button>
+    </div>
+    <div class="stage overview" id="stage">
+      <section class="panel" id="panel" aria-live="polite"></section>
+      <div class="diawrap">
+        <svg id="dia" viewBox="0 0 1000 760" role="group" aria-label="Diagram of an agent: a model surrounded by a harness of AGENTS.md rules, a permission gate, tools, a system prompt, and a container with a filesystem, code execution and data access">
+          <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="arrowfill"/></marker></defs>
+          <g class="you"><rect x="20" y="6" width="280" height="56" rx="28"/><text x="160" y="42" class="pt">You: a question</text></g>
+          <g class="you"><rect x="700" y="6" width="280" height="56" rx="28"/><text x="840" y="42" class="pt">Answer, report</text></g>
+          <path class="arrow" d="M160 64 V94" marker-end="url(#ah)"/>
+          <path class="arrow" d="M840 94 V64" marker-end="url(#ah)"/>
+          <rect class="aframe" x="10" y="96" width="980" height="656" rx="18"/>
+          <text x="30" y="126" class="flabel">The agent</text>
+
+          <g class="part" data-id="rules" tabindex="0" role="button" aria-label="AGENTS.md"><rect x="40" y="150" width="920" height="64" rx="10"/><text x="500" y="180" class="t">AGENTS.md</text><text x="500" y="204" class="sub">your rules, read every run</text></g>
+          <g class="part" data-id="gate" tabindex="0" role="button" aria-label="Permission gate"><rect x="40" y="224" width="920" height="64" rx="10"/><text x="500" y="254" class="t">Permission gate</text><text x="500" y="278" class="sub">allows, blocks or asks, before each action</text></g>
+          <g class="part" data-id="tools" tabindex="0" role="button" aria-label="Tools"><rect x="40" y="298" width="130" height="78" rx="10"/><text x="105" y="344" class="t">Tools</text></g>
+          <g class="part" data-id="fn" tabindex="0" role="button" aria-label="Run code tool"><rect x="182" y="298" width="248" height="78" rx="10"/><text x="306" y="332" class="t">Run code</text><text x="306" y="358" class="sub">run a script</text></g>
+          <g class="part" data-id="prompt" tabindex="0" role="button" aria-label="Skill tool"><rect x="442" y="298" width="248" height="78" rx="10"/><text x="566" y="332" class="t">Skill</text><text x="566" y="358" class="sub">load saved steps</text></g>
+          <g class="part" data-id="agent" tabindex="0" role="button" aria-label="Agent tool"><rect x="702" y="298" width="258" height="78" rx="10"/><text x="831" y="332" class="t">Agent</text><text x="831" y="358" class="sub">hand off a job</text></g>
+          <g class="part" data-id="system" tabindex="0" role="button" aria-label="System prompt"><rect x="40" y="386" width="920" height="64" rx="10"/><text x="500" y="416" class="t">System prompt</text><text x="500" y="440" class="sub">the tool's own instructions, plus AGENTS.md</text></g>
+          <g class="part model" data-id="model" tabindex="0" role="button" aria-label="Model"><rect x="40" y="460" width="920" height="76" rx="10"/><text x="500" y="494" class="t">Model</text><text x="500" y="520" class="sub">reads everything, picks the next action</text></g>
+
+          <path class="arrow" d="M300 538 V568" marker-end="url(#ah)"/><text x="316" y="560" class="alabel">actions</text>
+          <path class="arrow" d="M700 568 V538" marker-end="url(#ah)"/><text x="716" y="560" class="alabel">results</text>
+
+          <g class="part container" data-id="container" tabindex="0" role="button" aria-label="Container">
+            <rect x="40" y="572" width="920" height="168" rx="14"/>
+            <text x="60" y="600" class="flabel">Container: a sandbox for running experiments</text>
+            <g class="part" data-id="fs" tabindex="0" role="button" aria-label="Filesystem"><rect x="56" y="614" width="290" height="112" rx="10"/><text x="201" y="652" class="t">Filesystem</text><text x="201" y="680" class="sub">data/, reports/, log.md</text></g>
+            <g class="part" data-id="code" tabindex="0" role="button" aria-label="Code execution"><rect x="355" y="614" width="290" height="112" rx="10"/><text x="500" y="652" class="t">Code execution</text><text x="500" y="680" class="sub">R, Python, Quarto</text></g>
+            <g class="part" data-id="data" tabindex="0" role="button" aria-label="Data access"><rect x="654" y="614" width="290" height="112" rx="10"/><text x="799" y="652" class="t">Data access</text><text x="799" y="680" class="sub">data/ames.csv, read-only</text></g>
+          </g>
+        </svg>
+        <p class="legend small">The filled box is the model. Everything else inside the dashed frame is the harness.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="v-context" hidden>
+    <div class="controls">
+      <button class="btn" id="cBack" type="button">Back</button>
+      <button class="btn primary" id="cNext" type="button">Next</button>
+      <button class="btn" id="cReset" type="button">Restart</button>
+    </div>
+    <section class="cinfo" id="cinfo" aria-live="polite"></section>
+    <div class="panes">
+      <div class="pane"><p class="label">The context, as you would read it</p><div class="codebox" id="mdPane" tabindex="0" aria-label="The context as readable text"></div></div>
+      <div class="pane"><p class="label">request.json, what the program sends</p><div class="codebox" id="jsPane" tabindex="0" aria-label="Context as JSON"></div></div>
+    </div>
+    <p class="small" style="margin-top:14px">A saved example from the class Ames data, not a live run. Field names are simplified, and each vendor's real format differs.</p>
+  </div>
+  <p class="hint"><kbd>T</kbd> switches light and dark</p>
+</main>
+
+<script>
+var LAYERS = {
+  rules: {
+    title: "AGENTS.md",
+    what: "Rules you write that the agent should follow.",
+    ames: "AGENTS.md: data/ is read-only, write only to reports/ and log.md, every number comes from code you can rerun.",
+    without: "The agent sets its own limits, and you find out after it has edited your data.",
+    ask: "Can a rule written as a sentence stop a model that decides to ignore it?"
+  },
+  gate: {
+    title: "Permission gate",
+    what: "A check the harness runs before each action: allow it, block it, or ask you.",
+    ames: "Before any write, the gate refuses paths inside data/. Writes to reports/ and log.md are allowed.",
+    without: "Your rules stay requests, not guarantees. Claude Code also lets you add your own checks, called hooks; other tools differ, so check yours.",
+    ask: "Which AGENTS.md rule would you rather enforce with the gate than with a sentence?"
+  },
+  tools: {
+    title: "Tools",
+    what: "What the agent can do beyond talking. There are three kinds: run code, load a skill, and call another agent.",
+    ames: "Quarto and the shell to run code, the audit skill to follow a procedure, the reviewer to check the work.",
+    without: "The model can describe an analysis but cannot run one.",
+    ask: "Step through each kind. Which one would you add first?"
+  },
+  fn: {
+    title: "Tool: run code",
+    what: "A script or command the agent can run.",
+    ames: "Render activity.qmd, fit the model, draw the residual plot.",
+    without: "Nothing gets computed. The agent can only talk about the data.",
+    ask: "Where do the numbers in the report come from, the model or the function?"
+  },
+  prompt: {
+    title: "Tool: load a skill",
+    what: "A saved procedure the agent loads when its description matches. It adds no new ability; that is the difference from a tool (see the skill versus tool slide).",
+    ames: "The audit-regression skill: check the conditions, find unusual rows and NA codes, then write the report. Its description decides when it loads.",
+    without: "You retype the procedure every run, or the agent improvises it.",
+    ask: "What would you delete from this skill because the model does it anyway?"
+  },
+  agent: {
+    title: "Tool: agent",
+    what: "A tool that is another agent, with its own job and its own limits.",
+    ames: "The reviewer: reads the report and the code, lists problems, cannot edit anything.",
+    without: "One agent does everything, grades its own work, and fills its own context window.",
+    ask: "What should the reviewer not be allowed to do, and why?"
+  },
+  system: {
+    title: "System prompt",
+    what: "Standing instructions the model sees at the start of every run.",
+    ames: "The goal, the folders and the stop rule, loaded from AGENTS.md, plus the tool's own built-in instructions.",
+    without: "Each run starts cold, with no goal and nothing to stop on.",
+    ask: "Which missing line here would the agent most likely get wrong?"
+  },
+  model: {
+    title: "Model",
+    what: "The language model. It reads text and writes text, and that is all it does.",
+    ames: "Claude, Gemini, GPT, DeepSeek or GLM. Swap it and keep the rest, as in the four-pane comparison.",
+    without: "Nothing decides what to do next. It is also the one layer that varies from run to run.",
+    ask: "Which layers are plain code that behaves the same every time, and which one is not?"
+  },
+  container: {
+    title: "Container",
+    what: "A sandbox: a sealed workspace where the agent can run code and touch files without touching the rest of your computer.",
+    ames: "In class: your repo folder, with the tool's permissions set so it can write only to reports/ and log.md. In production: a container or virtual machine you can throw away.",
+    without: "Experiments run on your own machine, where a mistake can change real files.",
+    ask: "What would you be nervous to let an agent run on your own laptop?"
+  },
+  fs: {
+    title: "Filesystem",
+    what: "Where the agent's work and memory live.",
+    ames: "data/ is read-only, reports/ holds the output, and log.md only grows.",
+    without: "Nothing persists between steps or sessions, so the agent forgets what it did.",
+    ask: "What should a returning agent be able to learn from the folder alone?"
+  },
+  code: {
+    title: "Code execution",
+    what: "Where code actually runs.",
+    ames: "R or Python fits the regression and Quarto renders the report, so a slope of 111.69 dollars per square foot on the class data comes from computation.",
+    without: "The model estimates numbers in its head, which is guesswork.",
+    ask: "Why does 'every number reruns from code' depend on this layer?"
+  },
+  data: {
+    title: "Data access",
+    what: "The data the agent is allowed to read, and how it may read it.",
+    ames: "data/ames.csv, read-only. The agent can read all 2,930 rows and cannot change them.",
+    without: "Either there is nothing to analyze, or the agent can change the data by accident.",
+    ask: "Who decides which files an agent may read?"
+  }
+};
+
+var ORDER = ['overview','model','system','rules','tools','gate','container'];
+var PARENT = { fn:'tools', prompt:'tools', agent:'tools', fs:'container', code:'container', data:'container' };
+var PARENT_NAME = { tools:'Tools', container:'Container' };
+var GROUP = { tools:['tools','fn','prompt','agent'], container:['container','fs','code','data'] };
+
+var STEPS = [
+  { text: "You ask: audit the regression of price on area.", on: [] },
+  { text: "The system prompt and the agent rules load: the goal, the folders, the stop rule.", on: ["system", "rules"] },
+  { text: "The model reads them with your task and picks an action: render activity.qmd.", on: ["model"] },
+  { text: "The permission gate checks the action before it runs. A write inside data/ would be refused here.", on: ["gate"] },
+  { text: "A tool runs. The function renders the Quarto file.", on: ["tools", "fn"] },
+  { text: "Code runs for real inside the container. reports/REPORT.md is written and log.md gains a line.", on: ["container", "code", "fs"] },
+  { text: "The result goes back to the model. It loops until the stop rule is met, or hands the report to the reviewer agent.", on: ["model", "agent"] }
+];
+
+var tab = 'layers';
+var mode = 'overview';   // 'overview' | 'layer' | 'trace'
+var sel = null;
+var step = 0;
+var stage = document.getElementById('stage');
+var dia = document.getElementById('dia');
+var panel = document.getElementById('panel');
+var parts = Array.prototype.slice.call(dia.querySelectorAll('.part'));
+
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function block(label, text){ var d = el('div','block'); d.appendChild(el('p','label',label)); d.appendChild(el('p','',text)); return d; }
+function kbd(t){ return el('kbd','',t); }
+
+function litIds(){
+  var ids = [];
+  if (mode === 'trace') ids = STEPS[step].on.slice();
+  else if (mode === 'layer' && sel) ids = (GROUP[sel] || [sel]).slice();
+  var out = [];
+  ids.forEach(function(id){ (GROUP[id] || [id]).forEach(function(x){ if (out.indexOf(x) === -1) out.push(x); }); });
+  return out;
+}
+
+function render(){
+  var detail = (mode !== 'overview');
+  stage.className = 'stage ' + (detail ? 'detail' : 'overview');
+  dia.setAttribute('class', detail ? 'mini dimmed' : '');
+  var lit = litIds();
+  parts.forEach(function(p){ p.classList.toggle('on', lit.indexOf(p.getAttribute('data-id')) !== -1); });
+  document.querySelector('.legend').hidden = detail;
+
+  panel.textContent = '';
+  if (mode === 'overview'){
+    panel.appendChild(el('h2','','What is a harness?'));
+    panel.appendChild(el('p','what','An agent is a model plus a harness. The harness is everything around the model that lets it do real work, safely.'));
+    var pts = el('div','points');
+    pts.appendChild(block('The model alone','Reads text and writes text. It cannot run code, open files or check itself.'));
+    pts.appendChild(block('The harness gives it hands','Tools to act, a container to run experiments in, and data it may read.'));
+    pts.appendChild(block('The harness keeps it in bounds','Rules say what is allowed. The permission gate checks each action before it runs.'));
+    panel.appendChild(pts);
+    var h = el('p','hint');
+    h.appendChild(document.createTextNode('Click any part of the diagram, or press '));
+    h.appendChild(kbd('Next'));
+    h.appendChild(document.createTextNode(' to walk through it.'));
+    panel.appendChild(h);
+  } else if (mode === 'trace'){
+    panel.appendChild(el('p','step','Step ' + (step + 1) + ' of ' + STEPS.length));
+    panel.appendChild(el('h2','',STEPS[step].text));
+    var ht = el('p','hint');
+    ht.appendChild(document.createTextNode('Highlighted parts are doing the work in this step. Use '));
+    ht.appendChild(kbd('Right')); ht.appendChild(document.createTextNode(' and ')); ht.appendChild(kbd('Left'));
+    ht.appendChild(document.createTextNode(' to move.'));
+    panel.appendChild(ht);
+  } else {
+    var d = LAYERS[sel];
+    panel.appendChild(el('p','step', PARENT[sel] ? 'Inside ' + PARENT_NAME[PARENT[sel]] : 'Part ' + ORDER.indexOf(sel) + ' of ' + (ORDER.length - 1)));
+    panel.appendChild(el('h2','',d.title));
+    panel.appendChild(el('p','what',d.what));
+    panel.appendChild(block('In our Ames repo', d.ames));
+    panel.appendChild(block('Without it', d.without));
+    var a = el('div','block ask');
+    a.appendChild(el('p','label','Ask the room'));
+    a.appendChild(el('p','',d.ask));
+    panel.appendChild(a);
+    var h2 = el('p','hint');
+    h2.appendChild(document.createTextNode('Press ')); h2.appendChild(kbd('Right')); h2.appendChild(document.createTextNode(' or '));
+    h2.appendChild(kbd('Left')); h2.appendChild(document.createTextNode(' to move, or click a part of the diagram.'));
+    panel.appendChild(h2);
+  }
+  var atEnd = (mode === 'layer' && (PARENT[sel] || sel) === ORDER[ORDER.length - 1]) || (mode === 'trace' && step === STEPS.length - 1);
+  document.getElementById('nextBtn').disabled = atEnd;
+  document.getElementById('backBtn').disabled = (mode === 'overview') || (mode === 'trace' && step === 0);
+  document.getElementById('traceBtn').textContent = mode === 'trace' ? 'Restart the request' : 'Follow one request';
+  document.getElementById('ovBtn').disabled = (mode === 'overview');
+}
+
+function next(){
+  if (mode === 'overview'){ mode = 'layer'; sel = ORDER[1]; }
+  else if (mode === 'layer'){ var i = ORDER.indexOf(PARENT[sel] || sel); if (i < ORDER.length - 1) sel = ORDER[i + 1]; }
+  else if (step < STEPS.length - 1){ step++; }
+  render();
+}
+function back(){
+  if (mode === 'layer'){
+    if (PARENT[sel]) sel = PARENT[sel];
+    else { var i = ORDER.indexOf(sel); if (i <= 1){ mode = 'overview'; sel = null; } else sel = ORDER[i - 1]; }
+  }
+  else if (mode === 'trace' && step > 0){ step--; }
+  render();
+}
+function pick(id){ mode = 'layer'; sel = id; render(); }
+
+dia.addEventListener('click', function(e){
+  var p = e.target.closest ? e.target.closest('.part') : null;
+  if (p) pick(p.getAttribute('data-id'));
+});
+dia.addEventListener('keydown', function(e){
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  var p = e.target.closest ? e.target.closest('.part') : null;
+  if (p){ pick(p.getAttribute('data-id')); e.preventDefault(); e.stopPropagation(); }
+});
+document.getElementById('nextBtn').addEventListener('click', next);
+document.getElementById('backBtn').addEventListener('click', back);
+document.getElementById('traceBtn').addEventListener('click', function(){ mode = 'trace'; step = 0; render(); });
+document.getElementById('ovBtn').addEventListener('click', function(){ mode = 'overview'; sel = null; render(); });
+
+document.addEventListener('keydown', function(e){
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 't' || e.key === 'T'){ var r = document.documentElement; r.style.colorScheme = r.style.colorScheme === 'dark' ? 'light' : 'dark'; return; }
+  if (e.key === '1' || e.key === '2'){ setTab(e.key === '1' ? 'layers' : 'context'); return; }
+  if (tab !== 'layers') return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown'){ next(); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp'){ back(); e.preventDefault(); }
+  else if (e.key === 'Escape'){ mode = 'overview'; sel = null; render(); }
+});
+
+render();
+
+/* ---------- view 2: the context ---------- */
+var Q = "What is the average price of a four-bedroom home with two full bathrooms?";
+var PLAN = "I need to filter the homes to four bedrooms and two full bathrooms, then average the price.";
+var CODE_LINES = [
+  "d <- read.csv('data/ames.csv')",
+  "h <- d[d$Bedroom.AbvGr == 4 & d$Full.Bath == 2, ]",
+  "c(n = nrow(h), mean = mean(h$price), median = median(h$price), min = min(h$price), max = max(h$price))"
+];
+var RESULT = "n = 293, mean = 217036.04, median = 209000, min = 62500, max = 591587";
+var ANSWER = "The average sale price is about $217,000, based on 293 homes. Filter used: Bedroom.AbvGr == 4 and Full.Bath == 2, which counts bedrooms above ground and full bathrooms only. The median is $209,000, lower than the mean because a few expensive homes pull the mean up. Prices run from $62,500 to $591,587.";
+var RULES = ["data/ is read-only.", "Every number comes from code you ran.", "Say how many homes a number is based on.", "Show the filter you used."];
+var SYSTEM = "You are ames-analyst. Goal: answer questions about data/ames.csv. Rules: " + RULES.join(" ") + " Stop: answered, with n and the filter shown.";
+
+var CSTEPS = [
+  { who:"Harness", title:"The harness builds the first request",
+    what:"It loads the instructions from AGENTS.md and the tool list. The model has seen nothing else yet. The left pane is the context as you would read it. The right pane is what the program actually sends. JSON is plain text with labelled fields." },
+  { who:"You", title:"Your question is added",
+    what:"One new message. The model keeps no memory between calls, so everything before it is sent again along with it." },
+  { who:"Model", title:"The model replies with a tool call",
+    what:"It does not compute the average. It writes the filter and asks the harness to run it. Notice that the code is only a string in the JSON, newlines and all. A tool call is a request to the harness: run this, then tell me what happened." },
+  { who:"Harness and tool", title:"The tool runs and its result is added",
+    what:"The permission gate first checks the call: it only reads data/, so it is allowed. R runs the filter and the printed output comes back as a new message. The numbers come from code, not from the model." },
+  { who:"Model", title:"The model answers from the result",
+    what:"The whole transcript goes back in: the question, its own query and the result. It writes the answer, states the filter and the count, and the stop rule is met. On the next turn, all of this is sent again." }
+];
+
+function mdLines(k){
+  var L = ['# From AGENTS.md','Goal: Answer questions about data/ames.csv','Stop: Answered, with n and the filter shown','Rules:'];
+  RULES.forEach(function(r){ L.push('- ' + r); });
+  L.push('', '# Tools the harness offers', 'run_r: run R code in the project folder');
+  if (k >= 1){ L.push('', '## You', Q); }
+  if (k >= 2){ L.push('', '## Model', PLAN, '', 'Tool call: run_r', '```r'); CODE_LINES.forEach(function(c){ L.push(c); }); L.push('```'); }
+  if (k >= 3){ L.push('', '## Tool result', 'run_r returned:', RESULT); }
+  if (k >= 4){ L.push('', '## Model', ANSWER); }
+  return L;
+}
+function payload(k){
+  var msgs = [];
+  if (k >= 1) msgs.push({ role:"user", content:Q });
+  if (k >= 2) msgs.push({ role:"assistant", content:PLAN, tool_calls:[{ id:"call_1", name:"run_r", arguments:{ code:CODE_LINES.join("\n") } }] });
+  if (k >= 3) msgs.push({ role:"tool", tool_call_id:"call_1", content:RESULT });
+  if (k >= 4) msgs.push({ role:"assistant", content:ANSWER });
+  return {
+    system: SYSTEM,
+    tools: [{ name:"run_r", description:"Run R code in the project folder. data/ is read-only. Returns the printed output.", parameters:{ type:"object", properties:{ code:{ type:"string" } }, required:["code"] } }],
+    messages: msgs
+  };
+}
+function jsLines(k){ return JSON.stringify(payload(k), null, 2).split("\n"); }
+function size(k){ return JSON.stringify(payload(k)).length; }
+function flags(cur, prev){
+  var cnt = {};
+  prev.forEach(function(l){ var n = l.replace(/,$/, ''); cnt[n] = (cnt[n] || 0) + 1; });
+  return cur.map(function(l){ var n = l.replace(/,$/, ''); if (cnt[n] > 0){ cnt[n]--; return false; } return true; });
+}
+function fillPane(node, lines, fl){
+  node.textContent = '';
+  lines.forEach(function(l, idx){
+    var d = document.createElement('span'); d.className = 'ln' + (fl[idx] ? ' new' : ''); d.textContent = l; node.appendChild(d);
+  });
+  var firstNew = node.querySelector('.ln.new');
+  node.scrollTop = firstNew ? Math.max(0, firstNew.offsetTop - node.offsetTop - 8) : 0;
+}
+
+var cstep = 0;
+function renderContext(){
+  var s = CSTEPS[cstep];
+  var info = document.getElementById('cinfo'); info.textContent = '';
+  var w = document.createElement('p'); w.className = 'who'; w.textContent = 'Step ' + (cstep + 1) + ' of ' + CSTEPS.length + ' · ' + s.who; info.appendChild(w);
+  var h = document.createElement('h2'); h.textContent = s.title; info.appendChild(h);
+  var p = document.createElement('p'); p.className = 'what'; p.textContent = s.what; info.appendChild(p);
+  var now = size(cstep), before = cstep > 0 ? size(cstep - 1) : 0;
+  var z = document.createElement('p'); z.className = 'size';
+  z.textContent = 'Request size so far: ' + now.toLocaleString() + ' characters' + (cstep > 0 ? ' (+' + (now - before).toLocaleString() + ' since the last step)' : '') + '. About 4 characters make one token.';
+  info.appendChild(z);
+  var mdCur = mdLines(cstep), mdPrev = cstep > 0 ? mdLines(cstep - 1) : [];
+  var jsCur = jsLines(cstep), jsPrev = cstep > 0 ? jsLines(cstep - 1) : [];
+  fillPane(document.getElementById('mdPane'), mdCur, flags(mdCur, mdPrev));
+  fillPane(document.getElementById('jsPane'), jsCur, flags(jsCur, jsPrev));
+  document.getElementById('cBack').disabled = cstep === 0;
+  document.getElementById('cNext').disabled = cstep === CSTEPS.length - 1;
+}
+document.getElementById('cNext').addEventListener('click', function(){ if (cstep < CSTEPS.length - 1){ cstep++; renderContext(); } });
+document.getElementById('cBack').addEventListener('click', function(){ if (cstep > 0){ cstep--; renderContext(); } });
+document.getElementById('cReset').addEventListener('click', function(){ cstep = 0; renderContext(); });
+
+function setTab(t){
+  tab = t;
+  document.getElementById('v-layers').hidden = (t !== 'layers');
+  document.getElementById('v-context').hidden = (t !== 'context');
+  document.getElementById('tab-layers').setAttribute('aria-selected', t === 'layers' ? 'true' : 'false');
+  document.getElementById('tab-context').setAttribute('aria-selected', t === 'context' ? 'true' : 'false');
+  if (t === 'context') renderContext();
+  try { history.replaceState(null, '', '#' + t); } catch (err) { /* may throw inside an iframe */ }
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function(b){
+  b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); });
+});
+setTab(location.hash === '#context' ? 'context' : 'layers');
+window.addEventListener('hashchange', function(){ setTab(location.hash === '#context' ? 'context' : 'layers'); });
+document.addEventListener('keydown', function(e){
+  if (tab !== 'context' || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown'){ if (cstep < CSTEPS.length - 1){ cstep++; renderContext(); } e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ if (cstep > 0){ cstep--; renderContext(); } e.preventDefault(); }
+});
+</script>
+</body>
+</html>

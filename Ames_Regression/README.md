@@ -2,7 +2,7 @@
 
 A single-period, in-class regression activity for R. Students take the Ames Housing data, describe the relationship between living area and sale price, fit a simple linear model, run the inference, and check the conditions that make the inference valid.
 
-The worksheet is deliberately incomplete. Blank chunks and `__` placeholders are the exercise; the file will not render until a student fills them in. A completed reference version lives in `solutions/`.
+The worksheet is deliberately incomplete. Blank chunks and `__` placeholders are the exercise; the file will not render until a student fills them in.
 
 ---
 
@@ -24,7 +24,7 @@ The worksheet is deliberately incomplete. Blank chunks and `__` placeholders are
 | `regression-activity-ames.qmd` | The student worksheet. Open this in RStudio and work top to bottom. |
 | `Ames_Regression.Rproj` | RStudio project file. Open it first so the working directory is the project root and `data/ames.csv` resolves. |
 | `data/ames.csv` | The dataset: 2,930 residential sales in Ames, Iowa (2006-2010), 82 columns. Already reshaped to use `price` and `area` as the two focal columns. |
-| `regression-activity-ames-solutions.qmd` | Instructor reference: every blank filled in, with model answers. |
+| `DATA_NOTICE.md` | Where the data and the worksheet come from. |
 
 Variable source for the full dataset: [Ames Data Documentation](https://jse.amstat.org/v19n3/decock/DataDocumentation.txt).
 
@@ -94,6 +94,6 @@ Skip the extensions and the Quarto CLI install. Open `Ames_Regression.Rproj`, wh
 
 ## For instructors
 
-- `regression-activity-ames-solutions.qmd` renders end to end. It uses the same data and the same chunk layout, so line-by-line comparison with a student's file is straightforward.
+- The answer key is not in this repository. Ask me for it (see `../contact.md`).
 - The activity assumes students have seen `lm()`, `summary()`, and the four base-R diagnostic plots; it does not introduce them.
 - The "Next Steps" section exists to show that a second predictor can overturn the simple-regression story. It is optional if time is short.

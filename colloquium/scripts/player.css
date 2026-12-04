@@ -1,0 +1,33 @@
+/* Player chrome. The slide look comes from deck/source/deck.css. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#161513;overflow:hidden}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#frame{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+section.slide{display:none;position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+section.slide.on{display:block}
+#ui{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;opacity:.35;transition:opacity .2s;z-index:5}
+body:hover #ui,#ui:focus-within{opacity:.9}
+#ui button{font:600 16px 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;min-width:44px;min-height:44px;padding:0 14px;border:2px solid #CBC7BA;background:#161513;color:#EDE8DF;border-radius:8px;cursor:pointer}
+#ui button:hover{background:#2A2825}
+#ui button:focus-visible,#list button:focus-visible{outline:3px solid #E0843E;outline-offset:2px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;padding:14px 22px;background:#EDE8DF;color:#1C1A17;font:18px/1.45 'Source Serif 4',Georgia,serif;border-top:4px solid #A8561A;z-index:6}
+#list{width:min(760px,92vw);max-height:86vh;border:3px solid #1C1A17;background:#F5F2EC;color:#1C1A17;padding:20px 24px;font:18px/1.4 'Source Serif 4',Georgia,serif}
+#list::backdrop{background:rgba(22,21,19,.7)}
+#list h3{font:700 22px 'Zilla Slab',Georgia,serif;margin:18px 0 4px}
+#list .desc{color:#5E5850;margin:0 0 6px;font-size:16px}
+#list ol{margin:0;padding:0;list-style:none}
+#list button{display:block;width:100%;text-align:left;padding:7px 10px;border:0;background:none;color:#1C1A17;font:inherit;cursor:pointer;border-radius:6px}
+#list button:hover{background:#E6E2D8}
+#list button[aria-current=true]{background:#E6E2D8;font-weight:600;border-left:4px solid #A8561A}
+#list-hint{color:#5E5850;font-size:15px;margin:16px 0 0}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto;overflow:visible;background:none}
+  #viewport{position:static;overflow:visible}
+  #frame{position:static;transform:none!important;width:1920px;height:auto}
+  section.slide{display:block;position:relative;break-after:page;page-break-after:always}
+  #ui,#notes,#list{display:none!important}
+}
+/* The Slides viewer draws <x-shape>; this draws the one shape the deck uses. */
+x-shape{display:block;flex:none}
+x-shape[kind=arrow-right]{clip-path:polygon(0 34%,56% 34%,56% 8%,100% 50%,56% 92%,56% 66%,0 66%)}

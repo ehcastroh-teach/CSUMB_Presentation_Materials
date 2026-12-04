@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a skill</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  color-scheme: light;
+  --paper: light-dark(#F5F2EC, #161513);
+  --ink: light-dark(#1C1A17, #EDE8DF);
+  --muted: light-dark(#5E5850, #A59E92);
+  --accent: light-dark(#A8561A, #E0843E);
+  --rule: light-dark(#8E8982, #68635B);
+  --tint1: light-dark(#E6E2D8, #22201D);
+  --tint2: light-dark(#CBC7BA, #34312C);
+  --serif: 'Source Serif 4', Georgia, serif;
+  --slab: 'Zilla Slab', Georgia, serif;
+  --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:20px;line-height:1.45}
+main{max-width:1280px;margin:0 auto;padding:32px 32px 48px}
+.eyebrow{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:20px;color:var(--accent);margin:0}
+h1{font-family:var(--slab);font-weight:700;font-size:44px;line-height:1.1;margin:6px 0 8px}
+.lede{color:var(--muted);margin:0 0 20px;max-width:66ch}
+.label{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:20px;color:var(--muted);margin:0 0 6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;border-bottom:3px solid var(--ink);padding-bottom:0}
+.tab{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:22px;color:var(--ink);background:transparent;border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 22px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tab:hover{background:var(--tint1)}
+.tab[aria-selected="true"]:hover{background:var(--ink)}
+.btn{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:20px;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:8px;padding:8px 18px;cursor:pointer}
+.btn:hover{background:var(--tint1)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn[aria-disabled="true"]{opacity:.4;cursor:default}
+.tab:focus-visible,.btn:focus-visible,.opt:focus-visible,.stage:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+pre,.code{font-family:var(--mono);font-size:20px;line-height:1.5;background:var(--tint1);border:2px solid var(--ink);border-radius:8px;padding:12px 16px;margin:0 0 14px;white-space:pre-wrap;word-break:break-word}
+.hl{background:var(--accent);color:var(--paper);padding:0 3px;border-radius:3px}
+.panel{border-top:4px solid var(--accent);padding-top:14px}
+.panel h2{font-family:var(--slab);font-weight:700;font-size:34px;line-height:1.15;margin:0 0 10px}
+.panel p{margin:0 0 12px}
+.big{font-size:24px}
+.verdict{display:inline-block;font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:22px;border:2px solid var(--ink);border-radius:6px;padding:0 12px;margin:0 0 10px}
+.verdict.yes{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.verdict.maybe{border-color:var(--accent);color:var(--accent)}
+.note{border:2px solid var(--accent);border-radius:10px;padding:10px 16px;margin:0 0 14px}
+.note p{margin:0}
+.small{font-size:20px;color:var(--muted)}
+kbd{font-family:var(--mono);font-size:inherit;background:var(--tint1);border:2px solid var(--rule);border-radius:4px;padding:0 5px}
+
+/* trigger tab */
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:21px;color:var(--ink);background:var(--tint1);border:2px solid var(--ink);border-radius:10px;padding:12px 16px;cursor:pointer}
+.opt:hover{background:var(--tint2)}
+.opt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* load tab */
+.tree{margin:0 0 14px}
+.tree div{font-family:var(--mono);font-size:20px;padding:3px 10px;border-left:6px solid transparent;color:var(--muted)}
+.tree .on{color:var(--ink);font-weight:700;border-left-color:var(--accent);background:var(--tint1)}
+.tree .opt2{font-style:italic}
+.bar{height:22px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin:4px 0 6px}
+.bar span{display:block;height:100%;background:var(--ink);transition:width .2s}
+ul.items{margin:8px 0 0;padding-left:20px;font-size:20px}
+ul.items li.new{font-weight:600}
+ul.items li{color:var(--muted)}
+ul.items li.new{color:var(--ink)}
+
+/* run tab */
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 22px}
+@media (max-width:900px){.stages{grid-template-columns:1fr}}
+.stage{font-family:var(--cond);text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:22px;text-align:center;color:var(--ink);background:var(--tint1);border:2px solid var(--ink);border-radius:8px;padding:14px 6px;cursor:pointer}
+.stage:hover{background:var(--tint2)}
+.stage[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.stage.hit{border-color:var(--accent);border-width:3px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0 0 14px}
+.kv dt{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:20px;color:var(--muted);padding-top:3px}
+.kv dd{margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#status{margin:0 0 10px}
+.keys{margin:18px 0 0}
+@media (min-width:1600px){main{max-width:1640px;padding-top:20px}body{font-size:24px}.label,.small,.hint,.eyebrow,.size,.cinfo .size,.kv dt{font-size:24px}.btn,.toggle{font-size:22px}.chip{font-size:20px}.codebox,pre,.code,.tree div{font-size:21px}.lede{font-size:22px;margin-bottom:12px}h1{font-size:40px}.opt{font-size:22px}ul.items{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Skill</p>
+  <h1>Inside a skill</h1>
+  <p class="lede">A skill is a folder of instructions the agent loads when it needs them. Three views: when it fires, what loads and when, and what it does once it runs. Skill details vary a little by tool, so check yours.</p>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button class="tab" role="tab" id="t-trigger" aria-selected="true" aria-controls="view" data-tab="trigger" type="button">1 · When it fires</button>
+    <button class="tab" role="tab" id="t-load" aria-selected="false" aria-controls="view" data-tab="load" type="button">2 · What loads</button>
+    <button class="tab" role="tab" id="t-run" aria-selected="false" aria-controls="view" data-tab="run" type="button">3 · What it runs</button>
+  </div>
+
+  <p id="status" class="label" aria-live="polite"></p>
+  <div id="view" role="tabpanel"></div>
+  <p class="small keys"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch views. <kbd>Left</kbd> and <kbd>Right</kbd> or <kbd>Page Up</kbd> and <kbd>Page Down</kbd> step. <kbd>T</kbd> switches light and dark.</p>
+</main>
+
+<script>
+var DESC = "Audits a linear regression on tabular data: checks the conditions, unusual rows and NA codes, then writes a report. Use when asked to analyze, model or review a regression on a CSV.";
+
+var REQUESTS = [
+  { q:"Can you review the regression I ran on this CSV?", v:"yes", head:"Fires",
+    why:"It says review and regression and CSV, which are the words the description uses.",
+    fix:"" },
+  { q:"Analyze the relationship between price and area in ames.csv.", v:"yes", head:"Likely fires",
+    why:"It asks to analyze a relationship in a CSV, and the description says to use it when asked to analyze. The model may read that as a regression task even though the word regression is missing, so it is a likelier fire than a sure one.",
+    fix:"" },
+  { q:"Summarize this PDF for me.", v:"no", head:"Does not fire",
+    why:"Nothing in the request matches tabular data or a regression. Only the description stays in the window, at a cost of a few tokens every turn; the body never loads.",
+    fix:"" },
+  { q:"Fit a logistic model on this CSV and check the conditions.", v:"maybe", head:"Maybe",
+    why:"The description says linear regression. A logistic model is close but not the same, so the model may or may not decide the description fits, and the body may or may not load.",
+    fix:"Decide on purpose: widen the description to cover logistic models, or write a second skill. Do not leave it to chance." },
+  { q:"Audit this.", v:"maybe", head:"Probably not",
+    why:"The description already says audits, but the request names nothing to audit: no data, no model.",
+    fix:"Fix the request, not the description: say what to audit and in which file. If a CSV is already open in the conversation, the model may still connect them." },
+  { q:"Write a regression report for my manager from this CSV.", v:"yes", head:"Fires",
+    why:"A regression on a CSV, with a report as the output, matches both what the skill does and when to use it.",
+    fix:"" }
+];
+
+var LOAD = [
+  { name:"1. The session starts",
+    on:[0],
+    items:["Name and description of every installed skill"],
+    pct:12,
+    text:"Only the front matter is in the window: the name and the description of each skill. They sit there every turn, for every skill, so each description has to be short and specific. The body and the other files are not loaded yet." },
+  { name:"2. A request matches",
+    on:[0,1],
+    items:["Name and description of every installed skill","The full SKILL.md body"],
+    pct:30,
+    text:"The model decides the description fits, and the body of SKILL.md loads: the steps, the checks, the report format. This is the procedure you wrote down after doing the audit by hand." },
+  { name:"3. The body needs a detail",
+    on:[0,1,2],
+    items:["Name and description of every installed skill","The full SKILL.md body","One reference file, only the one it needs"],
+    pct:40,
+    text:"If the body points to a file, such as the list of NA codes, the agent reads it at that moment and no sooner. Files it never needs never enter the window. That is why a long reference does not add to the window on most runs." }
+];
+
+var RUN = [
+  { name:"Interview", who:"The skill, asking you",
+    reads:"Nothing yet. It asks first.",
+    does:"Asks what decision this serves, who will read it, and which columns matter.",
+    hands:"interview.md",
+    own:"Example answers: decide whether to price very large homes with the same per-square-foot rule. The reader is a manager, not a statistician. The columns are price, area and Sale.Condition.",
+    why:"Asking first keeps the other agents from guessing the audience." },
+  { name:"Analyst", who:"A sub-agent with Quarto",
+    reads:"interview.md and data/ames.csv",
+    does:"Fits the model, finds unusual rows, runs the checks.",
+    hands:"results/ (tables and numbers)",
+    own:"Cannot write the report. It only produces results you can rerun.",
+    why:"It gets its own window, so a long analysis does not crowd out the report." },
+  { name:"Writer", who:"A sub-agent that cannot run code",
+    reads:"results/ and interview.md",
+    does:"Turns the results into a report for the named reader.",
+    hands:"reports/REPORT.md",
+    own:"Cannot run code, so every number has to come from results/.",
+    why:"A writer that cannot compute cannot invent a number quietly." },
+  { name:"Reviewer", who:"A sub-agent that cannot edit",
+    reads:"results/, REPORT.md and your rubric in REVIEW.md",
+    does:"Checks every number against the results, checks that unusual rows are named, and lists problems.",
+    hands:"reports/review-list.md",
+    own:"Cannot edit anything. It only says what is wrong.",
+    why:"This is the step that keeps the dashboard honest. Its list goes back to the analyst or the writer to fix.", hit:true },
+  { name:"Dashboard", who:"One last agent",
+    reads:"results/ and the reviewed report",
+    does:"Builds one self-contained HTML file with filters and charts over the saved results.",
+    hands:"dashboard.html",
+    own:"No server needed. A decision maker opens the file and explores: filter, compare, drill down.",
+    why:"The reader explores the reviewed numbers, not raw output, and needs no software beyond a browser." }
+];
+
+var view = document.getElementById('view');
+var tab = 'trigger', pick = -1, lstep = 0, rstep = 0;
+var statusEl = document.getElementById('status');
+
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function note(text){ var n = el('div','note'); n.appendChild(el('p','',text)); return n; }
+
+function renderTrigger(){
+  view.textContent = '';
+  var wrap = el('div','two');
+  var left = el('div');
+  left.appendChild(el('p','label','The description the model reads'));
+  var d = el('div','code'); d.textContent = DESC; left.appendChild(d);
+  left.appendChild(el('p','label','Pick a request'));
+  var opts = el('div','opts');
+  REQUESTS.forEach(function(r, k){
+    var b = el('button','opt', r.q); b.type = 'button'; b.id = 'opt' + k; b.setAttribute('aria-pressed', k === pick ? 'true' : 'false');
+    b.addEventListener('click', function(){ pick = k; show(); });
+    opts.appendChild(b);
+  });
+  left.appendChild(opts);
+  statusEl.textContent = pick < 0 ? 'No request picked yet' : 'Request ' + (pick + 1) + ' of ' + REQUESTS.length;
+  var right = el('section','panel');
+  right.appendChild(el('p','label','What happens'));
+  if (pick < 0) {
+    right.appendChild(el('p','big','Read a request aloud. Fires or not? Then click it.'));
+  } else {
+    var r = REQUESTS[pick];
+    right.appendChild(el('span','verdict ' + (r.v === 'yes' ? 'yes' : r.v === 'maybe' ? 'maybe' : ''), r.head));
+    right.appendChild(el('p','big',r.why));
+    if (r.fix) right.appendChild(note(r.fix));
+  }
+  right.appendChild(el('p','small','The model decides from the meaning of the description. This is a worked example, not a keyword match, and a real tool may decide differently on a borderline request.'));
+  wrap.appendChild(left); wrap.appendChild(right); view.appendChild(wrap);
+}
+
+function renderLoad(){
+  view.textContent = '';
+  var s = LOAD[lstep];
+  var wrap = el('div','two');
+  var left = el('div');
+  left.appendChild(el('p','label','The skill folder (example layout)'));
+  var tree = el('div','tree');
+  var rows = [["skills/audit-regression-skill/",-1],["  SKILL.md: front matter (name, description)",0],["  SKILL.md: body (steps, checks, report format)",1],["  references/na-codes.md",2]];
+  rows.forEach(function(row){
+    var on = row[1] >= 0 && s.on.indexOf(row[1]) !== -1;
+    var d = el('div', on ? 'on' : '', row[0].replace(/ /g, '\u00a0'));
+    tree.appendChild(d);
+  });
+  left.appendChild(tree);
+  left.appendChild(el('p','small','Front matter is the few lines between --- marks at the top of SKILL.md.'));
+  left.appendChild(el('p','small','A skill can start with SKILL.md alone. A reference file such as na-codes.md is added later, when the body gets long; it is shown here so you can see when it loads.'));
+  var ctl = el('div'); ctl.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;margin-top:12px';
+  var bk = el('button','btn','Back'); bk.type = 'button'; if (lstep === 0) bk.setAttribute('aria-disabled','true');
+  var nx = el('button','btn primary','Next'); nx.type = 'button'; if (lstep === LOAD.length - 1) nx.setAttribute('aria-disabled','true');
+  bk.id = 'bk'; nx.id = 'nx';
+  bk.addEventListener('click', function(){ if (lstep > 0) { lstep--; show(); } });
+  nx.addEventListener('click', function(){ if (lstep < LOAD.length - 1) { lstep++; show(); } });
+  ctl.appendChild(bk); ctl.appendChild(nx); left.appendChild(ctl);
+
+  var right = el('section','panel');
+  statusEl.textContent = 'Step ' + (lstep + 1) + ' of ' + LOAD.length;
+  right.appendChild(el('h2','',s.name));
+  right.appendChild(el('p','big',s.text));
+  right.appendChild(note("Tools with built-in skills, such as Claude Code, do this for you. In our repo, AGENTS.md lists the skill's name and description and tells the agent to read SKILL.md when it matches: the same three steps, done by instructions."));
+  right.appendChild(el('p','label','In the window now'));
+  var bar = el('div','bar'); var f = el('span'); f.style.width = s.pct + '%'; bar.appendChild(f); right.appendChild(bar);
+  var ul = el('ul','items');
+  s.items.forEach(function(t, k){ ul.appendChild(el('li', k === s.items.length - 1 && lstep > 0 ? 'new' : '', t)); });
+  right.appendChild(ul);
+  right.appendChild(el('p','small','Bar length is illustrative.'));
+  wrap.appendChild(left); wrap.appendChild(right); view.appendChild(wrap);
+}
+
+function renderRun(){
+  view.textContent = '';
+  var stages = el('div','stages');
+  RUN.forEach(function(r, k){
+    var b = el('button','stage' + (r.hit ? ' hit' : ''), r.name); b.type = 'button';
+    b.setAttribute('aria-pressed', k === rstep ? 'true' : 'false');
+    b.id = 'stg' + k;
+    b.addEventListener('click', function(){ rstep = k; show(); });
+    stages.appendChild(b);
+  });
+  view.appendChild(stages);
+  var r = RUN[rstep];
+  var p = el('section','panel');
+  statusEl.textContent = 'Stage ' + (rstep + 1) + ' of ' + RUN.length + ' \u00b7 ' + r.who;
+  p.appendChild(el('h2','',r.name));
+  var dl = el('dl','kv');
+  [['Reads', r.reads],['Does', r.does],['Hands over', r.hands],['Limits', r.own]].forEach(function(x){
+    dl.appendChild(el('dt','',x[0])); dl.appendChild(el('dd','',x[1]));
+  });
+  p.appendChild(dl);
+  p.appendChild(note(r.why));
+  var ctl = el('div'); ctl.style.cssText = 'display:flex;gap:10px;margin-bottom:16px';
+  var bk = el('button','btn','Back'); bk.type = 'button'; if (rstep === 0) bk.setAttribute('aria-disabled','true');
+  var nx = el('button','btn primary','Next'); nx.type = 'button'; if (rstep === RUN.length - 1) nx.setAttribute('aria-disabled','true');
+  bk.id = 'bk'; nx.id = 'nx';
+  bk.addEventListener('click', function(){ if (rstep > 0) { rstep--; show(); } });
+  nx.addEventListener('click', function(){ if (rstep < RUN.length - 1) { rstep++; show(); } });
+  ctl.appendChild(bk); ctl.appendChild(nx); p.appendChild(ctl);
+  p.appendChild(el('p','small','The interview answers above are examples. Each agent works in its own window and passes a file to the next.'));
+  view.appendChild(p);
+}
+
+function show(){
+  var ae = document.activeElement, keep = ae && ae.id ? ae.id : '';
+  ['trigger','load','run'].forEach(function(t){ document.getElementById('t-' + t).setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+  if (tab === 'trigger') renderTrigger(); else if (tab === 'load') renderLoad(); else renderRun();
+  if (keep) {
+    var t = document.getElementById(keep);
+    if (t) t.focus();
+  }
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function(b){
+  b.addEventListener('click', function(){ tab = b.getAttribute('data-tab'); show(); });
+});
+document.addEventListener('keydown', function(e){
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  var order = ['trigger','load','run'];
+  if (e.key === '1' || e.key === '2' || e.key === '3'){ tab = order[+e.key - 1]; show(); return; }
+  if (e.key === 't' || e.key === 'T'){ var r = document.documentElement; r.style.colorScheme = r.style.colorScheme === 'dark' ? 'light' : 'dark'; return; }
+  var d = (e.key === 'ArrowRight' || e.key === 'PageDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'PageUp') ? -1 : 0;
+  if (!d) return;
+  if (tab === 'trigger') pick = Math.max(-1, Math.min(REQUESTS.length - 1, pick + d));
+  else if (tab === 'load') lstep = Math.max(0, Math.min(LOAD.length - 1, lstep + d));
+  else rstep = Math.max(0, Math.min(RUN.length - 1, rstep + d));
+  show(); e.preventDefault();
+});
+show();
+</script>
+</body>
+</html>

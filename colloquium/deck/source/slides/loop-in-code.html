@@ -1,0 +1,22 @@
+<section id="loop-in-code" class="paper">
+<p class="eyebrow">Agent</p>
+<h2>The loop, in six lines</h2>
+<div class="row mt">
+<div class="code w3"><p class="label">Pseudo-code</p>
+<p class="mono">env = project_folder</p>
+<p class="mono">tools = [quarto, shell, edit_file]</p>
+<p class="mono">system_prompt = read("AGENTS.md")</p>
+<p class="mono">while not stop_rule_met(env):</p>
+<p class="mono">&nbsp;&nbsp;&nbsp;&nbsp;action = llm(system_prompt, env.state)</p>
+<p class="mono">&nbsp;&nbsp;&nbsp;&nbsp;env.state = tools.run(action)</p></div>
+<div class="w2">
+<p class="label">In your repo</p>
+<p><span class="b">env</span> is the project folder.</p>
+<p class="mts"><span class="b">tools</span> are Quarto, the shell and file edits.</p>
+<p class="mts"><span class="b">system_prompt</span> is AGENTS.md.</p>
+<p class="mts"><span class="b">llm</span> is the model.</p>
+</div>
+</div>
+<p class="muted mt">The loop needs a stop rule, or it never ends.</p>
+<div class="foot"><span>Stage s2 · Agent</span><span>14 of 35</span></div>
+</section>

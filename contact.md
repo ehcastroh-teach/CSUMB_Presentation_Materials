@@ -4,7 +4,7 @@ I would rather you reach out than quietly get stuck. Any of these work, roughly 
 
 | Where | Link | Use it for |
 |---|---|---|
-| GitHub issues | [github.com/ehcastroh-teach](https://github.com/ehcastroh-teach) | Questions about this material, requests for more material, corrections. An issue is public, so it also helps the next person. |
+| GitHub issues | [This repository's Issues](https://github.com/ehcastroh-teach/CSUMB_Presentation_Materials/issues) | Questions about this material, requests for more material, corrections. An issue is public, so it also helps the next person. |
 | GitHub | [github.com/ehcastroh](https://github.com/ehcastroh) | Code and projects, including the teaching repos. |
 | Website | [ehcastroh.me](https://ehcastroh.me) | Everything in one place: writing, projects, what I am working on. |
 

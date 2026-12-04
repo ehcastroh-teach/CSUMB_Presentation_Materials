@@ -1,0 +1,29 @@
+<section id="watch-context" class="tint">
+<p class="eyebrow">Agent</p>
+<h2>Watch one question travel</h2>
+<p class="mts">The question: What is the average price of a four-bedroom home with two full bathrooms?</p>
+<div class="row mts">
+<div class="code sm"><p class="label">The context (simplified)</p>
+<p class="mono sm"># From AGENTS.md</p>
+<p class="mono sm">Goal: Answer questions about data/ames.csv</p>
+<p class="mono sm">Stop: Answered, with n and the filter shown</p>
+<p class="mono sm">Rules:</p>
+<p class="mono sm">- data/ is read-only.</p>
+<p class="mono sm">- Every number comes from code you ran.</p>
+<p class="mono sm">- Say how many homes a number is based on.</p>
+<p class="mono sm">- Show the filter you used.</p>
+<p class="mono sm" style="margin-top:16px"># Tools the harness offers</p>
+<p class="mono sm">run_r: run R code in the project folder</p></div>
+<div class="code sm"><p class="label">request.json</p>
+<p class="mono sm">{</p>
+<p class="mono sm">&nbsp;&nbsp;"system": "You are ames-analyst. Goal: ...",</p>
+<p class="mono sm">&nbsp;&nbsp;"tools": [ { "name": "run_r", ... } ],</p>
+<p class="mono sm">&nbsp;&nbsp;"messages": []</p>
+<p class="mono sm">}</p></div>
+</div>
+<div class="row mts" style="align-items:center">
+<p class="go"><a href="https://claude.ai/artifact/JDGB8L9uQc7FuvAD1NLjHf">Start the walkthrough</a></p>
+<p class="muted">Opens in a new tab on the first view. Press 2 for the walkthrough, then Next for five steps. Close the tab to come back here.</p>
+</div>
+<div class="foot"><span>Stage s2 · Agent</span><span>15 of 35</span></div>
+</section>

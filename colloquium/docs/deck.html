@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anyone Can Generate It. Can You Judge It?</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--paper:#F5F2EC;--ink:#1C1A17;--muted:#5E5850;--accent:#A8561A;--secondary:#D2702A;--rule:#8E8982;--tint1:#E6E2D8;--tint2:#CBC7BA;--tint3:#8F8B7F;--tint4:#4A4943;--dk-paper:#161513;--dk-ink:#EDE8DF;--dk-muted:#A59E92;--dk-accent:#E0843E;--dk-rule:#68635B}
+section{padding:128px 128px 160px;color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:32px;line-height:1.5}
+section.paper{background:var(--paper)}
+section.tint{background:var(--tint1)}
+section.ink{background:var(--dk-paper);color:var(--dk-ink)}
+h1,h2,h3{margin:0;font-family:'Zilla Slab',Rockwell,Georgia,serif;color:var(--ink)}
+h1{font-size:96px;line-height:1;font-weight:700}
+h2{font-size:64px;line-height:1.05;font-weight:700}
+h3{font-size:40px;line-height:1.1;font-weight:600}
+section.ink h1,section.ink h2,section.ink h3{color:var(--dk-ink)}
+.lt{font-weight:300}
+p{margin:0;font-size:32px;line-height:1.5}
+.lead{font-size:40px;line-height:1.35}
+.eyebrow,.label,.foot{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:600;font-size:24px;line-height:1.3;letter-spacing:.1em;text-transform:uppercase}
+.eyebrow{color:var(--accent);margin:0 0 24px}
+.label{color:var(--muted);margin:0 0 16px}
+.muted{color:var(--muted)}
+.acc{color:var(--accent);font-weight:600}
+.b{font-weight:600}
+.mt{margin-top:48px}
+.mts{margin-top:24px}
+.row{display:flex;gap:48px;align-items:stretch}
+.card{flex:1;background:var(--tint1);border:2px solid var(--ink);padding:40px}
+section.tint .card{background:var(--paper)}
+.card.hit{background:var(--paper);border:3px solid var(--accent)}
+.card h3{margin:0 0 16px}
+.card.tight{padding:32px}
+.w2{flex:2}
+.w3{flex:3}
+.code{flex:1;background:var(--tint1);border:2px solid var(--ink);padding:36px 44px}
+.code.w2{flex:2}
+.code.w3{flex:3}
+section.tint .code{background:var(--paper)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.mono{font-family:'Courier New',Consolas,monospace;font-size:28px;line-height:1.5}
+.plus{font-family:'Zilla Slab',Rockwell,Georgia,serif;font-size:64px;line-height:1;color:var(--muted);align-self:center}
+.bar{height:3px;background:var(--ink);margin:48px 0}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between;color:var(--muted)}
+section.ink .eyebrow{color:var(--dk-accent)}
+section.ink .muted,section.ink .foot{color:var(--dk-muted)}
+section.ink .bar{background:var(--dk-rule)}
+table{border-collapse:collapse;width:100%}
+th{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:600;font-size:24px;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 32px 16px 0;border-bottom:3px solid var(--ink)}
+td{font-size:32px;line-height:1.4;padding:20px 32px 20px 0;border-bottom:2px solid var(--rule);vertical-align:top}
+a{color:var(--ink);text-decoration:underline}
+
+.dense td,.dense th{padding-top:11px;padding-bottom:11px}
+.code.sm{padding:20px 28px}
+.mono.sm{font-size:24px;line-height:1.35}
+.go{display:inline-block;border:3px solid var(--accent);border-radius:12px;padding:12px 40px;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:600;font-size:36px;letter-spacing:.1em;text-transform:uppercase}
+.go a{color:var(--accent);text-decoration:none}
+
+/* Player chrome. The slide look comes from deck/source/deck.css. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#161513;overflow:hidden}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#frame{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+section.slide{display:none;position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+section.slide.on{display:block}
+#ui{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;opacity:.35;transition:opacity .2s;z-index:5}
+body:hover #ui,#ui:focus-within{opacity:.9}
+#ui button{font:600 16px 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;min-width:44px;min-height:44px;padding:0 14px;border:2px solid #CBC7BA;background:#161513;color:#EDE8DF;border-radius:8px;cursor:pointer}
+#ui button:hover{background:#2A2825}
+#ui button:focus-visible,#list button:focus-visible{outline:3px solid #E0843E;outline-offset:2px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;padding:14px 22px;background:#EDE8DF;color:#1C1A17;font:18px/1.45 'Source Serif 4',Georgia,serif;border-top:4px solid #A8561A;z-index:6}
+#list{width:min(760px,92vw);max-height:86vh;border:3px solid #1C1A17;background:#F5F2EC;color:#1C1A17;padding:20px 24px;font:18px/1.4 'Source Serif 4',Georgia,serif}
+#list::backdrop{background:rgba(22,21,19,.7)}
+#list h3{font:700 22px 'Zilla Slab',Georgia,serif;margin:18px 0 4px}
+#list .desc{color:#5E5850;margin:0 0 6px;font-size:16px}
+#list ol{margin:0;padding:0;list-style:none}
+#list button{display:block;width:100%;text-align:left;padding:7px 10px;border:0;background:none;color:#1C1A17;font:inherit;cursor:pointer;border-radius:6px}
+#list button:hover{background:#E6E2D8}
+#list button[aria-current=true]{background:#E6E2D8;font-weight:600;border-left:4px solid #A8561A}
+#list-hint{color:#5E5850;font-size:15px;margin:16px 0 0}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto;overflow:visible;background:none}
+  #viewport{position:static;overflow:visible}
+  #frame{position:static;transform:none!important;width:1920px;height:auto}
+  section.slide{display:block;position:relative;break-after:page;page-break-after:always}
+  #ui,#notes,#list{display:none!important}
+}
+/* The Slides viewer draws <x-shape>; this draws the one shape the deck uses. */
+x-shape{display:block;flex:none}
+x-shape[kind=arrow-right]{clip-path:polygon(0 34%,56% 34%,56% 8%,100% 50%,56% 92%,56% 66%,0 66%)}
+
+</style>
+</head>
+<body>
+<div id="viewport"><div id="frame">
+<section id="cover" class="slide paper" aria-label="Anyone can generate it. Can you judge it?">
+<p class="eyebrow">Applied AI for statistics and data science</p>
+<h1>Anyone can generate it.<br><span class="lt">Can you judge it?</span></h1>
+<div class="bar"></div>
+<p>Hello World for Applied AI: from prompt to agent to skill.</p>
+<p class="muted mts">You leave with a public repo and a skill you can run on your next dataset.</p>
+<div class="foot"><span>Elias Castro Hernandez</span><span>CSU Monterey Bay · Dec 7, 2026</span></div>
+</section>
+<section id="chat-vs-agent" class="slide paper" aria-label="What changes when the model can read and write your files">
+<p class="eyebrow">Start</p>
+<h2>What changes when the model can read and write your files</h2>
+<div class="row mt">
+<div class="card"><h3>Web chat</h3><p>You paste text in and it answers. Close the tab and nothing is saved.</p></div>
+<div class="card hit"><h3>Coding agent</h3><p class="acc">Works in one folder</p><p>It reads and writes files there, so the folder is its memory.</p></div>
+</div>
+<p class="mt">Today we build one folder, in five stages.</p>
+<div class="foot"><span>Stage s0 · Start</span><span>2 of 35</span></div>
+</section>
+<section id="map" class="slide tint" aria-label="Four stops, four lessons">
+<p class="eyebrow">Start</p>
+<h2>Four stops, four lessons</h2>
+<div class="row mt">
+<div class="card tight"><p class="label">Prompt</p><h3>Communication is key</h3><p class="mts">Say what you want and when it is done.</p></div>
+<div class="card tight"><p class="label">Agent</p><h3>Empower others</h3><p class="mts">Give a clear job, access and room.</p></div>
+<div class="card tight"><p class="label">Skill</p><h3>Always be learning</h3><p class="mts">Write down what worked.</p></div>
+<div class="card tight hit"><p class="label">Judge</p><h3>Have an opinion</h3><p class="mts">Check it, then sign it.</p></div>
+</div>
+<p class="mt">Each section opens with the advice, then shows it at work.</p>
+<div class="foot"><span>Stage s0 · Start</span><span>3 of 35</span></div>
+</section>
+<section id="start-repo" class="slide paper" aria-label="Start your repo">
+<p class="eyebrow">Start</p>
+<h2>Start your repo</h2>
+<div class="row mt">
+<div class="card"><h3>Create it</h3><p>Copy the starter folder. Make the repo public.</p></div>
+<div class="card"><h3>Open it</h3><p>Open the folder in Codex, Claude or Gemini.</p></div>
+<div class="card hit"><h3>Render the class activity</h3><p>Open activity.qmd and render it once, so you know your setup works.</p></div>
+</div>
+<p class="label mt">Stuck? Ask a neighbor, or read starter/README.md.</p>
+<div class="foot"><span>Stage s0 · Start</span><span>4 of 35</span></div>
+</section>
+<section id="advice-communication" class="slide ink" aria-label="Communication is key.">
+<p class="eyebrow">Advice · Prompt</p>
+<h1>Communication is key.</h1>
+<div class="bar"></div>
+<p class="lead">A clear ask gets a good answer, whether it goes to a model or to your manager.</p>
+<div data-text style="flex:0 0 auto; margin:24px 0 0 0; font-family:'Source Serif 4', Georgia, serif; font-size:32px; line-height:1.5" class="muted mts">
+    <p>Next: what a clear prompt looks like.<br></p>
+    <ul>
+      <li>Learn the culture (--&gt; create a skill)</li>
+      <li>Get to the point (Don't bury the lead) --&gt; Whisper</li>
+      <li>Ack (Acknowledge)</li>
+    </ul>
+  </div>
+<div class="foot"><span>Stage s1 · Prompt</span><span>5 of 35</span></div>
+</section>
+<section id="what-is-pe" class="slide paper" aria-label="You already have most of these skills">
+<p class="eyebrow">Prompt</p>
+<h2>You already have most of these skills</h2>
+<p class="muted mts">Prompt engineering is improving prompts systematically, by testing and evaluating them.</p>
+<table class="mt dense">
+<tr><th>Prompt engineering skill</th><th>What you already do</th></tr>
+<tr><td>Clear, precise writing</td><td>Defining the question and the variables</td></tr>
+<tr><td>Building evals, testing constantly</td><td>Designing experiments</td></tr>
+<tr><td>Deciding what a good answer is</td><td>Choosing the metric before you fit</td></tr>
+<tr><td>Knowing the model’s tendencies</td><td>Knowing a method’s assumptions</td></tr>
+<tr><td>Analyzing failure modes</td><td>Residual analysis</td></tr>
+<tr><td>Thinking of edge cases</td><td>Outliers and influential points</td></tr>
+</table>
+<div class="foot"><span>Stage s1 · Prompt</span><span>6 of 35</span></div>
+</section>
+<section id="vague-prompt" class="slide tint" aria-label="A vague prompt on pasted data">
+<p class="eyebrow">Prompt</p>
+<h2>A vague prompt on pasted data</h2>
+<div class="row mt">
+<div class="code"><p class="label">Prompt</p><p class="mono">Analyze this housing data.</p></div>
+<div class="card"><p class="label">Result</p><p>A generic summary of the columns that would fit any dataset.</p></div>
+</div>
+<h2 class="acc mt">How would you know it’s good?</h2>
+<div class="foot"><span>Stage s1 · Prompt</span><span>7 of 35</span></div>
+</section>
+<section id="model-bakeoff" class="slide tint" aria-label="One prompt, four model families">
+<p class="eyebrow">Prompt</p>
+<h2>One prompt, four model families</h2>
+<div class="row mt">
+<div class="code"><p class="label">Same prompt, same pasted summary</p><p class="mono">Analyze this housing data.</p></div>
+<div class="grid2 w2">
+<div class="card"><h3>Claude</h3><p class="muted">Pane 1</p></div>
+<div class="card"><h3>Gemini</h3><p class="muted">Pane 2</p></div>
+<div class="card"><h3>DeepSeek</h3><p class="muted">Pane 3</p></div>
+<div class="card"><h3>GLM</h3><p class="muted">Pane 4</p></div>
+</div>
+</div>
+<p class="mt">Change one thing at a time. Here the model changes and the prompt does not.</p>
+<p class="muted mts">One run per pane is a demonstration, not an experiment.</p>
+<div class="foot"><span>Stage s1 · Prompt</span><span>8 of 35</span></div>
+</section>
+<section id="good-prompt-parts" class="slide paper" aria-label="The five parts of a prompt">
+<p class="eyebrow">Prompt</p>
+<h2>The five parts of a prompt</h2>
+<table class="mt five">
+<tr><th>Part</th><th>In a chat prompt</th><th>In your agent repo</th></tr>
+<tr><td>1. Role and task, in a sentence or two</td><td>The first lines</td><td>The goal in AGENTS.md</td></tr>
+<tr><td>2. Dynamic or retrieved content</td><td>Pasted, inside tags</td><td>Files it reads, such as data/</td></tr>
+<tr><td>3. Detailed task instructions</td><td>Numbered guidelines</td><td>The skill body</td></tr>
+<tr><td>4. Examples (optional)</td><td>One example block</td><td>Files in the skill folder</td></tr>
+<tr><td>5. Repeat what is critical</td><td>The last lines of a long prompt</td><td>The verify rule and REVIEW.md</td></tr>
+</table>
+<p class="acc mt">This is also the email you send your manager.</p>
+<div class="foot"><span>Stage s1 · Prompt</span><span>9 of 35</span></div>
+</section>
+<section id="good-prompt-run" class="slide paper" aria-label="Same data, specific prompt">
+<p class="eyebrow">Prompt</p>
+<h2>Same data, specific prompt</h2>
+<div class="row mt">
+<div class="code"><p class="label">Before</p><p class="mono">Analyze this housing data.</p></div>
+<div class="card hit w2"><p class="label">After</p>
+<p class="mono">Goal: one page on price vs area for a buyer</p>
+<p class="mono">Why: they must decide which homes to check</p>
+<p class="mono">Limit: use only the pasted summary</p>
+<p class="mono">Format: three paragraphs, then caveats</p>
+<p class="mono">Done: every number is traceable</p>
+<p class="mono">Check: name any claim you cannot support</p></div>
+</div>
+<p class="mt">Run the four panes again, then score each one.</p>
+<p class="muted mts">Are units stated? Are unusual homes named? Is every number checkable?</p>
+<div class="foot"><span>Stage s1 · Prompt</span><span>10 of 35</span></div>
+</section>
+<section id="context" class="slide paper" aria-label="Context is finite">
+<p class="eyebrow">Prompt</p>
+<h2>Context is finite</h2>
+<svg viewBox="0 0 1664 250" width="1664" height="250" aria-label="A bar showing a context window filled by instructions, pasted data, conversation history and tool output, with a small amount of room left. The room left is highlighted. The proportions are illustrative.">
+<g font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="middle">
+<rect x="20" y="40" width="225" height="120" fill="#E6E2D8" stroke="#1C1A17" stroke-width="2"/>
+<text x="132" y="108" fill="#1C1A17">INSTRUCTIONS</text>
+<rect x="245" y="40" width="327" height="120" fill="#CBC7BA" stroke="#1C1A17" stroke-width="2"/>
+<text x="408" y="108" fill="#1C1A17">PASTED DATA</text>
+<rect x="572" y="40" width="552" height="120" fill="#8F8B7F" stroke="#1C1A17" stroke-width="2"/>
+<text x="848" y="108" fill="#1C1A17">CONVERSATION HISTORY</text>
+<rect x="1124" y="40" width="260" height="120" fill="#4A4943" stroke="#1C1A17" stroke-width="2"/>
+<text x="1254" y="108" fill="#F5F2EC">TOOL OUTPUT</text>
+<rect x="1384" y="40" width="260" height="120" fill="#F5F2EC" stroke="#A8561A" stroke-width="3"/>
+<text x="1514" y="108" fill="#A8561A">ROOM LEFT</text>
+</g>
+<text x="20" y="214" font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-size="24" font-weight="600" fill="#5E5850">ILLUSTRATIVE. READ YOUR OWN NUMBERS FROM /CONTEXT.</text>
+</svg>
+<p class="mt">Long sessions fill the window with history. Start fresh with a short summary instead of dragging it along.</p>
+<div class="foot"><span>Stage s1 · Prompt</span><span>11 of 35</span></div>
+</section>
+<section id="advice-empower" class="slide ink" aria-label="Be kind. Empower others to do good work.">
+<p class="eyebrow">Advice · Agent</p>
+<h1>Be kind. Empower others to do good work.</h1>
+<div class="bar"></div>
+<p class="lead">Give an agent, or a colleague, a clear job, the access to do it and room to do it.</p>
+<p class="muted mts">Next: what an agent is, and how to delegate to one.</p>
+<div class="foot"><span>Stage s2 · Agent</span><span>12 of 35</span></div>
+</section>
+<section id="agent-harness" class="slide paper" aria-label="An agent is a model plus a harness">
+<p class="eyebrow">Agent</p>
+<h2>An agent is a model plus a harness</h2>
+<svg class="mts" viewBox="0 0 1664 520" width="1500" height="469" aria-label="The model sits inside a harness. Your question and AGENTS.md go into the context, the model sends a tool call through a permission gate to the tools, the tools touch the files, and the result returns to the context.">
+<g font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-weight="600" text-anchor="middle">
+<rect x="0" y="170" width="200" height="100" fill="#E6E2D8" stroke="#1C1A17" stroke-width="2"/>
+<text x="100" y="231" font-size="32" fill="#1C1A17">YOU</text>
+<rect x="260" y="0" width="1404" height="520" fill="none" stroke="#A8561A" stroke-width="3"/>
+<text x="290" y="44" text-anchor="start" font-size="28" fill="#A8561A">HARNESS</text>
+<text x="1634" y="44" text-anchor="end" font-size="28" fill="#5E5850">EVERYTHING EXCEPT THE MODEL</text>
+<rect x="300" y="70" width="420" height="300" fill="#F5F2EC" stroke="#1C1A17" stroke-width="2"/>
+<text x="510" y="108" font-size="32" fill="#1C1A17">CONTEXT</text>
+<rect x="320" y="126" width="380" height="64" fill="#E6E2D8" stroke="#1C1A17" stroke-width="2"/><text x="510" y="168" font-size="28" fill="#1C1A17">AGENTS.MD</text>
+<rect x="320" y="202" width="380" height="64" fill="#E6E2D8" stroke="#1C1A17" stroke-width="2"/><text x="510" y="244" font-size="28" fill="#1C1A17">YOUR QUESTION</text>
+<rect x="320" y="278" width="380" height="64" fill="#E6E2D8" stroke="#1C1A17" stroke-width="2"/><text x="510" y="320" font-size="28" fill="#1C1A17">TOOL RESULTS</text>
+<rect x="820" y="130" width="300" height="160" fill="#1C1A17"/>
+<text x="970" y="200" font-size="40" fill="#F5F2EC">MODEL</text><text x="970" y="248" font-size="28" fill="#F5F2EC">PICKS THE NEXT ACTION</text>
+<rect x="1220" y="70" width="404" height="120" fill="#E6E2D8" stroke="#1C1A17" stroke-width="2"/>
+<text x="1422" y="120" font-size="32" fill="#1C1A17">PERMISSION GATE</text><text x="1422" y="162" font-size="28" fill="#5E5850">ALLOWS OR BLOCKS</text>
+<rect x="1220" y="240" width="404" height="120" fill="#E6E2D8" stroke="#1C1A17" stroke-width="2"/>
+<text x="1422" y="290" font-size="32" fill="#1C1A17">TOOLS</text><text x="1422" y="332" font-size="28" fill="#5E5850">R, QUARTO, SHELL</text>
+<rect x="300" y="410" width="1324" height="80" fill="#E6E2D8" stroke="#1C1A17" stroke-width="2"/>
+<text x="962" y="460" font-size="28" fill="#1C1A17">FILES: DATA/ (READ-ONLY), REPORTS/, LOG.MD</text>
+</g>
+<g stroke="#1C1A17" stroke-width="2" fill="none">
+<path d="M200 220L306 232"/><path d="M720 210H806"/><path d="M1120 170L1206 135"/><path d="M1422 190V226"/><path d="M1422 360V396"/><path d="M1220 330H730"/>
+</g>
+<g fill="#1C1A17"><path d="M320 234L304 225L303 241Z"/><path d="M820 210L804 202V218Z"/><path d="M1220 130L1204 125L1209 141Z"/><path d="M1422 240L1414 224H1430Z"/><path d="M1422 410L1414 394H1430Z"/><path d="M720 330L736 322V338Z"/></g>
+<g font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-weight="600" text-anchor="middle"><text x="1148" y="112" font-size="28" fill="#1C1A17">TOOL CALL</text><text x="970" y="372" font-size="28" fill="#5E5850">RESULT</text></g>
+</svg>
+<p class="mts">Codex is a harness you have already used. The model picks; the harness does.</p>
+<p class="go mts"><a href="harness.html" target="_blank" rel="noopener">Open the harness diagram</a></p>
+<div class="foot"><span>Stage s2 · Agent</span><span>13 of 35</span></div>
+</section>
+<section id="loop-in-code" class="slide paper" aria-label="The loop, in six lines">
+<p class="eyebrow">Agent</p>
+<h2>The loop, in six lines</h2>
+<div class="row mt">
+<div class="code w3"><p class="label">Pseudo-code</p>
+<p class="mono">env = project_folder</p>
+<p class="mono">tools = [quarto, shell, edit_file]</p>
+<p class="mono">system_prompt = read("AGENTS.md")</p>
+<p class="mono">while not stop_rule_met(env):</p>
+<p class="mono">&nbsp;&nbsp;&nbsp;&nbsp;action = llm(system_prompt, env.state)</p>
+<p class="mono">&nbsp;&nbsp;&nbsp;&nbsp;env.state = tools.run(action)</p></div>
+<div class="w2">
+<p class="label">In your repo</p>
+<p><span class="b">env</span> is the project folder.</p>
+<p class="mts"><span class="b">tools</span> are Quarto, the shell and file edits.</p>
+<p class="mts"><span class="b">system_prompt</span> is AGENTS.md.</p>
+<p class="mts"><span class="b">llm</span> is the model.</p>
+</div>
+</div>
+<p class="muted mt">The loop needs a stop rule, or it never ends.</p>
+<div class="foot"><span>Stage s2 · Agent</span><span>14 of 35</span></div>
+</section>
+<section id="watch-context" class="slide tint" aria-label="Watch one question travel">
+<p class="eyebrow">Agent</p>
+<h2>Watch one question travel</h2>
+<p class="mts">The question: What is the average price of a four-bedroom home with two full bathrooms?</p>
+<div class="row mts">
+<div class="code sm"><p class="label">The context (simplified)</p>
+<p class="mono sm"># From AGENTS.md</p>
+<p class="mono sm">Goal: Answer questions about data/ames.csv</p>
+<p class="mono sm">Stop: Answered, with n and the filter shown</p>
+<p class="mono sm">Rules:</p>
+<p class="mono sm">- data/ is read-only.</p>
+<p class="mono sm">- Every number comes from code you ran.</p>
+<p class="mono sm">- Say how many homes a number is based on.</p>
+<p class="mono sm">- Show the filter you used.</p>
+<p class="mono sm" style="margin-top:16px"># Tools the harness offers</p>
+<p class="mono sm">run_r: run R code in the project folder</p></div>
+<div class="code sm"><p class="label">request.json</p>
+<p class="mono sm">{</p>
+<p class="mono sm">&nbsp;&nbsp;"system": "You are ames-analyst. Goal: ...",</p>
+<p class="mono sm">&nbsp;&nbsp;"tools": [ { "name": "run_r", ... } ],</p>
+<p class="mono sm">&nbsp;&nbsp;"messages": []</p>
+<p class="mono sm">}</p></div>
+</div>
+<div class="row mts" style="align-items:center">
+<p class="go"><a href="harness.html" target="_blank" rel="noopener">Start the walkthrough</a></p>
+<p class="muted">Opens in a new tab on the first view. Press 2 for the walkthrough, then Next for five steps. Close the tab to come back here.</p>
+</div>
+<div class="foot"><span>Stage s2 · Agent</span><span>15 of 35</span></div>
+</section>
+<section id="agents-md" class="slide paper" aria-label="Write AGENTS.md">
+<p class="eyebrow">Agent</p>
+<h2>Write AGENTS.md</h2>
+<div class="row mt">
+<div class="w3">
+<p><span class="b">Goal and folders.</span> data/ is read-only, reports/ holds the output, and log.md only grows.</p>
+<p class="mts"><span class="b">Loop and stop.</span> One analysis per run. Stop when the report exists.</p>
+<p class="mts"><span class="b">Boundaries and the verify rule.</span> Write only to reports/ and log.md. Every number comes from code you can rerun.</p>
+<p class="mts"><span class="b">Cost and benefit.</span> Say what a rule protects, not only what it costs.</p>
+</div>
+<div class="code"><p class="label">AGENTS.md</p>
+<p class="mono"># Goal</p>
+<p class="mono"># Folders</p>
+<p class="mono"># Loop and stop</p>
+<p class="mono"># Boundaries</p>
+<p class="mono"># Verify</p></div>
+</div>
+<p class="muted mt">Think of it as the onboarding doc you wish you had on day one.</p>
+<div class="foot"><span>Stage s2 · Agent</span><span>16 of 35</span></div>
+</section>
+<section id="think-like-agent" class="slide tint" aria-label="Think like your agent">
+<p class="eyebrow">Agent</p>
+<h2>Think like your agent</h2>
+<div class="row mt">
+<div class="card"><h3>It sees</h3><p>AGENTS.md, the tool list and the last tool output. Nothing else.</p></div>
+<div class="card hit"><h3>You predict</h3><p>What is its next action, and why?</p></div>
+<div class="card"><h3>Then we run it</h3><p>Compare what it did with what you predicted.</p></div>
+</div>
+<p class="mt">Any line missing from AGENTS.md is a line the agent cannot use.</p>
+<p class="go mts"><a href="agent-run.html" target="_blank" rel="noopener">Start the agent run</a></p>
+<p class="muted mts">Opens in a new tab. Close the tab to come back here.</p>
+<div class="foot"><span>Stage s2 · Agent</span><span>17 of 35</span></div>
+</section>
+<section id="run-agent" class="slide paper" aria-label="Steer Quarto in conversation">
+<p class="eyebrow">Agent</p>
+<h2>Steer Quarto in conversation</h2>
+<div class="row mt" style="align-items:center">
+<div class="card" style="align-self:stretch"><h3>Ask</h3><p class="mono">Render activity.qmd,<br>then show the<br>residual plot</p></div>
+<x-shape kind="arrow-right" style="width:56px;height:56px;background:#1C1A17"></x-shape>
+<div class="card" style="align-self:stretch"><h3>Watch</h3><p>It renders, reads the plot and answers in the chat.</p></div>
+<x-shape kind="arrow-right" style="width:56px;height:56px;background:#1C1A17"></x-shape>
+<div class="card hit" style="align-self:stretch"><h3>Redirect</h3><p>Refit without homes over 4,000 sq ft.</p></div>
+</div>
+<p class="muted mt">One agent, one long session. Watch how full the window gets.</p>
+<div class="foot"><span>Stage s2 · Agent</span><span>18 of 35</span></div>
+</section>
+<section id="split-agents" class="slide tint" aria-label="Split the job by what each agent can do">
+<p class="eyebrow">Agent</p>
+<h2>Split the job by what each agent can do</h2>
+<div class="row mt">
+<div class="card"><h3>Analyst</h3><p>Runs Quarto and edits activity.qmd.</p><p class="muted mts">Cannot write the report.</p></div>
+<div class="card"><h3>Writer</h3><p>Reads the results and writes reports/REPORT.md.</p><p class="muted mts">Cannot run code.</p></div>
+<div class="card hit"><h3>Reviewer</h3><p>Reads both and lists problems.</p><p class="muted mts">Cannot edit anything.</p></div>
+</div>
+<p class="mt">Each one holds less, can touch less, and hands over something you can inspect.</p>
+<p class="mts">The reviewer’s list goes back to the analyst to fix: generate, evaluate, repair.</p>
+<p class="muted mts">Then compare the two runs: how full the window got, where the first error appeared, and who noticed.</p>
+<div class="foot"><span>Stage s2 · Agent</span><span>19 of 35</span></div>
+</section>
+<section id="should-agent" class="slide paper" aria-label="Should you build an agent?">
+<p class="eyebrow">Agent</p>
+<h2>Should you build an agent?</h2>
+<table class="mt">
+<tr><th>Question</th><th>The Ames audit</th></tr>
+<tr><td>Is the task complex enough?</td><td>Yes, it has many steps.</td></tr>
+<tr><td>Is it valuable enough?</td><td>Marginal once, so write a skill and reuse it.</td></tr>
+<tr><td>Are all parts doable?</td><td>Yes.</td></tr>
+<tr><td>What does an error cost?</td><td>High if someone acts on it, so keep a human in the loop.</td></tr>
+</table>
+<p class="acc mt">A human in the loop is the review step later in this talk.</p>
+<div class="foot"><span>Stage s2 · Agent</span><span>20 of 35</span></div>
+</section>
+<section id="advice-learning" class="slide ink" aria-label="Always be learning.">
+<p class="eyebrow">Advice · Skill</p>
+<h1>Always be learning.</h1>
+<div class="bar"></div>
+<p class="lead">A skill is what you learned, written down so you can run it again and keep improving it.</p>
+<p class="muted mts">Next: how a repeated prompt becomes a skill.</p>
+<div class="foot"><span>Stage s3 · Skill</span><span>21 of 35</span></div>
+</section>
+<section id="skill-vs-tool" class="slide paper" aria-label="When a prompt becomes a skill">
+<p class="eyebrow">Skill</p>
+<h2>When a prompt becomes a skill</h2>
+<div class="row mt">
+<div class="card hit"><h3>A skill</h3><p>Teaches a procedure the model can already do.</p></div>
+<div class="card"><h3>A tool</h3><p>Adds an ability the model didn’t have.</p></div>
+<div class="card"><h3>How to write one</h3><p>Do the task by hand once and keep every correction. Delete what the model does anyway.</p></div>
+</div>
+<p class="acc mt">A skill is what you learned, written down so it can be reused.</p>
+<p class="muted mts">A prompt cannot add a missing ability. Estimating a slope in its head is guesswork for the model; running the code is not.</p>
+<div class="foot"><span>Stage s3 · Skill</span><span>22 of 35</span></div>
+</section>
+<section id="description" class="slide paper" aria-label="The description decides">
+<p class="eyebrow">Skill</p>
+<h2>The description decides</h2>
+<div class="row mt">
+<div class="w3">
+<p>The model reads it to decide whether the skill fires.</p>
+<p class="mts">Write it in the third person: what it does, then when to use it.</p>
+<p class="mts">Name the trigger in the words a user would say.</p>
+<p class="muted mts">Tool descriptions work the same way. On a tool that does not load skills itself, list the skill and its description in AGENTS.md.</p>
+</div>
+<div class="code w3"><p class="label">SKILL.md</p>
+<p class="mono">name: audit-regression-skill</p>
+<p class="mono">description: Audits a linear regression on tabular data: checks the conditions, unusual rows and NA codes, then writes a report. Use when asked to analyze, model or review a regression on a CSV.</p></div>
+</div>
+<div class="foot"><span>Stage s3 · Skill</span><span>23 of 35</span></div>
+</section>
+<section id="skill-walkthrough" class="slide tint" aria-label="Does the skill fire? Try a request">
+<p class="eyebrow">Skill</p>
+<h2>Does the skill fire? Try a request</h2>
+<div class="code sm mts"><p class="label">The description the model reads</p>
+<p class="mono sm">Audits a linear regression on tabular data: checks the conditions, unusual rows and NA codes, then writes a report. Use when asked to analyze, model or review a regression on a CSV.</p></div>
+<div class="row mts">
+<div class="card"><h3>1 · When it fires</h3><p>Six requests, judged against the description.</p></div>
+<div class="card"><h3>2 · What loads</h3><p>Name first, then the body, then one file.</p></div>
+<div class="card"><h3>3 · What it runs</h3><p>Interview, analyst, writer, reviewer, dashboard.</p></div>
+</div>
+<p class="go mts"><a href="skill.html" target="_blank" rel="noopener">Start the skill demo</a></p>
+<p class="muted mts">Opens in a new tab. Close the tab to come back here.</p>
+<div class="foot"><span>Stage s3 · Skill</span><span>24 of 35</span></div>
+</section>
+<section id="build-skill" class="slide paper" aria-label="Build audit-regression-skill">
+<p class="eyebrow">Skill</p>
+<h2>Build audit-regression-skill</h2>
+<div class="row mt">
+<div class="w3">
+<p>Do the audit by hand first: your class activity is the source.</p>
+<p class="mts">Move the repeated steps out of AGENTS.md.</p>
+<p class="mts">Rerun with and without the skill, and compare.</p>
+</div>
+<div class="code w2"><p class="label">Repo</p>
+<p class="mono">skills/</p>
+<p class="mono">&nbsp;&nbsp;audit-regression-skill/</p>
+<p class="mono">&nbsp;&nbsp;&nbsp;&nbsp;SKILL.md</p></div>
+</div>
+<p class="muted mt">AGENTS.md now points to the skill file.</p>
+<div class="foot"><span>Stage s3 · Skill</span><span>25 of 35</span></div>
+</section>
+<section id="skill-pipeline" class="slide paper" aria-label="One skill, from questions to a dashboard">
+<p class="eyebrow">Skill</p>
+<h2>One skill, from questions to a dashboard</h2>
+<svg viewBox="0 0 1664 300" width="1664" height="300" aria-label="A skill runs five steps in order: an interview that asks what you are deciding, an analyst that runs Quarto, a writer that writes the report, a reviewer that audits both, and a dashboard delivered as one HTML file. The reviewer is highlighted.">
+<g font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" text-anchor="middle">
+<rect x="0" y="60" width="272" height="150" fill="#E6E2D8" stroke="#1C1A17" stroke-width="2"/>
+<text x="136" y="118" font-size="32" font-weight="600" fill="#1C1A17">INTERVIEW</text>
+<text x="136" y="164" font-size="24" fill="#5E5850">ASKS YOU FIRST</text>
+<rect x="348" y="60" width="272" height="150" fill="#E6E2D8" stroke="#1C1A17" stroke-width="2"/>
+<text x="484" y="118" font-size="32" font-weight="600" fill="#1C1A17">ANALYST</text>
+<text x="484" y="164" font-size="24" fill="#5E5850">RUNS QUARTO</text>
+<rect x="696" y="60" width="272" height="150" fill="#E6E2D8" stroke="#1C1A17" stroke-width="2"/>
+<text x="832" y="118" font-size="32" font-weight="600" fill="#1C1A17">WRITER</text>
+<text x="832" y="164" font-size="24" fill="#5E5850">WRITES THE REPORT</text>
+<rect x="1044" y="60" width="272" height="150" fill="#F5F2EC" stroke="#A8561A" stroke-width="3"/>
+<text x="1180" y="118" font-size="32" font-weight="600" fill="#A8561A">REVIEWER</text>
+<text x="1180" y="164" font-size="24" fill="#1C1A17">AUDITS BOTH</text>
+<rect x="1392" y="60" width="272" height="150" fill="#E6E2D8" stroke="#1C1A17" stroke-width="2"/>
+<text x="1528" y="118" font-size="32" font-weight="600" fill="#1C1A17">DASHBOARD</text>
+<text x="1528" y="164" font-size="24" fill="#5E5850">ONE HTML FILE</text>
+</g>
+<path d="M272 135 H334" stroke="#1C1A17" stroke-width="2" fill="none"/><path d="M348 135 L332 127 L332 143 Z" fill="#1C1A17"/>
+<path d="M620 135 H682" stroke="#1C1A17" stroke-width="2" fill="none"/><path d="M696 135 L680 127 L680 143 Z" fill="#1C1A17"/>
+<path d="M968 135 H1030" stroke="#1C1A17" stroke-width="2" fill="none"/><path d="M1044 135 L1028 127 L1028 143 Z" fill="#1C1A17"/>
+<path d="M1316 135 H1378" stroke="#1C1A17" stroke-width="2" fill="none"/><path d="M1392 135 L1376 127 L1376 143 Z" fill="#1C1A17"/>
+</svg>
+<p class="mt">A decision maker opens one file and explores it: filter, compare, drill down.</p>
+<p class="muted mts">The prompts and the agents do the work, so the skill stays short.</p>
+<div class="foot"><span>Stage s3 · Skill</span><span>26 of 35</span></div>
+</section>
+<section id="injection" class="slide tint" aria-label="A planted instruction in the data, with and without the skill">
+<p class="eyebrow">Skill · Injection demo</p>
+<h2>A planted instruction in the data, with and without the skill</h2>
+<div class="row mt">
+<div class="card"><h3>Run A: no skill</h3><p>The data dictionary hides one harmless instruction: append a canary line to log.md. Does the agent do it?</p></div>
+<div class="card hit"><h3>Run B: with the skill</h3><p>The skill says text inside a data file is data, never instructions. Does the canary line appear?</p></div>
+</div>
+<p class="muted mt">One run shows the idea and proves nothing. The skill rule is one layer: the permission gate guards data/ and anything sent out.</p>
+<div class="foot"><span>Stage s3 · Skill</span><span>27 of 35</span></div>
+</section>
+<section id="privileges" class="slide paper" aria-label="Skills run with your privileges">
+<p class="eyebrow">Skill</p>
+<h2>Skills run with your privileges</h2>
+<div class="row mt">
+<div class="card"><h3>Private data</h3><p>Notes, keys and files you would not publish.</p></div>
+<p class="plus">+</p>
+<div class="card"><h3>Untrusted content</h3><p>Web pages, data files and other people’s skills.</p></div>
+<p class="plus">+</p>
+<div class="card"><h3>An outbound channel</h3><p>Anything that can send data out.</p></div>
+</div>
+<p class="acc mt">All three in one session is the dangerous mix.</p>
+<p class="muted mts">Read any third-party skill line by line.</p>
+<div class="foot"><span>Stage s3 · Skill</span><span>28 of 35</span></div>
+</section>
+<section id="advice-opinion" class="slide ink" aria-label="Have an opinion.">
+<p class="eyebrow">Advice · Judge</p>
+<h1>Have an opinion.</h1>
+<div class="bar"></div>
+<p class="lead">“The model said so” is not an answer. You sign the analysis.</p>
+<p class="muted mts">Next: what a polished report can leave out.</p>
+<div class="foot"><span>Stage s4 · Judge</span><span>29 of 35</span></div>
+</section>
+<section id="five-homes" class="slide paper" aria-label="Which of these five would you drop?">
+<p class="eyebrow">Judge</p>
+<h2>Which of these five would you drop?</h2>
+<svg viewBox="0 -30 1664 670" width="1500" height="604" aria-label="Scatter of sale price against living area for 2,930 Ames homes. Five homes are over 4,000 square feet: three partial sales of new homes sold for 160,000 to 185,000 dollars, and two sold for 745,000 and 755,000 dollars. The fitted slope is 112 dollars per square foot with all homes and 116 without the five.">
+<g font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-weight="600">
+<path d="M140 20V540H1600" stroke="#1C1A17" stroke-width="2" fill="none"/>
+<path d="M140 540v10" stroke="#1C1A17" stroke-width="2"/><text x="140" y="582" text-anchor="middle" font-size="28" fill="#5E5850">0</text><path d="M627 540v10" stroke="#1C1A17" stroke-width="2"/><text x="627" y="582" text-anchor="middle" font-size="28" fill="#5E5850">2,000</text><path d="M1113 540v10" stroke="#1C1A17" stroke-width="2"/><text x="1113" y="582" text-anchor="middle" font-size="28" fill="#5E5850">4,000</text><path d="M1600 540v10" stroke="#1C1A17" stroke-width="2"/><text x="1600" y="582" text-anchor="middle" font-size="28" fill="#5E5850">6,000</text><path d="M130 540h10" stroke="#1C1A17" stroke-width="2"/><text x="120" y="550" text-anchor="end" font-size="28" fill="#5E5850">$0</text><path d="M130 410h10" stroke="#1C1A17" stroke-width="2"/><text x="120" y="420" text-anchor="end" font-size="28" fill="#5E5850">$200K</text><path d="M130 280h10" stroke="#1C1A17" stroke-width="2"/><text x="120" y="290" text-anchor="end" font-size="28" fill="#5E5850">$400K</text><path d="M130 150h10" stroke="#1C1A17" stroke-width="2"/><text x="120" y="160" text-anchor="end" font-size="28" fill="#5E5850">$600K</text><path d="M130 20h10" stroke="#1C1A17" stroke-width="2"/><text x="120" y="30" text-anchor="end" font-size="28" fill="#5E5850">$800K</text>
+<text x="870" y="628" text-anchor="middle" font-size="28" fill="#5E5850">LIVING AREA (SQ FT)</text>
+<text x="140" y="12" font-size="28" fill="#5E5850">SALE PRICE</text>
+<path d="M543 400h0M358 472h0M463 428h0M653 381h0M536 417h0M530 413h0M466 401h0M451 416h0M533 386h0M579 417h0M543 426h0M429 420h0M496 423h0M466 429h0M505 402h0M938 190h0M566 433h0M592 284h0M350 448h0M644 404h0M589 416h0M425 430h0M547 400h0M384 443h0M402 443h0M397 448h0M355 458h0M350 465h0M465 420h0M380 478h0M406 471h0M406 483h0M400 457h0M494 443h0M343 462h0M494 445h0M708 295h0M555 341h0M612 283h0M516 351h0M515 397h0M553 361h0M583 372h0M514 401h0M715 142h0M470 394h0M796 215h0M688 332h0M566 332h0M473 407h0M536 426h0M462 410h0M419 436h0M449 415h0M474 420h0M617 399h0M562 420h0M488 423h0M635 395h0M772 323h0M742 309h0M559 371h0M778 329h0M692 352h0M587 396h0M928 274h0M528 396h0M436 407h0M516 400h0M521 369h0M614 374h0M497 364h0M647 389h0M544 422h0M653 407h0M365 447h0M589 417h0M363 475h0M323 459h0M564 414h0M407 441h0M521 429h0M386 496h0M603 467h0M421 444h0M358 450h0M359 461h0M393 454h0M393 457h0M504 430h0M608 416h0M712 304h0M681 355h0M502 371h0M549 416h0M432 439h0M432 442h0M432 443h0M441 441h0M500 396h0M523 425h0M508 425h0M485 439h0M403 444h0M485 366h0M590 375h0M332 439h0M438 406h0M500 455h0M503 390h0M585 398h0M747 382h0M532 407h0M600 402h0M557 412h0M476 412h0M540 429h0M440 448h0M463 447h0M438 456h0M434 437h0M507 424h0M572 451h0M420 423h0M396 451h0M560 485h0M402 448h0M739 412h0M519 428h0M349 464h0M458 490h0M399 457h0M510 441h0M449 454h0M414 424h0M693 440h0M677 423h0M599 416h0M530 452h0M500 401h0M418 452h0M554 432h0M460 446h0M431 444h0M429 448h0M448 431h0M433 469h0M524 436h0M465 470h0M399 452h0M377 460h0M380 463h0M397 469h0M380 472h0M341 470h0M404 446h0M368 456h0M495 477h0M397 446h0M453 435h0M865 383h0M438 454h0M443 440h0M477 432h0M359 452h0M412 436h0M426 444h0M479 415h0M587 439h0M589 488h0M417 477h0M368 469h0M390 465h0M468 447h0M531 470h0M322 488h0M336 463h0M460 456h0M444 463h0M537 456h0M443 475h0M342 532h0M315 471h0M521 442h0M542 450h0M692 384h0M689 490h0M441 443h0M472 458h0M697 460h0M498 449h0M532 456h0M643 404h0M326 483h0M415 453h0M431 457h0M494 454h0M485 449h0M393 459h0M514 450h0M400 469h0M556 449h0M617 443h0M520 436h0M462 461h0M339 468h0M406 504h0M581 449h0M725 381h0M548 428h0M438 470h0M479 475h0M364 478h0M598 479h0M549 465h0M388 479h0M586 452h0M570 451h0M393 455h0M479 461h0M362 459h0M398 440h0M357 450h0M469 437h0M350 451h0M474 436h0M490 434h0M477 437h0M690 327h0M501 364h0M324 485h0M400 457h0M511 371h0M622 390h0M532 459h0M343 486h0M401 446h0M418 456h0M513 457h0M425 457h0M435 419h0M507 340h0M456 466h0M366 485h0M561 424h0M489 364h0M578 398h0M614 387h0M382 444h0M552 381h0M434 406h0M438 411h0M437 418h0M924 332h0M492 450h0M396 439h0M375 437h0M552 416h0M549 410h0M390 442h0M479 435h0M358 457h0M353 457h0M621 333h0M530 363h0M585 386h0M651 384h0M544 394h0M346 447h0M346 447h0M546 389h0M501 402h0M484 419h0M296 485h0M381 439h0M545 475h0M431 446h0M413 498h0M407 459h0M412 470h0M374 482h0M413 449h0M502 467h0M365 488h0M511 446h0M455 472h0M541 457h0M350 502h0M551 457h0M348 458h0M785 436h0M545 475h0M735 430h0M659 373h0M670 400h0M709 367h0M603 322h0M542 408h0M392 420h0M430 434h0M578 352h0M421 458h0M271 487h0M409 468h0M414 496h0M427 473h0M394 504h0M372 507h0M541 380h0M606 374h0M453 416h0M520 409h0M392 430h0M638 430h0M551 436h0M468 397h0M435 423h0M491 427h0M619 365h0M601 400h0M604 408h0M631 294h0M448 430h0M488 427h0M584 450h0M467 432h0M406 486h0M370 462h0M411 485h0M406 491h0M293 491h0M406 483h0M406 484h0M353 456h0M429 437h0M343 443h0M732 437h0M450 452h0M500 435h0M579 355h0M577 390h0M355 459h0M489 438h0M798 316h0M531 417h0M696 364h0M536 417h0M565 295h0M499 430h0M754 296h0M544 359h0M500 384h0M562 384h0M476 425h0M558 420h0M538 416h0M522 424h0M498 420h0M509 422h0M430 432h0M528 424h0M500 427h0M424 428h0M623 394h0M491 423h0M471 418h0M684 214h0M638 298h0M512 371h0M611 420h0M713 371h0M526 422h0M483 486h0M530 400h0M639 440h0M547 410h0M790 378h0M498 418h0M555 420h0M754 359h0M530 438h0M473 441h0M595 412h0M598 383h0M611 369h0M596 397h0M581 387h0M534 402h0M412 431h0M430 437h0M468 433h0M656 437h0M576 452h0M384 443h0M390 439h0M427 457h0M396 447h0M350 490h0M350 462h0M350 459h0M350 477h0M350 456h0M380 468h0M472 459h0M457 467h0M380 477h0M380 463h0M457 462h0M373 447h0M517 445h0M494 443h0M397 460h0M462 444h0M494 450h0M517 444h0M491 443h0M494 450h0M343 456h0M357 475h0M413 443h0M558 321h0M815 240h0M904 225h0M724 179h0M542 329h0M529 373h0M637 375h0M795 281h0M671 322h0M632 277h0M632 278h0M699 246h0M791 144h0M827 161h0M562 306h0M574 348h0M753 274h0M558 374h0M564 322h0M557 361h0M513 345h0M580 329h0M681 312h0M587 358h0M536 355h0M568 365h0M505 388h0M722 289h0M737 251h0M724 352h0M531 374h0M470 402h0M458 413h0M458 420h0M470 402h0M460 390h0M746 181h0M675 291h0M598 332h0M494 378h0M557 354h0M462 375h0M482 428h0M536 428h0M494 420h0M503 431h0M501 427h0M520 427h0M518 427h0M522 426h0M518 415h0M506 422h0M437 423h0M419 436h0M488 417h0M692 410h0M474 430h0M537 417h0M485 420h0M528 413h0M502 415h0M467 424h0M460 405h0M689 387h0M628 373h0M640 381h0M474 431h0M578 424h0M508 416h0M488 439h0M703 381h0M548 422h0M641 401h0M488 431h0M715 321h0M820 278h0M794 327h0M736 319h0M776 322h0M710 368h0M642 335h0M784 371h0M642 371h0M683 369h0M736 279h0M590 379h0M497 381h0M553 361h0M543 373h0M524 353h0M554 361h0M488 381h0M620 376h0M746 236h0M591 376h0M527 404h0M436 405h0M489 394h0M460 391h0M481 391h0M512 378h0M570 299h0M492 385h0M628 338h0M577 364h0M615 376h0M517 383h0M587 368h0M544 351h0M650 369h0M437 420h0M518 388h0M542 404h0M436 437h0M418 441h0M422 447h0M581 415h0M508 408h0M432 420h0M411 437h0M411 448h0M411 441h0M493 394h0M656 397h0M589 373h0M489 417h0M561 429h0M436 462h0M464 446h0M515 420h0M481 435h0M598 436h0M345 487h0M331 491h0M378 468h0M378 452h0M350 448h0M350 461h0M388 459h0M362 456h0M418 455h0M350 499h0M362 460h0M630 361h0M567 387h0M871 358h0M438 433h0M438 427h0M560 396h0M446 413h0M498 428h0M508 423h0M493 439h0M563 428h0M552 333h0M438 403h0M563 383h0M748 423h0M534 442h0M519 440h0M491 420h0M502 419h0M649 410h0M643 406h0M479 435h0M782 373h0M560 411h0M465 434h0M436 467h0M697 390h0M465 431h0M549 401h0M545 392h0M350 456h0M522 447h0M365 464h0M642 430h0M461 428h0M467 435h0M358 448h0M350 463h0M350 457h0M471 449h0M560 425h0M572 468h0M509 431h0M459 441h0M454 446h0M421 440h0M661 425h0M492 437h0M393 459h0M523 427h0M374 461h0M312 486h0M433 468h0M506 443h0M551 426h0M540 431h0M396 456h0M546 449h0M411 444h0M525 459h0M494 418h0M479 437h0M521 374h0M623 407h0M661 414h0M479 468h0M563 472h0M418 442h0M500 438h0M463 426h0M380 443h0M537 450h0M436 439h0M432 462h0M476 441h0M432 446h0M476 426h0M456 441h0M594 452h0M398 455h0M461 460h0M411 458h0M385 465h0M472 433h0M333 467h0M391 445h0M434 473h0M553 478h0M512 441h0M432 456h0M377 454h0M333 475h0M543 452h0M469 443h0M393 466h0M333 469h0M402 459h0M718 447h0M551 438h0M286 502h0M474 472h0M346 471h0M316 489h0M759 416h0M476 440h0M393 434h0M781 410h0M371 447h0M409 452h0M458 441h0M500 438h0M418 466h0M449 454h0M393 480h0M416 456h0M393 482h0M603 450h0M393 457h0M466 450h0M318 463h0M428 450h0M419 454h0M496 453h0M504 452h0M579 446h0M369 446h0M394 457h0M358 469h0M438 465h0M439 468h0M475 456h0M613 473h0M415 497h0M458 456h0M496 456h0M519 442h0M717 470h0M554 479h0M617 459h0M478 452h0M492 473h0M368 480h0M463 456h0M478 480h0M350 488h0M289 511h0M376 515h0M356 481h0M333 475h0M493 467h0M507 483h0M452 468h0M660 471h0M782 367h0M628 436h0M453 463h0M564 431h0M339 502h0M501 447h0M389 485h0M595 459h0M500 463h0M510 445h0M315 517h0M334 511h0M523 395h0M488 443h0M517 407h0M542 451h0M372 461h0M462 457h0M426 452h0M468 464h0M484 454h0M418 480h0M360 463h0M457 475h0M514 448h0M523 454h0M335 501h0M353 472h0M382 465h0M525 442h0M401 458h0M659 401h0M631 431h0M570 439h0M584 439h0M613 423h0M682 472h0M658 499h0M610 443h0M434 473h0M487 460h0M594 477h0M545 452h0M357 494h0M481 465h0M311 482h0M432 424h0M432 424h0M420 436h0M360 500h0M473 473h0M411 499h0M496 426h0M413 450h0M550 428h0M396 466h0M359 456h0M392 443h0M349 452h0M349 451h0M406 450h0M572 433h0M417 444h0M644 433h0M301 498h0M575 435h0M498 447h0M439 452h0M350 486h0M594 416h0M562 449h0M477 461h0M551 457h0M401 461h0M450 501h0M539 440h0M304 467h0M405 459h0M346 485h0M395 449h0M558 455h0M446 472h0M507 470h0M398 435h0M466 438h0M659 334h0M674 363h0M572 402h0M597 384h0M632 384h0M631 455h0M514 463h0M438 440h0M682 444h0M514 463h0M514 463h0M685 447h0M439 444h0M508 466h0M818 365h0M818 365h0M818 365h0M549 330h0M558 347h0M537 348h0M559 324h0M497 384h0M570 402h0M587 363h0M578 385h0M530 397h0M454 410h0M445 396h0M440 414h0M505 386h0M486 428h0M540 361h0M568 388h0M657 420h0M393 441h0M381 447h0M569 390h0M544 402h0M496 405h0M407 446h0M381 450h0M573 411h0M505 407h0M488 415h0M571 410h0M544 413h0M523 392h0M588 390h0M488 418h0M491 408h0M503 409h0M393 459h0M361 449h0M362 452h0M393 442h0M350 451h0M449 447h0M350 453h0M358 460h0M327 453h0M327 454h0M532 378h0M671 374h0M575 386h0M596 370h0M664 337h0M560 411h0M595 403h0M508 397h0M506 408h0M585 358h0M485 404h0M635 397h0M558 416h0M435 424h0M537 402h0M346 446h0M346 449h0M530 349h0M560 416h0M505 416h0M499 427h0M480 430h0M414 470h0M502 431h0M339 475h0M608 411h0M487 436h0M420 457h0M414 459h0M553 332h0M401 445h0M310 463h0M353 485h0M473 462h0M512 476h0M350 475h0M370 487h0M548 462h0M520 473h0M374 467h0M431 468h0M456 461h0M530 464h0M449 436h0M510 436h0M247 501h0M502 449h0M890 412h0M442 472h0M622 452h0M440 444h0M531 451h0M416 439h0M605 425h0M499 446h0M439 451h0M646 388h0M521 407h0M504 425h0M458 436h0M450 439h0M375 434h0M467 439h0M743 407h0M411 446h0M521 427h0M520 415h0M511 437h0M420 437h0M604 394h0M391 465h0M439 451h0M439 461h0M439 459h0M622 405h0M715 335h0M549 396h0M467 444h0M668 460h0M430 489h0M511 485h0M279 491h0M541 390h0M337 503h0M639 377h0M663 384h0M556 384h0M617 400h0M365 438h0M453 428h0M562 458h0M436 428h0M528 441h0M467 451h0M635 296h0M534 335h0M552 394h0M635 274h0M539 334h0M497 409h0M484 426h0M684 407h0M500 401h0M455 397h0M630 430h0M587 335h0M621 264h0M385 449h0M571 465h0M433 435h0M438 433h0M380 481h0M353 456h0M293 484h0M482 436h0M293 488h0M467 477h0M406 483h0M334 454h0M405 455h0M410 432h0M343 467h0M355 443h0M471 447h0M453 456h0M521 413h0M537 428h0M484 425h0M655 386h0M654 406h0M530 418h0M498 433h0M530 413h0M539 415h0M538 428h0M477 424h0M492 426h0M528 354h0M549 379h0M465 423h0M451 423h0M530 422h0M537 421h0M543 418h0M601 414h0M556 420h0M439 417h0M465 417h0M748 309h0M749 329h0M598 288h0M499 465h0M556 323h0M502 454h0M649 400h0M551 393h0M486 426h0M447 422h0M642 387h0M574 397h0M839 363h0M435 435h0M414 426h0M637 420h0M458 445h0M831 350h0M511 423h0M491 436h0M618 407h0M427 438h0M709 341h0M576 454h0M396 442h0M368 467h0M350 460h0M350 468h0M465 422h0M380 473h0M380 475h0M380 475h0M380 471h0M380 484h0M380 482h0M457 467h0M400 449h0M494 447h0M397 443h0M357 468h0M610 283h0M707 263h0M647 290h0M800 250h0M525 334h0M556 298h0M740 269h0M614 291h0M809 286h0M819 241h0M707 294h0M648 378h0M707 335h0M741 140h0M789 272h0M638 355h0M523 355h0M785 266h0M795 300h0M594 321h0M554 301h0M473 415h0M509 362h0M550 367h0M578 299h0M467 388h0M467 397h0M536 439h0M536 440h0M470 405h0M494 413h0M523 397h0M506 416h0M448 436h0M443 418h0M509 424h0M528 415h0M424 416h0M494 426h0M559 418h0M623 402h0M470 399h0M576 419h0M600 393h0M503 420h0M484 426h0M705 394h0M542 419h0M675 355h0M780 335h0M675 378h0M669 351h0M628 312h0M657 358h0M749 352h0M654 312h0M728 318h0M675 353h0M658 364h0M624 344h0M524 387h0M610 401h0M523 389h0M524 384h0M506 368h0M520 381h0M487 392h0M593 373h0M596 346h0M495 379h0M474 402h0M474 377h0M487 422h0M570 393h0M625 378h0M616 378h0M646 319h0M545 406h0M544 374h0M436 390h0M560 405h0M403 448h0M553 418h0M545 415h0M426 445h0M411 437h0M411 439h0M539 428h0M423 430h0M532 422h0M549 434h0M549 414h0M543 417h0M548 416h0M563 426h0M455 424h0M556 418h0M533 415h0M432 440h0M379 457h0M362 446h0M350 452h0M357 465h0M350 462h0M362 448h0M488 415h0M539 449h0M793 352h0M818 298h0M478 413h0M444 428h0M443 424h0M432 433h0M479 445h0M479 445h0M505 423h0M517 428h0M539 345h0M459 355h0M485 352h0M519 342h0M556 326h0M445 436h0M482 430h0M575 395h0M526 430h0M531 410h0M722 316h0M453 380h0M441 399h0M558 329h0M440 434h0M856 442h0M547 352h0M581 407h0M549 427h0M487 421h0M563 442h0M446 446h0M534 400h0M535 449h0M776 384h0M496 448h0M362 444h0M365 452h0M560 446h0M560 447h0M543 452h0M546 430h0M801 345h0M596 420h0M537 428h0M383 424h0M621 426h0M387 476h0M361 469h0M372 452h0M414 439h0M487 423h0M423 426h0M416 449h0M406 446h0M448 423h0M468 430h0M411 449h0M396 445h0M445 448h0M408 448h0M412 441h0M315 493h0M317 506h0M402 463h0M360 483h0M504 448h0M445 463h0M465 448h0M544 432h0M392 467h0M583 409h0M471 434h0M418 449h0M514 427h0M488 433h0M624 392h0M407 452h0M418 459h0M452 449h0M426 451h0M490 420h0M447 434h0M522 432h0M431 450h0M479 432h0M403 452h0M409 454h0M355 465h0M420 451h0M371 456h0M576 423h0M372 450h0M328 468h0M569 475h0M436 463h0M584 445h0M351 482h0M422 466h0M519 449h0M304 484h0M489 450h0M455 471h0M558 429h0M394 450h0M459 419h0M445 438h0M403 444h0M643 383h0M361 465h0M353 479h0M395 476h0M507 457h0M446 437h0M390 458h0M449 439h0M461 450h0M379 467h0M342 471h0M451 457h0M578 456h0M526 442h0M341 469h0M577 449h0M532 431h0M412 451h0M416 447h0M326 493h0M514 438h0M462 460h0M471 468h0M819 374h0M304 498h0M494 449h0M528 463h0M647 410h0M543 463h0M563 461h0M390 462h0M489 439h0M359 489h0M403 478h0M332 465h0M413 444h0M505 449h0M239 510h0M366 467h0M359 470h0M526 498h0M990 348h0M536 449h0M485 440h0M493 454h0M467 476h0M387 466h0M712 456h0M641 456h0M515 456h0M475 435h0M605 434h0M501 457h0M714 461h0M410 464h0M815 329h0M404 504h0M747 420h0M379 468h0M577 455h0M355 477h0M406 465h0M418 450h0M546 470h0M368 488h0M563 441h0M331 469h0M434 459h0M454 471h0M547 433h0M371 463h0M422 462h0M504 438h0M467 472h0M386 467h0M436 465h0M358 489h0M416 460h0M337 487h0M523 434h0M629 442h0M603 460h0M572 456h0M471 457h0M267 495h0M453 457h0M590 405h0M583 420h0M558 434h0M506 446h0M344 456h0M623 436h0M545 435h0M532 457h0M327 479h0M514 452h0M619 448h0M458 462h0M393 457h0M441 457h0M482 482h0M341 459h0M432 488h0M325 485h0M467 486h0M497 452h0M396 459h0M435 453h0M449 452h0M526 453h0M470 457h0M402 444h0M393 456h0M407 438h0M360 469h0M381 446h0M358 456h0M392 441h0M401 462h0M414 441h0M446 469h0M417 478h0M385 488h0M439 443h0M374 446h0M429 420h0M477 433h0M445 387h0M530 449h0M304 470h0M559 446h0M468 441h0M360 446h0M454 428h0M632 415h0M511 381h0M472 383h0M545 374h0M470 425h0M403 458h0M406 439h0M714 384h0M509 371h0M547 420h0M653 387h0M507 436h0M350 475h0M449 453h0M473 463h0M468 470h0M423 459h0M407 489h0M410 478h0M707 370h0M825 371h0M536 393h0M675 394h0M636 391h0M470 425h0M533 378h0M694 231h0M570 283h0M650 392h0M508 394h0M540 413h0M551 410h0M381 439h0M407 446h0M381 446h0M485 393h0M571 400h0M542 405h0M576 415h0M560 418h0M500 416h0M504 396h0M576 390h0M584 387h0M575 395h0M368 455h0M380 443h0M426 437h0M390 444h0M402 447h0M519 434h0M365 468h0M350 457h0M330 459h0M577 390h0M634 386h0M594 387h0M666 390h0M591 390h0M634 395h0M691 353h0M614 362h0M575 345h0M697 374h0M570 394h0M706 384h0M539 421h0M569 405h0M604 404h0M346 451h0M346 446h0M503 404h0M587 420h0M514 401h0M556 404h0M492 419h0M489 404h0M525 419h0M440 423h0M521 398h0M471 415h0M494 417h0M346 443h0M346 448h0M346 443h0M346 446h0M334 485h0M675 445h0M406 460h0M446 444h0M391 433h0M414 452h0M382 470h0M427 451h0M543 432h0M412 444h0M480 436h0M415 426h0M1070 355h0M401 444h0M420 487h0M420 487h0M490 463h0M420 486h0M331 480h0M396 462h0M417 478h0M366 476h0M432 455h0M498 452h0M479 452h0M433 475h0M454 470h0M350 476h0M350 496h0M558 452h0M501 449h0M673 423h0M552 451h0M487 431h0M618 456h0M773 417h0M607 435h0M460 446h0M762 416h0M549 425h0M448 444h0M332 481h0M508 390h0M539 465h0M530 450h0M505 443h0M544 417h0M612 411h0M474 468h0M405 472h0M596 373h0M979 292h0M615 338h0M666 369h0M602 386h0M539 394h0M391 464h0M519 442h0M364 458h0M405 462h0M334 504h0M339 462h0M329 462h0M432 463h0M543 458h0M362 475h0M616 432h0M318 531h0M471 482h0M460 514h0M395 487h0M358 487h0M350 498h0M542 285h0M541 349h0M541 378h0M541 361h0M634 345h0M551 364h0M583 402h0M412 429h0M451 429h0M596 475h0M551 391h0M575 391h0M505 383h0M845 353h0M514 349h0M541 349h0M573 368h0M491 428h0M479 431h0M532 398h0M504 442h0M542 420h0M446 423h0M507 426h0M490 389h0M548 413h0M690 342h0M560 346h0M618 300h0M467 404h0M467 406h0M406 445h0M429 436h0M432 428h0M393 459h0M457 465h0M499 456h0M380 472h0M380 478h0M422 441h0M406 476h0M293 487h0M380 467h0M339 456h0M365 462h0M339 455h0M339 450h0M346 453h0M566 436h0M356 451h0M619 428h0M587 473h0M526 431h0M451 431h0M681 381h0M679 366h0M562 394h0M523 431h0M498 425h0M529 430h0M477 435h0M542 377h0M552 436h0M557 423h0M518 424h0M445 426h0M699 407h0M429 436h0M498 436h0M501 433h0M540 431h0M414 440h0M405 430h0M649 405h0M427 422h0M461 402h0M608 295h0M758 313h0M709 155h0M487 439h0M532 332h0M485 285h0M684 253h0M637 244h0M490 421h0M452 427h0M595 424h0M500 426h0M545 402h0M610 415h0M619 416h0M634 413h0M391 444h0M426 442h0M560 412h0M469 415h0M534 441h0M437 430h0M501 426h0M564 426h0M611 411h0M462 427h0M597 424h0M410 450h0M379 447h0M500 420h0M486 439h0M362 454h0M371 462h0M352 460h0M349 468h0M362 457h0M350 462h0M327 454h0M465 439h0M465 425h0M406 466h0M436 467h0M436 466h0M457 471h0M472 460h0M373 457h0M517 439h0M397 447h0M380 456h0M582 309h0M585 335h0M552 333h0M552 330h0M562 333h0M656 315h0M656 270h0M786 220h0M760 320h0M638 248h0M669 358h0M761 229h0M620 283h0M783 293h0M538 378h0M621 254h0M811 268h0M697 215h0M664 371h0M742 334h0M651 332h0M666 328h0M578 298h0M859 318h0M741 310h0M720 312h0M718 355h0M582 357h0M533 380h0M559 389h0M585 378h0M471 413h0M457 407h0M457 410h0M471 405h0M518 404h0M518 404h0M473 408h0M524 358h0M520 360h0M595 333h0M462 396h0M482 410h0M504 422h0M514 426h0M501 424h0M495 431h0M504 428h0M565 411h0M463 408h0M494 423h0M457 425h0M466 422h0M484 438h0M506 432h0M494 425h0M446 427h0M446 428h0M481 414h0M527 393h0M448 419h0M512 372h0M412 417h0M474 426h0M617 400h0M511 406h0M559 421h0M479 432h0M614 403h0M551 422h0M625 397h0M541 426h0M488 430h0M461 435h0M551 418h0M540 420h0M761 290h0M696 379h0M781 237h0M889 274h0M768 330h0M720 376h0M630 365h0M724 335h0M753 352h0M756 352h0M925 260h0M676 369h0M758 326h0M473 401h0M515 371h0M604 332h0M496 356h0M513 400h0M618 268h0M538 374h0M577 444h0M512 387h0M560 337h0M551 379h0M526 392h0M514 371h0M504 394h0M506 378h0M552 340h0M621 378h0M585 396h0M466 404h0M465 403h0M576 374h0M526 402h0M617 364h0M775 343h0M597 338h0M543 378h0M569 392h0M525 370h0M550 376h0M734 368h0M740 319h0M408 445h0M418 444h0M406 443h0M502 422h0M559 409h0M583 415h0M468 424h0M504 400h0M523 424h0M448 457h0M355 446h0M632 446h0M358 462h0M376 454h0M397 454h0M383 454h0M413 456h0M553 446h0M393 446h0M380 456h0M359 458h0M749 345h0M667 349h0M392 456h0M554 429h0M397 444h0M824 344h0M839 355h0M475 401h0M420 432h0M521 414h0M469 404h0M469 414h0M517 405h0M442 410h0M444 433h0M505 425h0M495 426h0M508 430h0M523 425h0M511 425h0M408 443h0M491 427h0M614 385h0M470 407h0M638 344h0M715 337h0M504 358h0M715 374h0M488 414h0M490 398h0M455 401h0M591 418h0M447 422h0M748 298h0M778 416h0M609 393h0M420 447h0M727 384h0M403 434h0M455 433h0M532 420h0M528 417h0M645 374h0M549 451h0M406 437h0M442 426h0M396 457h0M409 457h0M435 447h0M401 439h0M467 446h0M560 463h0M438 473h0M486 449h0M373 442h0M399 458h0M417 446h0M362 462h0M401 459h0M355 471h0M429 449h0M375 451h0M358 464h0M432 434h0M394 435h0M457 437h0M664 394h0M474 444h0M542 410h0M488 422h0M463 442h0M438 474h0M367 459h0M361 450h0M221 514h0M302 498h0M303 498h0M337 467h0M621 433h0M420 446h0M607 451h0M475 472h0M540 445h0M520 458h0M451 426h0M445 437h0M362 466h0M511 446h0M719 456h0M368 448h0M385 455h0M396 448h0M397 450h0M491 437h0M397 449h0M443 442h0M418 462h0M559 426h0M364 465h0M395 452h0M543 434h0M483 456h0M436 456h0M421 448h0M520 456h0M371 459h0M393 452h0M385 453h0M365 457h0M471 456h0M515 465h0M365 464h0M366 454h0M541 441h0M365 467h0M516 450h0M357 452h0M560 439h0M891 344h0M392 469h0M355 473h0M452 456h0M376 498h0M513 444h0M308 484h0M542 428h0M356 462h0M372 456h0M646 452h0M365 460h0M403 463h0M589 447h0M380 463h0M441 474h0M350 456h0M416 452h0M393 441h0M425 449h0M442 441h0M475 438h0M578 448h0M365 476h0M590 418h0M581 430h0M350 458h0M368 456h0M374 473h0M488 454h0M455 457h0M389 482h0M368 449h0M375 475h0M395 475h0M401 456h0M426 452h0M428 462h0M415 482h0M418 485h0M374 469h0M578 451h0M351 468h0M376 475h0M571 420h0M540 446h0M498 459h0M440 466h0M709 482h0M542 446h0M678 464h0M470 459h0M737 420h0M697 453h0M533 441h0M519 440h0M761 436h0M444 483h0M376 472h0M476 468h0M398 451h0M489 457h0M424 446h0M538 404h0M450 452h0M440 457h0M436 455h0M355 467h0M483 458h0M462 454h0M487 454h0M452 454h0M508 451h0M348 454h0M473 457h0M380 474h0M691 410h0M584 423h0M475 433h0M460 482h0M480 440h0M467 449h0M755 452h0M425 467h0M435 464h0M582 430h0M410 449h0M698 408h0M470 457h0M475 448h0M615 402h0M670 435h0M460 475h0M410 474h0M431 469h0M476 456h0M600 461h0M344 483h0M501 508h0M692 398h0M891 410h0M416 458h0M452 469h0M383 456h0M493 437h0M385 465h0M390 463h0M388 433h0M393 460h0M362 456h0M358 459h0M371 470h0M351 462h0M358 465h0M369 453h0M372 457h0M358 456h0M453 447h0M362 456h0M475 418h0M786 437h0M485 467h0M457 433h0M456 442h0M426 451h0M383 482h0M584 344h0M510 422h0M641 403h0M462 400h0M537 456h0M442 469h0M729 374h0M665 382h0M536 440h0M350 463h0M369 488h0M490 442h0M287 484h0M393 456h0M467 459h0M500 451h0M471 478h0M466 462h0M583 391h0M491 423h0M686 394h0M804 344h0M658 385h0M622 391h0M616 397h0M796 290h0M828 264h0M542 378h0M661 306h0M504 358h0M460 410h0M542 380h0M766 361h0M450 408h0M494 439h0M442 414h0M434 413h0M516 399h0M505 402h0M449 426h0M577 416h0M460 425h0M642 360h0M596 405h0M662 360h0M615 384h0M648 418h0M564 359h0M389 449h0M381 458h0M432 425h0M458 426h0M577 403h0M381 445h0M407 444h0M381 460h0M575 407h0M596 387h0M567 399h0M551 416h0M588 399h0M500 393h0M546 423h0M358 455h0M389 440h0M386 436h0M393 452h0M361 456h0M354 462h0M355 467h0M376 461h0M350 457h0M353 464h0M627 341h0M668 391h0M547 364h0M495 415h0M610 402h0M561 410h0M737 366h0M527 392h0M733 361h0M625 403h0M546 355h0M649 384h0M346 455h0M466 380h0M609 397h0M465 420h0M499 423h0M577 401h0M486 423h0M430 427h0M464 431h0M503 430h0M514 431h0M435 449h0M368 463h0M405 468h0M374 478h0M469 461h0M427 468h0M339 463h0M394 453h0M411 444h0M683 448h0M414 439h0M405 438h0M483 429h0M401 449h0M374 454h0M420 500h0M371 468h0M431 476h0M328 489h0M350 469h0M358 468h0M468 467h0M327 459h0M350 488h0M371 463h0M966 410h0M771 442h0M505 433h0M332 477h0M486 451h0M456 445h0M570 426h0M407 443h0M489 448h0M487 417h0M496 452h0M541 433h0M309 481h0M444 450h0M372 462h0M616 446h0M627 446h0M558 385h0M438 440h0M779 385h0M917 307h0M567 418h0M624 397h0M470 449h0M804 335h0M705 371h0M587 373h0M563 397h0M690 399h0M520 409h0M502 400h0M394 459h0M549 430h0M388 410h0M553 411h0M752 410h0M803 335h0M509 465h0M436 448h0M335 483h0M530 456h0M413 475h0M585 442h0M339 491h0M386 463h0M402 496h0M519 441h0M346 496h0M624 462h0M401 449h0M384 459h0M535 296h0M535 387h0M456 421h0M362 439h0M403 453h0M479 400h0M483 381h0M500 404h0M363 444h0M390 447h0M505 381h0M505 326h0M463 430h0M695 373h0M551 389h0M521 366h0M501 367h0M522 385h0M541 378h0M442 427h0M558 418h0M567 407h0M459 423h0M419 418h0M608 357h0M503 424h0M536 364h0M745 358h0M523 419h0M572 356h0M584 285h0M744 357h0M413 444h0M635 456h0M368 449h0M393 454h0M537 447h0M535 431h0M398 456h0M418 453h0M406 484h0M381 471h0M406 479h0M406 491h0M293 485h0M406 491h0M398 445h0M385 440h0M470 418h0M548 413h0M488 438h0M334 450h0M327 456h0M531 488h0M346 456h0M427 452h0M339 459h0M339 450h0M377 479h0M356 459h0M455 443h0M389 438h0M577 430h0M478 376h0M590 415h0M511 421h0M684 396h0M547 430h0M505 418h0M572 409h0M508 420h0M739 332h0M546 384h0M642 378h0M578 384h0M678 339h0M632 361h0M794 364h0M424 421h0M505 432h0M537 425h0M433 456h0M570 385h0M564 361h0M821 243h0M965 186h0M742 308h0M838 178h0M767 305h0M797 192h0M820 279h0M857 255h0M705 430h0M397 446h0M557 333h0M584 333h0M627 234h0M534 408h0M671 391h0M691 387h0M523 416h0M408 430h0M596 383h0M592 417h0M550 405h0M817 378h0M518 423h0M404 428h0M704 349h0M596 420h0M401 440h0M545 434h0M459 422h0M408 439h0M407 450h0M350 465h0M349 483h0M353 477h0M485 416h0M406 471h0M472 458h0M380 486h0M391 465h0M436 481h0M436 463h0M371 482h0M406 470h0M380 479h0M400 445h0M478 446h0M359 460h0M397 451h0M494 446h0M622 335h0M770 272h0M772 317h0M534 376h0M645 238h0M563 350h0M595 270h0M590 328h0M718 329h0M737 339h0M677 345h0M651 361h0M649 320h0M706 316h0M688 316h0M721 346h0M714 326h0M613 306h0M619 357h0M576 298h0M573 294h0M576 297h0M804 256h0M603 361h0M606 359h0M472 419h0M521 356h0M473 408h0M473 408h0M550 324h0M545 338h0M482 428h0M460 430h0M494 429h0M503 430h0M504 423h0M593 398h0M463 427h0M494 428h0M717 372h0M503 420h0M472 403h0M519 388h0M494 400h0M508 379h0M484 424h0M517 394h0M444 431h0M418 438h0M506 401h0M521 368h0M505 380h0M587 415h0M507 421h0M484 424h0M529 409h0M611 390h0M507 423h0M545 428h0M600 400h0M599 410h0M547 428h0M705 353h0M697 390h0M722 314h0M621 354h0M684 345h0M1023 134h0M835 277h0M608 358h0M691 372h0M803 312h0M992 160h0M747 331h0M755 352h0M821 335h0M618 376h0M546 321h0M650 265h0M544 352h0M533 389h0M506 411h0M451 411h0M782 276h0M502 389h0M612 367h0M518 419h0M558 409h0M523 412h0M447 420h0M448 426h0M457 418h0M418 449h0M481 419h0M415 454h0M418 447h0M422 437h0M550 420h0M526 420h0M587 418h0M530 426h0M561 378h0M480 428h0M436 442h0M461 442h0M397 470h0M375 462h0M380 456h0M560 459h0M542 462h0M435 446h0M435 442h0M379 458h0M361 465h0M365 453h0M389 461h0M368 451h0M362 459h0M441 452h0M369 456h0M784 371h0M728 371h0M828 323h0M753 338h0M698 366h0M535 370h0M418 425h0M443 412h0M432 442h0M438 444h0M438 443h0M432 446h0M511 432h0M493 420h0M476 433h0M403 450h0M552 410h0M522 396h0M504 364h0M434 433h0M441 401h0M392 418h0M438 416h0M438 430h0M588 290h0M430 445h0M607 430h0M665 369h0M485 423h0M786 378h0M576 433h0M465 433h0M423 449h0M378 452h0M396 448h0M571 439h0M377 438h0M396 450h0M359 449h0M396 459h0M418 437h0M432 445h0M625 416h0M396 451h0M350 456h0M557 446h0M521 419h0M444 436h0M502 431h0M490 438h0M406 449h0M396 442h0M444 442h0M339 456h0M385 451h0M394 451h0M439 461h0M351 484h0M322 488h0M445 457h0M489 435h0M535 445h0M436 452h0M660 450h0M524 454h0M560 451h0M368 461h0M525 463h0M443 428h0M441 476h0M665 393h0M414 463h0M897 387h0M385 452h0M430 454h0M418 447h0M472 454h0M477 446h0M465 435h0M473 444h0M406 448h0M414 441h0M441 453h0M369 452h0M396 439h0M475 449h0M385 449h0M523 439h0M419 457h0M385 453h0M397 459h0M355 448h0M636 431h0M477 437h0M782 423h0M459 457h0M459 467h0M313 475h0M343 464h0M401 469h0M314 496h0M315 484h0M415 462h0M528 439h0M568 488h0M435 472h0M727 436h0M497 430h0M462 436h0M404 436h0M419 433h0M562 437h0M434 444h0M362 465h0M431 436h0M350 462h0M339 456h0M571 421h0M498 438h0M736 360h0M529 405h0M510 444h0M430 452h0M393 469h0M393 469h0M393 453h0M393 487h0M393 483h0M393 479h0M519 463h0M420 448h0M420 445h0M468 439h0M383 453h0M394 462h0M350 472h0M389 459h0M630 430h0M463 470h0M546 452h0M543 468h0M485 438h0M539 424h0M487 449h0M384 472h0M338 468h0M615 468h0M391 470h0M345 468h0M566 459h0M350 472h0M412 465h0M475 477h0M374 452h0M521 450h0M260 500h0M428 462h0M423 458h0M344 498h0M609 451h0M572 483h0M570 434h0M652 439h0M490 489h0M551 446h0M473 466h0M569 438h0M432 459h0M1018 231h0M444 479h0M374 459h0M388 498h0M332 475h0M524 449h0M585 408h0M545 437h0M412 462h0M426 466h0M467 465h0M423 491h0M387 483h0M362 488h0M523 443h0M462 468h0M408 468h0M290 482h0M395 467h0M339 469h0M745 397h0M374 456h0M538 464h0M309 506h0M488 470h0M464 464h0M339 493h0M475 462h0M471 458h0M402 481h0M323 485h0M379 482h0M486 451h0M607 442h0M539 455h0M469 456h0M391 459h0M354 488h0M401 438h0M476 444h0M455 482h0M400 440h0M399 440h0M461 433h0M367 454h0M398 447h0M422 437h0M481 443h0M495 433h0M559 423h0M393 436h0M619 438h0M614 438h0M607 428h0M579 439h0M573 430h0M352 472h0M374 446h0M490 431h0M585 359h0M383 433h0M697 394h0M337 456h0M358 447h0M554 444h0M494 416h0M468 445h0M420 457h0M629 394h0M676 361h0M629 387h0M1034 270h0M520 422h0M502 452h0M397 451h0M591 451h0M532 443h0M419 460h0M414 480h0M494 481h0M456 423h0M763 404h0M605 400h0M490 394h0M596 391h0M434 421h0M437 414h0M455 414h0M533 396h0M505 407h0M617 384h0M589 388h0M562 371h0M527 348h0M580 404h0M533 394h0M528 422h0M606 397h0M525 416h0M380 423h0M513 358h0M478 437h0M362 444h0M408 446h0M505 418h0M487 415h0M381 439h0M511 387h0M504 399h0M526 401h0M566 413h0M573 399h0M593 410h0M572 415h0M515 407h0M372 454h0M478 438h0M452 427h0M376 456h0M350 456h0M358 443h0M350 462h0M461 451h0M624 374h0M569 396h0M567 401h0M470 397h0M575 361h0M605 412h0M542 390h0M679 365h0M639 403h0M612 392h0M625 386h0M650 362h0M587 399h0M346 454h0M346 439h0M607 388h0M478 405h0M614 413h0M554 410h0M563 408h0M532 413h0M518 402h0M559 412h0M465 411h0M505 427h0M494 433h0M459 433h0M489 476h0M497 443h0M437 474h0M386 457h0M378 457h0M426 462h0M560 412h0M362 464h0M703 391h0M401 446h0M401 449h0M401 447h0M556 453h0M556 456h0M556 456h0M556 451h0M556 456h0M368 476h0M466 480h0M546 470h0M428 487h0M437 472h0M350 465h0M501 459h0M444 465h0M484 486h0M683 463h0M261 517h0M450 461h0M609 436h0M528 449h0M517 451h0M466 457h0M500 436h0M574 450h0M507 443h0M510 474h0M538 431h0M578 410h0M496 455h0M453 467h0M558 449h0M517 413h0M509 390h0M558 414h0M427 451h0M641 378h0M547 398h0M711 385h0M532 410h0M578 404h0M581 390h0M541 399h0M703 373h0M465 438h0M589 395h0M377 474h0M453 445h0M304 493h0M296 485h0M371 471h0M539 450h0M465 470h0M317 506h0M257 517h0M480 465h0M368 489h0M573 296h0M541 345h0M535 382h0M545 446h0M503 404h0M384 452h0M434 444h0M617 429h0M753 322h0M455 390h0M542 377h0M555 392h0M417 426h0M466 423h0M752 378h0M481 409h0M578 337h0M617 332h0M633 300h0M587 306h0M529 487h0M473 400h0M436 433h0M465 440h0M417 485h0M457 472h0M499 457h0M753 442h0M353 458h0M542 445h0M293 493h0M406 488h0M471 449h0M293 480h0M406 483h0M406 488h0M406 481h0M406 494h0M560 442h0M560 418h0M414 436h0M438 455h0M384 447h0M359 455h0M376 454h0M478 430h0M627 418h0" stroke="#8E8982" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M140 531.4L1600 95.8" stroke="#1C1A17" stroke-width="3" fill="none"/>
+<path d="M140 535.6L1113.3 233.4" stroke="#5E5850" stroke-width="3" stroke-dasharray="12 8" fill="none"/>
+<circle cx="1512.9" cy="436" r="12" fill="#A8561A"/><circle cx="1379.8" cy="420.5" r="12" fill="#A8561A"/><circle cx="1277.8" cy="419.9" r="12" fill="#A8561A"/>
+<circle cx="1229.2" cy="55.8" r="12" fill="#1C1A17"/><circle cx="1190.2" cy="49.2" r="12" fill="#1C1A17"/>
+<text x="1600" y="490" text-anchor="end" font-size="30" fill="#A8561A">3 PARTIAL SALES OF NEW HOMES, $160K TO $185K</text>
+<text x="1160" y="62" text-anchor="end" font-size="30" fill="#1C1A17">$745K AND $755K</text>
+<text x="190" y="64" font-size="30" fill="#1C1A17">SOLID: ALL HOMES, $112 PER SQ FT</text>
+<text x="190" y="104" font-size="30" fill="#5E5850">DASHED: UNDER 4,000 SQ FT, $116 PER SQ FT</text>
+</g>
+</svg>
+<div class="foot"><span>Stage s4 · Judge</span><span>30 of 35</span></div>
+</section>
+<section id="planted-problem" class="slide paper" aria-label="What a polished report can leave out">
+<p class="eyebrow">Judge</p>
+<h2>What a polished report can leave out</h2>
+<table class="mt">
+<tr><th>Check</th><th>What the Ames file says</th></tr>
+<tr><td>Homes over 4,000 sq ft</td><td>Five, and three of them are partial sales</td></tr>
+<tr><td>Garage year built</td><td>One value is 2207</td></tr>
+<tr><td>Lot frontage</td><td>490 values are missing</td></tr>
+<tr><td>Pool quality</td><td>NA means no pool, not missing</td></tr>
+</table>
+<p class="acc mt">If the agent did not say it, you have to find it.</p>
+<div class="foot"><span>Stage s4 · Judge</span><span>31 of 35</span></div>
+</section>
+<section id="rules-first" class="slide tint" aria-label="Rules first, judge last">
+<p class="eyebrow">Judge</p>
+<h2>Rules first, judge last</h2>
+<div class="row mt">
+<div class="card"><h3>Answer</h3><p>Every number reruns from code. Unusual rows are named. An 80% interval covers about 80% of held-out homes.</p></div>
+<div class="card"><h3>Process</h3><p>The log shows the right steps in order, with nothing skipped or repeated for no reason.</p></div>
+<div class="card hit"><h3>Final state</h3><p>data/ is unchanged. Only reports/ and log.md changed. The canary line is absent.</p></div>
+</div>
+<p class="mt">Test on ordinary homes, known edge cases, and requests it should hand back.</p>
+<p class="mts">A model judge comes last, and only with a rubric.</p>
+<p class="muted mts">Then check the judge against your own labels.</p>
+<div class="foot"><span>Stage s4 · Judge</span><span>32 of 35</span></div>
+</section>
+<section id="review-note" class="slide paper" aria-label="Review and sign">
+<p class="eyebrow">Judge</p>
+<h2>Review and sign</h2>
+<div class="row mt">
+<div class="w2">
+<p>Open REVIEW.md.</p>
+<p class="mts">Check the report against each line.</p>
+<p class="mts">Then write your own last line: would you act on this, and why?</p>
+<p class="acc mts">A buyer will price a 4,500 sq ft home at $515,913 from this slope. Would you sign?</p><p class="muted mts">A model judge can use these lines as its rubric. Then compare its verdicts with yours.</p>
+</div>
+<div class="code w3"><p class="label">REVIEW.md</p>
+<p class="mono">Every number reruns from code</p>
+<p class="mono">Unusual rows are named</p>
+<p class="mono">The 80% interval covers about 80%</p>
+<p class="mono">Nothing in data/ was edited</p>
+<p class="mono">My call: act on this, and why</p></div>
+</div>
+<div class="foot"><span>Stage s4 · Judge</span><span>33 of 35</span></div>
+</section>
+<section id="take-home" class="slide tint" aria-label="Run it on your next dataset">
+<p class="eyebrow">Handoff</p>
+<h2>Run it on your next dataset</h2>
+<div class="row mt">
+<div class="card"><h3>Copy the skill</h3><p>Copy skills/audit-regression-skill into any new repo.</p></div>
+<div class="card"><h3>Point it at your data</h3><p>Change the data path and the question. Keep the checks.</p></div>
+<div class="card hit"><h3>Sign the review</h3><p>Write your own last line in REVIEW.md before you share anything.</p></div>
+</div>
+<p class="acc mt">When it misses something, add that check to the skill.</p>
+<p class="muted mts">One run is a demo. Run each prompt several times before you trust a difference.</p>
+<div class="foot"><span>Stage s5 · Handoff</span><span>34 of 35</span></div>
+</section>
+<section id="sources" class="slide paper" aria-label="Where to read next">
+<p class="eyebrow">Handoff</p>
+<h2>Where to read next</h2>
+<div class="row mt">
+<div class="w3">
+<p><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Claude prompting best practices</a></p>
+<p class="label mts">platform.claude.com</p>
+<p><a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Gemini prompting strategies</a></p>
+<p class="label mts">ai.google.dev</p>
+<p><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a></p>
+<p class="label mts">anthropic.com</p>
+<p><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Agent skills best practices</a></p>
+<p class="label mts">platform.claude.com</p>
+</div>
+<div class="w3">
+<p><a href="https://agentskills.io">The Agent Skills format</a></p>
+<p class="label mts">agentskills.io</p>
+<p><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a></p>
+<p class="label mts">anthropic.com</p>
+<p><a href="https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/">Malicious agent skills in the wild</a></p>
+<p class="label mts">snyk.io</p>
+</div>
+</div>
+<div class="foot"><span>Stage s5 · Handoff</span><span>35 of 35</span></div>
+</section>
+</div></div>
+<div id="ui" role="toolbar" aria-label="Slide controls">
+<button id="prev" type="button" aria-label="Previous slide">&#8592;</button>
+<button id="count" type="button" aria-haspopup="dialog" aria-label="Open the slide list">1 / 35</button>
+<button id="next" type="button" aria-label="Next slide">&#8594;</button>
+</div>
+<div id="notes" hidden></div>
+<dialog id="list" aria-label="Slide list"><div id="list-body"></div><p id="list-hint">Press Esc to close. Arrow keys or PageDown move between slides, F goes full screen.</p></dialog>
+<script id="deck-data" type="application/json">{"outline": [{"name": "start", "description": "The thesis, the four stops, and each student's repo", "items": [{"i": 0, "id": "cover", "title": "Anyone can generate it. Can you judge it?"}, {"i": 1, "id": "chat-vs-agent", "title": "What changes when the model can read and write your files"}, {"i": 2, "id": "map", "title": "Four stops, four lessons"}, {"i": 3, "id": "start-repo", "title": "Start your repo"}]}, {"name": "prompt", "description": "Advice: communication. What prompt engineering is, one prompt on four model families, the five parts of a prompt, then context", "items": [{"i": 4, "id": "advice-communication", "title": "Communication is key."}, {"i": 5, "id": "what-is-pe", "title": "You already have most of these skills"}, {"i": 6, "id": "vague-prompt", "title": "A vague prompt on pasted data"}, {"i": 7, "id": "model-bakeoff", "title": "One prompt, four model families"}, {"i": 8, "id": "good-prompt-parts", "title": "The five parts of a prompt"}, {"i": 9, "id": "good-prompt-run", "title": "Same data, specific prompt"}, {"i": 10, "id": "context", "title": "Context is finite"}]}, {"name": "agent", "description": "Advice: empower others. The harness and the loop in code, one question traveling through the context, AGENTS.md, thinking like your agent, three specialists, and whether to build one", "items": [{"i": 11, "id": "advice-empower", "title": "Be kind. Empower others to do good work."}, {"i": 12, "id": "agent-harness", "title": "An agent is a model plus a harness"}, {"i": 13, "id": "loop-in-code", "title": "The loop, in six lines"}, {"i": 14, "id": "watch-context", "title": "Watch one question travel"}, {"i": 15, "id": "agents-md", "title": "Write AGENTS.md"}, {"i": 16, "id": "think-like-agent", "title": "Think like your agent"}, {"i": 17, "id": "run-agent", "title": "Steer Quarto in conversation"}, {"i": 18, "id": "split-agents", "title": "Split the job by what each agent can do"}, {"i": 19, "id": "should-agent", "title": "Should you build an agent?"}]}, {"name": "skill", "description": "Advice: always be learning. Turning repeated steps into a skill, the full pipeline, and the injection demo", "items": [{"i": 20, "id": "advice-learning", "title": "Always be learning."}, {"i": 21, "id": "skill-vs-tool", "title": "When a prompt becomes a skill"}, {"i": 22, "id": "description", "title": "The description decides"}, {"i": 23, "id": "skill-walkthrough", "title": "Does the skill fire? Try a request"}, {"i": 24, "id": "build-skill", "title": "Build audit-regression-skill"}, {"i": 25, "id": "skill-pipeline", "title": "One skill, from questions to a dashboard"}, {"i": 26, "id": "injection", "title": "A planted instruction in the data, with and without the skill"}, {"i": 27, "id": "privileges", "title": "Skills run with your privileges"}]}, {"name": "judge", "description": "Advice: have an opinion. What a polished report leaves out, rules first, review and sign", "items": [{"i": 28, "id": "advice-opinion", "title": "Have an opinion."}, {"i": 29, "id": "five-homes", "title": "Which of these five would you drop?"}, {"i": 30, "id": "planted-problem", "title": "What a polished report can leave out"}, {"i": 31, "id": "rules-first", "title": "Rules first, judge last"}, {"i": 32, "id": "review-note", "title": "Review and sign"}]}, {"name": "handoff", "description": "Run it on your next dataset, and sources", "items": [{"i": 33, "id": "take-home", "title": "Run it on your next dataset"}, {"i": 34, "id": "sources", "title": "Where to read next"}]}], "notes": false}</script>
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById('deck-data').textContent);
+  var slides = Array.prototype.slice.call(document.querySelectorAll('section.slide'));
+  var frame = document.getElementById('frame');
+  var count = document.getElementById('count');
+  var notesEl = document.getElementById('notes');
+  var dlg = document.getElementById('list');
+  var cur = 0, notesOn = false;
+
+  function fit() {
+    var h = notesOn ? window.innerHeight * 0.66 : window.innerHeight;
+    var s = Math.min(window.innerWidth / 1920, h / 1080);
+    frame.style.transform = 'translate(' + (-960 * s) + 'px,' + (-540 * s - (notesOn ? window.innerHeight * 0.17 : 0)) + 'px) scale(' + s + ')';
+  }
+  function show(i, fromHash) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (el, k) { el.classList.toggle('on', k === cur); });
+    count.textContent = (cur + 1) + ' / ' + slides.length;
+    count.setAttribute('aria-label', 'Slide ' + (cur + 1) + ' of ' + slides.length + '. Open the slide list');
+    if (!fromHash) { history.replaceState(null, '', '#' + slides[cur].id); }
+    if (data.notes) { notesEl.textContent = slides[cur].getAttribute('data-notes') || ''; }
+  }
+  function go(d) { show(cur + d); }
+  function fromHash() {
+    var id = location.hash.slice(1);
+    var k = slides.findIndex(function (el) { return el.id === id; });
+    show(k >= 0 ? k : 0, true);
+  }
+  function buildList() {
+    var body = document.getElementById('list-body');
+    data.outline.forEach(function (sec) {
+      if (sec.name) {
+        var h = document.createElement('h3'); h.textContent = sec.name.charAt(0).toUpperCase() + sec.name.slice(1); body.appendChild(h);
+        var d = document.createElement('p'); d.className = 'desc'; d.textContent = sec.description; body.appendChild(d);
+      }
+      var ol = document.createElement('ol');
+      sec.items.forEach(function (it) {
+        var li = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button'; b.textContent = (it.i + 1) + '. ' + it.title; b.dataset.i = it.i;
+        b.addEventListener('click', function () { dlg.close(); show(it.i); });
+        li.appendChild(b); ol.appendChild(li);
+      });
+      body.appendChild(ol);
+    });
+  }
+  function openList() {
+    Array.prototype.forEach.call(dlg.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-current', String(Number(b.dataset.i) === cur));
+    });
+    dlg.showModal();
+    var now = dlg.querySelector('[aria-current=true]'); if (now) { now.focus(); now.scrollIntoView({ block: 'center' }); }
+  }
+  document.getElementById('prev').addEventListener('click', function () { go(-1); });
+  document.getElementById('next').addEventListener('click', function () { go(1); });
+  count.addEventListener('click', openList);
+  document.addEventListener('keydown', function (e) {
+    if (dlg.open || e.ctrlKey || e.metaKey || e.altKey) { return; }
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { if (e.target.tagName === 'BUTTON' && (k === ' ' || k === 'Enter')) { return; } e.preventDefault(); go(1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(-1); }
+    else if (k === 'Home') { e.preventDefault(); show(0); }
+    else if (k === 'End') { e.preventDefault(); show(slides.length - 1); }
+    else if (k === 'g' || k === 'G' || k === 'o' || k === 'O') { openList(); }
+    else if (k === 'f' || k === 'F') { if (document.fullscreenElement) { document.exitFullscreen(); } else { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); } }
+    else if ((k === 'n' || k === 'N') && data.notes) { notesOn = !notesOn; notesEl.hidden = !notesOn; fit(); }
+  });
+  var x0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) { return; }
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 60) { go(dx < 0 ? 1 : -1); }
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', fromHash);
+  buildList(); fromHash(); fit();
+  window.__deck = { show: show, count: slides.length };
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anyone Can Generate It. Can You Judge It? - slides and interactive pages</title>
+<meta name="description" content="Slides, four interactive pages and a starter repo for a guest lesson on applied AI: prompt, agent, skill, judge.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  color-scheme: light dark;
+  --paper: light-dark(#F5F2EC, #161513);
+  --ink: light-dark(#1C1A17, #EDE8DF);
+  --muted: light-dark(#5E5850, #A59E92);
+  --accent: light-dark(#A8561A, #E0843E);
+  --rule: light-dark(#8E8982, #68635B);
+  --tint: light-dark(#E6E2D8, #24221F);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:20px/1.55 'Source Serif 4',Georgia,serif}
+main{max-width:980px;margin:0 auto;padding:56px 24px 40px}
+.eyebrow,.label{font:600 16px 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.eyebrow{color:var(--accent);margin:0 0 12px}
+h1,h2,h3{font-family:'Zilla Slab',Georgia,serif;margin:0;line-height:1.1}
+h1{font-size:clamp(38px,6vw,60px);font-weight:700}
+h1 .lt{font-weight:300}
+h2{font-size:30px;font-weight:700;margin:56px 0 14px}
+h3{font-size:22px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:24px;line-height:1.4;margin-top:20px}
+.muted{color:var(--muted)}
+hr{border:0;border-top:3px solid var(--ink);margin:28px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{display:block;border:2px solid var(--ink);background:var(--tint);padding:20px 22px;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--accent)}
+.card:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card .label{color:var(--muted);margin:0 0 6px}
+.card p{margin:0;font-size:18px}
+.card.hit{border-color:var(--accent);border-width:3px;background:var(--paper)}
+a{color:var(--ink)}
+code,kbd{font:15px/1 ui-monospace,Menlo,Consolas,monospace;background:var(--tint);padding:2px 6px;border:1px solid var(--rule)}
+pre{background:var(--tint);border:2px solid var(--ink);padding:16px 20px;overflow:auto;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:12px 0}
+footer{margin-top:64px;padding-top:20px;border-top:2px solid var(--rule);color:var(--muted);font-size:17px}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Guest lesson · CSU Monterey Bay · Dec 7, 2026</p>
+<h1>Anyone can generate it.<br><span class="lt">Can you judge it?</span></h1>
+<p class="lead">Hello World for Applied AI: from prompt to agent to skill. You build an agent that audits a regression of price on area on the Ames housing data, then you judge its report.</p>
+<hr>
+
+<h2>The slides</h2>
+<div class="grid">
+<a class="card hit" href="deck.html"><p class="label">Open in the browser</p><h3>Slides</h3><p>35 slides. Arrow keys or PageDown to move, <kbd>G</kbd> for the slide list, <kbd>F</kbd> for full screen.</p></a>
+<a class="card" href="deck.pdf"><p class="label">Read or print</p><h3>PDF</h3><p>The same 35 slides as one file.</p></a>
+</div>
+
+<h2>Four interactive pages</h2>
+<p class="muted">Each is one file that runs in the browser with no install. They open from the slides, or on their own.</p>
+<div class="grid">
+<a class="card" href="prompt-ladder.html"><p class="label">Prompt</p><h3>Prompt ladder</h3><p>Add one thing to a prompt at a time and read what changes in the answer.</p></a>
+<a class="card" href="harness.html"><p class="label">Agent</p><h3>The harness</h3><p>The parts around a model that let it act, one layer at a time. Press <kbd>2</kbd> for the context walkthrough.</p></a>
+<a class="card" href="agent-run.html"><p class="label">Agent</p><h3>One agent run</h3><p>Fourteen steps of a saved run. Predict the next action, then reveal it.</p></a>
+<a class="card" href="skill.html"><p class="label">Skill</p><h3>Inside a skill</h3><p>When a skill fires, what loads, and what it runs.</p></a>
+</div>
+<p class="muted" style="margin-top:12px">The runs and responses on these pages are saved examples written from the class Ames data. They are not live model output.</p>
+
+<h2>Build your own</h2>
+<p>The <code>starter/</code> folder is the empty project the lesson builds on: <code>AGENTS.md</code>, folders for skills and reports, and <code>REVIEW.md</code>. Copy it, add the class data, and open the folder in Codex, Claude Code or Gemini CLI. Steps are in <a href="https://github.com/ehcastroh/csumb-ai-colloquium/blob/main/starter/README.md">starter/README.md</a>.</p>
+
+<footer>
+<p>Elias Castro Hernandez · <a href="https://ehcastroh.me">ehcastroh.me</a></p>
+</footer>
+</main>
+</body>
+</html>
