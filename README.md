@@ -1,13 +1,18 @@
 # CSUMB Session Materials
 
-Everything from my sessions at CSU Monterey Bay in one place. There are two parts. Pick the one you came for.
+Everything from my sessions at CSU Monterey Bay in one place. There are three parts. Pick the one you came for.
 
 | If you want | Open this | Time |
 |---|---|---|
+| To watch a prompt get fixed one failure at a time, and learn to test your own (v2, still under construction) | [Prompting Playbook, online](https://ehcastroh-teach.github.io/CSUMB_Presentation_Materials/playbook/), or [`playbook/`](playbook/README.md) | 20 minutes |
 | The December 7 lesson, "Anyone Can Generate It. Can You Judge It?": slides, interactive pages and a starter project | [`colloquium/`](colloquium/README.md) | 1 minute to open, 50 minutes to follow |
 | The hands-on regression activity in R | [`Ames_Regression/`](Ames_Regression/README.md) | One class period |
 
 ---
+
+## Try the Prompting Playbook
+
+Open the [online version](https://ehcastroh-teach.github.io/CSUMB_Presentation_Materials/playbook/), or work offline: double-click `Open-Playbook.command` (macOS) or `Open-Playbook.bat` (Windows), or open `docs/playbook/index.html` in a browser. It replays real recorded runs, so it needs no account, key or install. This is v2 and still under construction; feedback is welcome. More in [`playbook/README.md`](playbook/README.md).
 
 ## Open the lesson
 
